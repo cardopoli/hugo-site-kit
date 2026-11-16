@@ -5,7 +5,7 @@ number: 1
 date: 2026-01-01
 year: '2026'
 excerpt: A line under the cover. Delete this entry once you've added your own.
-kind: Booklet
+genre: Booklet
 pages: '8'
 pdf_url: /downloads/example.pdf
 download: true

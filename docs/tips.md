@@ -35,8 +35,8 @@
 - Cloudflare builds with the Hugo version in `package.json` (`hugo-extended`). To move Hugo up, change it there
   and in `docs/hugo.yml` together.
 - `type` and `layout` are words Hugo keeps for itself in front matter: an entry with `type: Booklet` lost its page
-  design. So the editor's *Type* field is saved as `kind`, and the reader setting as `page_layout`. Don't add
-  fields called `type`, `layout`, `url`, `slug`, `weight` or `aliases` unless you mean Hugo's meaning.
+  design. So the editor's *Type* field is saved as `genre` (`kind` is taken too), and the reader setting as `page_layout`. Don't add
+  fields called `type`, `kind`, `layout`, `url`, `slug`, `weight` or `aliases` unless you mean Hugo's meaning.
 - In templates, `$` inside a `range` means the page, not the item. Save the item in a variable first
   (`{{ range $p := ... }}`) if you need both.
 - Template file names in lowercase (`single.html`, not `Single.html`).
