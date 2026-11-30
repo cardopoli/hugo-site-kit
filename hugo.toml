@@ -19,6 +19,9 @@ disableKinds = ["taxonomy", "term"]
     short_title = "Site"
     css = "css/site.css"
     worker = true                 # false when hosting without the Cloudflare worker (docs/github-pages.md)
+    # Dropbox folder lister used at build time by {{% folder %}} (docs/photos-from-dropbox.md).
+    # The shared one already works for any folder in Enrico's Dropbox; your own site worker's /dropbox-api works too.
+    dropbox_proxy = "https://dropbox-proxy.cardopoli.workers.dev"
     [params.kit.tools]
       studio = ["Studio", "Embeds, QR codes, ISBN barcodes, colours and type."]
 
@@ -31,6 +34,11 @@ disableKinds = ["taxonomy", "term"]
   name = "About"
   url = "/about/"
   weight = 2
+
+# photos fetched from links are kept between builds, so each is downloaded once (docs/photos-from-dropbox.md)
+[caches.getresource]
+  dir = ":resourceDir/_gen/remote"
+  maxAge = -1
 
 [markup.goldmark.renderer]
   unsafe = true

@@ -81,7 +81,8 @@ Open `https://your-address/admin/`, sign in, and:
 | --- | --- | --- |
 | Big PDFs | PDFs over 25 MB, stored on Cloudflare | [docs/storage.md](docs/storage.md) |
 | Dropbox folders | Photo galleries and audio playlists from a shared Dropbox folder | [docs/dropbox.md](docs/dropbox.md) |
-| GitHub Pages | Host on GitHub instead of Cloudflare (no PDF/Dropbox worker) | [docs/github-pages.md](docs/github-pages.md) |
+| Photos from Dropbox | Photos stay in Dropbox, not the repo; `![](name.jpg)` finds them anywhere in the folder; `{{% folder %}}` shows a whole folder | [docs/photos-from-dropbox.md](docs/photos-from-dropbox.md) |
+| GitHub Pages | Host on GitHub instead of Cloudflare (no PDF/live-gallery worker) | [docs/github-pages.md](docs/github-pages.md) |
 
 Single Dropbox *files* (one PDF, one image, one audio file) work without any extra setup.
 
@@ -105,6 +106,12 @@ npm run dev
 ```
 
 Then open http://localhost:1313. Changes show as you save.
+
+## Every site, every time
+
+- [docs/handover.md](docs/handover.md): the checklist for a first deploy, a domain move or a handover.
+- [docs/shared.md](docs/shared.md): what's already built and shared (sign-in, Dropbox proxy, Studio, tools,
+  archive), the list of sites, and the rules that hold everywhere.
 
 ## Before you get stuck
 

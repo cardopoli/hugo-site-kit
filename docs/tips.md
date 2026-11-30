@@ -11,6 +11,7 @@
 - **Sveltia is pinned to version 0.182.0** in `static/admin/index.html`. A newer version broke in Safari once.
   Before moving up, copy `static/admin` to `static/admin-test`, change the version there, and try it in every
   browser you use.
+- **A collection whose "New" is greyed out** is missing `create: true` in `config.yml`, even for an admin.
 - **Name files in lowercase with hyphens** (`my-book-cover.jpg`). Spaces and capitals cause broken links on some hosts.
 - Uploads go into the GitHub repository: keep each under 25 MB. Bigger PDFs: a Dropbox link or [storage.md](storage.md).
 
@@ -30,6 +31,22 @@
   once the site is on Cloudflare.
 - *Allow download* off hides the download link. The PDF can still be read in the reader.
 
+## Photos and links
+
+- **Photos with spaces in the name**: write `![](<my photo.jpg>)`. Without the `< >` the photo is skipped.
+- **A Dropbox folder link is not a picture.** `![](…/scl/fo/…)` shows nothing: use `{{% folder "…" %}}`
+  (docs/photos-from-dropbox.md). Only file links (`/scl/fi/`) work as `![]()`.
+- **The photos folder share link must end `dl=1`** for the build to download it.
+- **Links that look right locally but break online** on GitHub Pages: the site lives under `/REPO/` until the
+  domain moves. Use `relURL` or `.RelPermalink` in templates, never a bare `/path`, and keep `relativeURLs` off.
+- **A file in `data/` that isn't YAML/JSON/TOML** (a `.txt` list, say) stops Hugo loading data. Keep such files
+  elsewhere (`scripts/`).
+- **Safari**: the `text-decoration` shorthand with `transparent` doesn't hide underlines there. Use
+  `text-decoration: none`, and `underline` on hover.
+- **`backdrop-filter` on a bar traps anything `position: fixed` inside it** (a phone menu ends up the bar's size).
+  Put the blur on `.bar::before` instead.
+- **A body class called `page`** clashes with any `.page` style. Prefix body classes (`is-page`).
+
 ## Building
 
 - Cloudflare builds with the Hugo version in `package.json` (`hugo-extended`). To move Hugo up, change it there
@@ -39,6 +56,8 @@
   fields called `type`, `kind`, `layout`, `url`, `slug`, `weight` or `aliases` unless you mean Hugo's meaning.
 - In templates, `$` inside a `range` means the page, not the item. Save the item in a variable first
   (`{{ range $p := ... }}`) if you need both.
+- A build step that unzips a Dropbox folder may "fail" on harmless zip warnings: add `|| true` after `unzip`.
+- Something pushed by the editor (Sveltia) or a bot while you were working? Pull/rebase before pushing.
 - Template file names in lowercase (`single.html`, not `Single.html`).
 
 ## Looking after it

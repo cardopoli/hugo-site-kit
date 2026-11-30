@@ -112,3 +112,10 @@ a.cover:hover canvas, a.cover:hover img { transform: scale(1.02); }
   .also .books { grid-template-columns: 1fr 1fr; gap: 40px 18px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Photos from Dropbox (docs/photos-from-dropbox.md): photos written one after another sit in one strip
+   that scrolls sideways; a single photo just fills the column. */
+p:has(> a.plate) { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; }
+p:has(> a.plate + a.plate) a.plate { flex: 0 0 auto; scroll-snap-align: start; }
+p:has(> a.plate + a.plate) a.plate img { height: min(70vh, 640px); width: auto; }
+a.plate img { height: auto; }
