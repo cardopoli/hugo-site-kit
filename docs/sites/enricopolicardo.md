@@ -42,6 +42,12 @@ See docs/photos-from-dropbox.md. On this site: `![](name.jpg)` (found anywhere i
 `![](<name with spaces.jpg>)`, pasted Dropbox file links, `{{% folder "folder link" %}}`. Covers likewise.
 Photos written one after another form one strip; the post template pulls every photo into a single strip.
 
+## PDFs, downloads, embeds, editor buttons
+
+`{{< pdf >}}`, `{{< file >}}`, `{{< embed >}}` and the Rich text + menu in the editor: docs/editor-buttons.md.
+Editor uploads go in the post's folder (in GitHub), capped at 15 MB; big things stay in Dropbox.
+Favicon: a dot drifting slowly dusty pink > red > forest green (`site/assets/js/favicon.js`; static in Safari).
+
 ## Old addresses
 
 The 404 page forwards: Tumblr `/post/<id>/...` (via each post's `tumblr_id`), `/tagged/<tag>` (to the project

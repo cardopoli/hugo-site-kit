@@ -44,4 +44,5 @@ Read this, docs/shared.md and the site's page in docs/sites/ before changing any
 | Editor "New" greyed out | `create: true` on that collection |
 | CSS or links broken online only | `baseURL`, `relativeURLs` off, `relURL` in templates |
 | Menu all underlined in Safari | `text-decoration` shorthand: docs/tips.md |
+| Editor buttons missing | they only show in Rich text mode; `admin/components.js` loaded after Sveltia; console errors in /admin/ |
 | Old address 404s | the site's 404 page script and `aliases` |

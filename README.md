@@ -82,6 +82,7 @@ Open `https://your-address/admin/`, sign in, and:
 | Big PDFs | PDFs over 25 MB, stored on Cloudflare | [docs/storage.md](docs/storage.md) |
 | Dropbox folders | Photo galleries and audio playlists from a shared Dropbox folder | [docs/dropbox.md](docs/dropbox.md) |
 | Photos from Dropbox | Photos stay in Dropbox, not the repo; `![](name.jpg)` finds them anywhere in the folder; `{{% folder %}}` shows a whole folder | [docs/photos-from-dropbox.md](docs/photos-from-dropbox.md) |
+| Editor buttons | PDF (with the reader), download, video/sound and Dropbox-folder buttons in the editor, for ordinary posts | [docs/editor-buttons.md](docs/editor-buttons.md) |
 | GitHub Pages | Host on GitHub instead of Cloudflare (no PDF/live-gallery worker) | [docs/github-pages.md](docs/github-pages.md) |
 
 Single Dropbox *files* (one PDF, one image, one audio file) work without any extra setup.
