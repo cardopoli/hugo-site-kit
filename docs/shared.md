@@ -18,7 +18,7 @@ Things that already exist and are reused. A new site doesn't remake them; it onl
 | --- | --- | --- | --- |
 | thiswastomorrow.co.uk | `cardopoli/this-was-tomorrow` | Cloudflare | The original: Studio, Dropbox galleries, map |
 | Desire Lines Editions | `cardopoli/desire-lines-editions` | Cloudflare | The kit's base: catalogue, PDF reader, R2 storage |
-| enricopolicardo.com | `cardopoli/enricopolicardo.com` (Hugo in `site/`) | GitHub Pages (`cardopoli.github.io/enricopolicardo.com` until the domain moves) | Photos from Dropbox, Tumblr-style projects and tags, old Tumblr addresses forwarded |
+| enricopolicardo.com | `cardopoli/enricopolicardo.com` (Hugo in `site/`) | GitHub Pages, custom domain since 30 Nov 2026 (DNS at GoDaddy) | Photos from Dropbox, Tumblr-style projects and tags, old Tumblr addresses forwarded |
 | cardopoli.com | `cardopoli/cardopoli.com` | | Commercial portfolio |
 
 How each one works: docs/sites/. When a site is set up or moves, update this table and its page there.

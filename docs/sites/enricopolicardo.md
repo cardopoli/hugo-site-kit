@@ -1,8 +1,8 @@
 # enricopolicardo.com - how it works
 
 Enrico's art site, moved off Tumblr in Nov 2026. Repo `cardopoli/enricopolicardo.com` (public), Hugo in `site/`,
-GitHub Pages. Live at https://cardopoli.github.io/enricopolicardo.com/ until the domain moves
-(docs/handover.md, section 4). Tumblr stays untouched as a backup.
+GitHub Pages. Live at https://enricopolicardo.com/ since 30 Nov 2026 (DNS at GoDaddy: four GitHub A records on
+`@`, `www` CNAME to `cardopoli.github.io`; email records untouched). The domain is disconnected from Tumblr.
 
 Direction (Enrico): an artist portfolio, "simple but a bit weird". Elegant and modern, the technology underneath
 never shows off. Tumblr was the content source, not the blueprint.
@@ -20,7 +20,7 @@ never shows off. Tumblr was the content source, not the blueprint.
 | Funder credit | `site/data/funder.yml`: which projects show the National Lottery / Arts Council England logo and line |
 | Photos | Dropbox `/03_PROJECTS/ZZ_Websites/enricopolicardo.com/photos/` (any subfolders), secret `PHOTOS_URL` |
 | Editor | `/admin/`, Sveltia 0.182.0, `site/static/admin/config.yml` |
-| Build | `.github/workflows/site.yml`: photos from Dropbox, resources cache, `hugo --baseURL ...` |
+| Build | `.github/workflows/site.yml`: photos from Dropbox, resources cache, `hugo --baseURL "https://enricopolicardo.com/"` |
 | Old addresses | `site/layouts/404.html` (script) + `aliases` in posts |
 | Tumblr importer | `site/tools/import_tumblr.py` (`--library`, `--map`, `--only`, `--resize`, `--link`) |
 
@@ -46,7 +46,7 @@ Photos written one after another form one strip; the post template pulls every p
 
 The 404 page forwards: Tumblr `/post/<id>/...` (via each post's `tumblr_id`), `/tagged/<tag>` (to the project
 page), `/page/N` (home), the This Was Tomorrow landing slugs, and the old tool paths (to
-`https://cardopoli.github.io/tools/`). Test a handful before and after the domain moves.
+`https://cardopoli.github.io/tools/`). All 67 old post addresses tested on the live domain, 30 Nov 2026.
 
 ## This Was Tomorrow, two different things
 

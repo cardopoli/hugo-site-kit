@@ -45,6 +45,11 @@
   `text-decoration: none`, and `underline` on hover.
 - **`backdrop-filter` on a bar traps anything `position: fixed` inside it** (a phone menu ends up the bar's size).
   Put the blur on `.bar::before` instead.
+- **Long numbers in a script break silently.** Tumblr post ids (18 digits) are too big for JavaScript numbers,
+  and the minifier unquotes object keys, so ids got rounded and old links fell back to the home page. Pass such a
+  map as a string: `JSON.parse({{ $map | jsonify }})`.
+- **GoDaddy zone import adds, it doesn't replace**: after importing, check the old `Parked` A records (they show as
+  GoDaddy's own addresses) are gone, and edit any changed CNAME by hand. Keep the email records (MX, SPF, DKIM, DMARC).
 - **A body class called `page`** clashes with any `.page` style. Prefix body classes (`is-page`).
 
 ## Building
