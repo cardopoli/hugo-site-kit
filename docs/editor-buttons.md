@@ -10,7 +10,7 @@ In Sveltia (`/admin/`), a post's text switched to **Rich text** has a **+** menu
 
 | Button | Form | Writes |
 | --- | --- | --- |
-| PDF (opens the reader) | upload or choose a PDF, or paste a Dropbox file link / a file name from the Dropbox photos folder; optional title and cover picture | `{{< pdf src="booklet.pdf" title="..." cover="..." >}}` |
+| PDF (reader in the post) | upload or choose a PDF, or paste a Dropbox file link / a file name from the Dropbox photos folder; optional title; Show as: the reader in the post (default) or a cover that opens it | `{{< pdf src="booklet.pdf" title="..." >}}` or `... view="cover" cover="..." >}}` |
 | Download | file (same choices) and link text | `{{< file src="notes.zip" label="Download the notes" >}}` |
 | Video or sound | a YouTube, Vimeo, SoundCloud or Bandcamp link, optional title | `{{< embed url="..." title="..." >}}` |
 | Dropbox folder | a folder share link | `{{% folder "https://www.dropbox.com/scl/fo/..." %}}` |
@@ -26,7 +26,7 @@ also be typed by hand.
 | `site/static/admin/components.js` | the buttons: `CMS.registerEditorComponent({...})` for each; loaded by `site/static/admin/index.html` right after the Sveltia script |
 | `site/static/admin/config.yml` | uploads go in the post's own folder (`media_folder: ""`, `public_folder: ""` on the collection, path `{{slug}}/index`), capped by `media_libraries.default.config.max_file_size` (15 MB) |
 | `site/layouts/partials/file-res.html` | finds a file: next to the post (uploaded, or copied from Dropbox at build) or a pasted link (downloaded once at build, so it's served from the site) |
-| `site/layouts/shortcodes/pdf.html` | the PDF's first page as a cover linking to the reader |
+| `site/layouts/shortcodes/pdf.html` | by default the reader itself in the post (an iframe of `/read/?...&embed=1`, with Full screen); `view="cover"`: the first page as a cover linking to the reader |
 | `site/layouts/shortcodes/file.html` | a download link |
 | `site/layouts/shortcodes/embed.html` | YouTube/Vimeo/SoundCloud become their player only when pressed; Bandcamp and others stay a link |
 | `site/layouts/read/single.html` + `site/content/read.md` | one reader page for every PDF: `/read/?f=/work/post/file.pdf&t=Title&back=/work/post/` (only addresses on the site are opened) |
