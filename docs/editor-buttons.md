@@ -52,6 +52,22 @@ The post template moves `a.pdf` and `a.yt` onto the stage with the photos, like 
   whose one file (`site/assets/editor-help.md`, not published) is a cheat sheet in plain words.
 - Photo names with spaces work as `![](<name.jpg>)` or `%20`; the fetcher and the photo partial accept both.
 
+## Post manager (bulk changes and order), enricopolicardo.com `site/static/admin/manage/index.html`
+
+A single page at `/admin/manage/`, next to the editor, reusing the editor's sign-in (Sveltia keeps the GitHub token
+in `localStorage['sveltia-cms.user']`, same origin). It reads every post in one GitHub GraphQL call and saves all
+changes as **one commit** (git trees API), so the site rebuilds once. It only rewrites the `tags`, `projects` and
+`draft` lines of a post, re-applying the changes on the newest version at save time, plus `data/order.yml`.
+
+- Posts: search and filter, tick many, add/remove tag or project, hide/show, Edit/View links.
+- Tags: counts, rename or merge, remove from all.
+- Order on the site: place posts first on the home page or a project page; `layouts/partials/ordered.html` reads
+  `data/order.yml` (placed posts first, then newest first).
+- Check: missing photos (the fetcher writes `static/admin/manage/missing.json` at build), posts in no project,
+  without a name, hidden.
+
+Copy the file and change `REPO`, `WORK` and the field names to reuse it on another kit site.
+
 ## Notes
 
 - Sveltia's custom buttons only appear in **Rich text** mode. Rich text rewrites the Markdown when it saves:
