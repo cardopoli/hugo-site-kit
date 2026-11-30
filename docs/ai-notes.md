@@ -1,0 +1,47 @@
+# Notes for AI sessions (Claude) working on these sites
+
+Read this, docs/shared.md and the site's page in docs/sites/ before changing anything.
+
+## Enrico's rules
+
+- Ask a yes/no before writing or changing anything; reading and looking things up is fine without asking.
+- British English. Never em dashes: use hyphens. No art-speak.
+- Push him to write his own raw text (project intros, bio) and refine it; don't generate copy from scratch.
+- Check facts (DNS records, addresses, funder wording) against the real source before using them.
+- Never commit secrets or private share links; never read or publish Tumblr `conversations/`.
+- Never delete work: superseded things go to `cardopoli/archive`.
+- Photos live in Dropbox, never in a repo.
+
+## How the session environment behaves (learned the hard way)
+
+- **The workspace can't reach `*.github.io`, `*.workers.dev` or Dropbox file links** through its proxy. So:
+  - test builds that need Dropbox or the proxy by pushing and reading the GitHub Actions log
+    (`gh run view <id> --log | grep -E "MISSING|photo link failed|WARN"`);
+  - check a live page with Claude in Chrome (a quick `document.querySelectorAll('.plate').length`), not WebFetch:
+    WebFetch caches pages for about 15 minutes and missed fresh changes.
+- `hugo` is installed locally; build the kit or a site locally for anything that doesn't need the network.
+- **Dropbox connector:** it can list, search, copy and make share links, but it can't upload a file you made
+  (an image, say). Send the file to Enrico and ask him to drop it into the folder.
+- A shared folder link's `get_shared_link_metadata` gives its real path: use that to list the folder.
+- `rm -rf` on content can be refused: move things aside instead.
+- `gh pr create` may be blocked: use `gh api repos/OWNER/REPO/pulls -X POST`. The session can't delete branches:
+  ask Enrico to do it on GitHub.
+- Pushing: Sveltia and bots commit to `main` too. `git pull --rebase origin main` first, then
+  `git -c push.negotiate=true push origin HEAD:main`.
+- Fetching files from Dropbox into a repo when the shell can't: a GitHub Actions job in the private
+  `cardopoli/archive` repo can download and commit them to a scratch branch.
+- Hugo templates: a map key with a dot (Dropbox's `.tag`) can't be used with `where`; use `index . ".tag"`.
+  `resources.GetRemote` can POST (`method`, `headers`, `body`) and takes a `key` to cache by something stable
+  (a Dropbox `content_hash`) when the address changes every build.
+
+## Where to look first when something breaks
+
+| Symptom | Look at |
+| --- | --- |
+| Photo missing | build log "Photos from Dropbox" line; file name spelling; spaces need `![](<...>)` |
+| Folder shows nothing | `dropbox_proxy` in `hugo.toml`; the folder must be shared and in Enrico's Dropbox |
+| Editor won't sign in | `ALLOWED_DOMAINS` on the sign-in worker (docs/shared.md) |
+| Editor "New" greyed out | `create: true` on that collection |
+| CSS or links broken online only | `baseURL`, `relativeURLs` off, `relURL` in templates |
+| Menu all underlined in Safari | `text-decoration` shorthand: docs/tips.md |
+| Old address 404s | the site's 404 page script and `aliases` |

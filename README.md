@@ -112,6 +112,11 @@ Then open http://localhost:1313. Changes show as you save.
 - [docs/handover.md](docs/handover.md): the checklist for a first deploy, a domain move or a handover.
 - [docs/shared.md](docs/shared.md): what's already built and shared (sign-in, Dropbox proxy, Studio, tools,
   archive), the list of sites, and the rules that hold everywhere.
+- [docs/sites/](docs/sites/): how each existing site works - [enricopolicardo.com](docs/sites/enricopolicardo.md),
+  [thiswastomorrow.co.uk](docs/sites/this-was-tomorrow.md), [tools](docs/sites/tools.md).
+- [docs/moving-from-tumblr.md](docs/moving-from-tumblr.md): export, import, redirects, what Tumblr can't do.
+- [docs/ai-notes.md](docs/ai-notes.md): for Claude sessions - Enrico's rules, how the environment behaves, where
+  to look when something breaks.
 
 ## Before you get stuck
 

@@ -21,7 +21,7 @@ Things that already exist and are reused. A new site doesn't remake them; it onl
 | enricopolicardo.com | `cardopoli/enricopolicardo.com` (Hugo in `site/`) | GitHub Pages (`cardopoli.github.io/enricopolicardo.com` until the domain moves) | Photos from Dropbox, Tumblr-style projects and tags, old Tumblr addresses forwarded |
 | cardopoli.com | `cardopoli/cardopoli.com` | | Commercial portfolio |
 
-When a site is set up or moves, update this table.
+How each one works: docs/sites/. When a site is set up or moves, update this table and its page there.
 
 ## Rules that hold everywhere
 
