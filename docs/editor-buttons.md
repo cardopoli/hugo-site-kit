@@ -14,7 +14,9 @@ In Sveltia (`/admin/`), a post's text switched to **Rich text** has a **+** menu
 | Download | file (same choices) and link text | `{{< file src="notes.zip" label="Download the notes" >}}` |
 | Video or sound | a YouTube, Vimeo, SoundCloud or Bandcamp link, optional title | `{{< embed url="..." title="..." >}}` |
 | Dropbox folder | a folder share link | `{{% folder "https://www.dropbox.com/scl/fo/..." %}}` |
-| Video file, YouTube | kept so older codes survive Rich text mode | `{{< video ... >}}`, `{{< youtube-lite ... >}}` |
+| Video file | a Dropbox link (plays straight from Dropbox, so big videos never weigh on the site), a file name in the photos folder, or a small upload; optional still | `{{< video src="..." poster="..." >}}` |
+| Sound file | the same, for mp3/wav; optional title | `{{< audio src="..." title="..." >}}` |
+| YouTube | kept so older codes survive Rich text mode | `{{< youtube-lite ... >}}` |
 
 The built-in image button uploads and places photos as before. Raw mode still shows the plain codes, which can
 also be typed by hand.
