@@ -38,6 +38,20 @@ also be typed by hand.
 
 The post template moves `a.pdf` and `a.yt` onto the stage with the photos, like videos.
 
+## Making the editor easy (as done on enricopolicardo.com, `site/static/admin/config.yml`)
+
+- **Rich text first** (`modes: [rich_text, raw]`), so the + buttons are always there.
+- **Before switching to Rich text, turn hand-written HTML in posts into Markdown**, or Rich text may damage it on
+  save. `scripts/html2md.py` does it for Tumblr-era HTML (b, i, a, br, h1/h2, p, ul/li, small, span) and checks
+  the visible text is unchanged; dry-run first, `--write` to apply. Links to other sites then open in a new tab
+  via `layouts/_default/_markup/render-link.html`.
+- A **"Grid text ends here" button** for `<!--more-->`, so Rich text keeps it.
+- **Few fields up top** (title, date, projects, text, tags), the rest below with plain-English `hint`s; system
+  fields (old ids, aliases) labelled "leave alone" rather than hidden, so their values can't be lost.
+- `icon` on each collection, `- divider: true` between groups, and a **How to** collection: a files collection
+  whose one file (`site/assets/editor-help.md`, not published) is a cheat sheet in plain words.
+- Photo names with spaces work as `![](<name.jpg>)` or `%20`; the fetcher and the photo partial accept both.
+
 ## Notes
 
 - Sveltia's custom buttons only appear in **Rich text** mode. Rich text rewrites the Markdown when it saves:
