@@ -10,7 +10,9 @@ Read this, docs/shared.md and the site's page in docs/sites/ before changing any
 - Check facts (DNS records, addresses, funder wording) against the real source before using them.
 - Never commit secrets or private share links; never read or publish Tumblr `conversations/`.
 - Never delete work: superseded things go to `cardopoli/archive`.
-- Photos live in Dropbox, never in a repo.
+- Photos live in Dropbox, except on enricopolicardo.com (in its private repo, Dropbox as fallback). Never delete
+  a photo to silence a warning: find it or ask.
+- He edits in Firefox.
 
 ## How the session environment behaves (learned the hard way)
 
@@ -24,6 +26,9 @@ Read this, docs/shared.md and the site's page in docs/sites/ before changing any
   (an image, say). Send the file to Enrico and ask him to drop it into the folder.
 - A shared folder link's `get_shared_link_metadata` gives its real path: use that to list the folder.
 - `rm -rf` on content can be refused: move things aside instead.
+- `gh` calls that use GraphQL (`gh workflow run`, `gh pr create`) are refused here. Use REST: e.g.
+  `gh api -X POST repos/OWNER/REPO/actions/workflows/site.yml/dispatches -f ref=main`. `gh cache list` is refused too.
+- Read build timings with `gh run view <id> --json jobs`; a step stuck in "Build" for minutes is image resizing.
 - `gh pr create` may be blocked: use `gh api repos/OWNER/REPO/pulls -X POST`. The session can't delete branches:
   ask Enrico to do it on GitHub.
 - Pushing: Sveltia and bots commit to `main` too. `git pull --rebase origin main` first, then
@@ -38,7 +43,10 @@ Read this, docs/shared.md and the site's page in docs/sites/ before changing any
 
 | Symptom | Look at |
 | --- | --- |
-| Photo missing | build log "Photos from Dropbox" line; file name spelling; spaces need `![](<...>)` |
+| Photo missing | build log "Check local media first" line; Post manager › Check; file name spelling; spaces need `![](<...>)` |
+| Build takes 10+ minutes | every photo being resized: renamed media or a lost `hugo-resources-` cache. Next build is quick |
+| Post not on its project page | `projects:` empty; the folder doesn't set it |
+| Editor says "browser not supported" | Sveltia 0.249 needs a current browser; update it or use Firefox |
 | Folder shows nothing | `dropbox_proxy` in `hugo.toml`; the folder must be shared and in Enrico's Dropbox |
 | Editor won't sign in | `ALLOWED_DOMAINS` on the sign-in worker (docs/shared.md) |
 | Editor "New" greyed out | `create: true` on that collection |

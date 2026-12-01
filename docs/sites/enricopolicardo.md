@@ -1,6 +1,6 @@
 # enricopolicardo.com - how it works
 
-Enrico's art site, moved off Tumblr in Nov 2026. Repo `cardopoli/enricopolicardo.com` (public), Hugo in `site/`,
+Enrico's art site, moved off Tumblr in Nov 2026. Repo `cardopoli/enricopolicardo.com` (**private**, on GitHub Pro since 1 Dec 2026), Hugo in `site/`,
 GitHub Pages. Live at https://enricopolicardo.com/ since 30 Nov 2026 (DNS at GoDaddy: four GitHub A records on
 `@`, `www` CNAME to `cardopoli.github.io`; email records untouched). The domain is disconnected from Tumblr.
 
@@ -11,18 +11,21 @@ never shows off. Tumblr was the content source, not the blueprint.
 
 | Thing | Where |
 | --- | --- |
-| Posts | `site/content/work/<slug>/index.md` (text only). 67 came from Tumblr; new ones made in the editor |
+| Posts | `site/content/work/<project>/<slug>/index.md`, photos beside it in `media/<slug>-01.jpg` etc. The project folder is only for tidiness: the address is `/work/<slug>/`, so every slug must be unique across all folders. Membership of a project page comes from `projects:` in the front matter, not the folder |
 | Projects | `site/content/projects/<slug>/_index.md`; address `/<slug>/` |
 | Tags | front matter `tags:`; address `/tagged/<tag>/` (Tumblr-style grouping) |
 | Menu | `site/data/nav.yml` (editable in the editor: Pages › Menu) |
 | Bio, Tools page | `site/content/bio.md`, `site/content/tools.md` (picks only; the tools live in `cardopoli/tools`) |
 | Landing pages | `type: landing` (e.g. `site/content/thiswastomorrow.md`): pictures, text, link out, funder credit |
 | Funder credit | `site/data/funder.yml`: which projects show the National Lottery / Arts Council England logo and line |
-| Photos | Dropbox `/03_PROJECTS/ZZ_Websites/enricopolicardo.com/photos/` (any subfolders), secret `PHOTOS_URL` |
-| Editor | `/admin/`, Sveltia 0.182.0, `site/static/admin/config.yml` |
-| Build | `.github/workflows/site.yml`: photos from Dropbox, resources cache, `hugo --baseURL "https://enricopolicardo.com/"` |
-| Old addresses | `site/layouts/404.html` (script) + `aliases` in posts |
-| Tumblr importer | `site/tools/import_tumblr.py` (`--library`, `--map`, `--only`, `--resize`, `--link`) |
+| Photos | In the repo, in each post's folder (352 renamed to `<slug>-NN.ext` on 1 Dec 2026). Dropbox `/03_PROJECTS/ZZ_Websites/enricopolicardo.com/photos/` (secret `PHOTOS_URL`) is now only the fallback for a name the repo doesn't have |
+| Editor | `/admin/`, Sveltia 0.249.0 (pinned), `site/static/admin/config.yml`, nested folders (`nested: depth 3`). Needs a current browser: works in Firefox; Chrome 138 says "not supported" |
+| Build | `.github/workflows/site.yml` (the only workflow): checks local media, goes to Dropbox only if something is missing (or `refresh_photos` on a manual run), restores the resized-image cache, `hugo --gc --minify`, fails if the output passes 1 GB |
+| Old addresses | `site/layouts/404.html` (script) reading `site/data/legacy_posts.json` (old Tumblr id > slug), + `aliases` in posts |
+| Media check | `site/tools/fetch_photos.py <library> <site> [--check-only] [--include-drafts]`: finds each post's media, fills gaps from Dropbox, writes the Post manager's `missing.json` |
+| Backups | branches `backup/pre-photo-optimisation-2026-12-01` and `backup/post-media-import-2026-12-01`. The Tumblr importer was removed from `main` (still in git history) |
+
+Full record of the 1 Dec 2026 migration (media into the repo, project folders, native Hugo): docs/sites/enricopolicardo-migration-2026-12-01.json.
 
 ## Post pages ("layout C")
 
@@ -38,7 +41,8 @@ never shows off. Tumblr was the content source, not the blueprint.
 
 ## Photos in posts
 
-See docs/photos-from-dropbox.md. On this site: `![](name.jpg)` (found anywhere in the photos folder),
+Normal case: upload in the editor, or `![](media/<slug>-01.jpg)` for a file in the post's folder. Still works, see
+docs/photos-from-dropbox.md: `![](name.jpg)` (found in the post folder, else anywhere in the Dropbox photos folder),
 `![](<name with spaces.jpg>)`, pasted Dropbox file links, `{{% folder "folder link" %}}`. Covers likewise.
 Photos written one after another form one strip; the post template pulls every photo into a single strip.
 
@@ -50,7 +54,7 @@ Favicon: a dot drifting slowly dusty pink > red > forest green (`site/assets/js/
 
 ## Old addresses
 
-The 404 page forwards: Tumblr `/post/<id>/...` (via each post's `tumblr_id`), `/tagged/<tag>` (to the project
+The 404 page forwards: Tumblr `/post/<id>/...` (via `data/legacy_posts.json`; the `tumblr_id` field is gone), `/tagged/<tag>` (to the project
 page), `/page/N` (home), the This Was Tomorrow landing slugs, and the old tool paths (to
 `https://cardopoli.github.io/tools/`). All 67 old post addresses tested on the live domain, 30 Nov 2026.
 
@@ -61,9 +65,24 @@ page), `/page/N` (home), the This Was Tomorrow landing slugs, and the old tool p
   England DYCP project. Visits, On Subtraction, one post per install (tag `installs`), the reel. These carry the
   National Lottery credit. The `/thiswastomorrow/` landing page links to thiswastomorrow.co.uk.
 
+## Editor and folders (tested 1 Dec 2026)
+
+- A new post made in the editor inside a project folder lands there (`work/is-this-the-future/test/index.md`),
+  and an uploaded image goes next to `index.md`, not into `media/`. Both work.
+- The folder doesn't fill in `projects:`. Pick the project in the post's Projects field too, or it won't show on
+  the project page.
+- If a new post still gets a `tumblr_id:` line, the browser has the old editor settings cached: reload `/admin/`
+  with the cache cleared. The line is harmless.
+
 ## Working on it
 
 - The editor and a bot also commit to `main`: always rebase on `origin/main` before pushing.
-- After a push, the build log's "Photos from Dropbox" step says `N photos copied, M missing`. Expect 0 missing.
+- After a push, the build log's "Check local media first" step says `0 photos copied, 0 missing`. If it isn't 0,
+  the build fetches the Dropbox library (slow) and the Post manager's Check tab lists what was missing.
+- Builds take about 2 minutes. A build that has to resize every photo (after renaming them all, or with no cache)
+  takes about 12 (1,430 images on 1 Dec 2026); the next one reuses the cache.
+- A commit made by a GitHub Actions job (with `GITHUB_TOKEN`) does not start a new build: such a job has to build
+  and deploy itself, or be followed by a manual "Run workflow".
+- Hugo warns `.Site.Data was deprecated`: `site.Data.legacy_posts` in `404.html` should become `hugo.Data.legacy_posts`.
 - The `relativeURLs` setting stays off (it broke the CSS path under `/enricopolicardo.com/`); use `relURL`.
 - The logo links to `site.Home.RelPermalink`, so it goes to the right place before and after the domain move.

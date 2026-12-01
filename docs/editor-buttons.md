@@ -55,7 +55,8 @@ The post template moves `a.pdf` and `a.yt` onto the stage with the photos, like 
 ## Post manager (bulk changes and order), enricopolicardo.com `site/static/admin/manage/index.html`
 
 A single page at `/admin/manage/`, next to the editor, reusing the editor's sign-in (Sveltia keeps the GitHub token
-in `localStorage['sveltia-cms.user']`, same origin). It reads every post in one GitHub GraphQL call and saves all
+in `localStorage['sveltia-cms.user']`, same origin). It finds every `index.md` with the REST tree call (posts sit in project folders, any depth), reads them with
+GraphQL in batches of 30, and saves all
 changes as **one commit** (git trees API), so the site rebuilds once. It only rewrites the `tags`, `projects` and
 `draft` lines of a post, re-applying the changes on the newest version at save time, plus `data/order.yml`.
 
