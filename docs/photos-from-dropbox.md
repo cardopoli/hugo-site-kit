@@ -3,7 +3,7 @@
 For a photo-led site: the photos stay in Dropbox and the repository holds only text. Every build pulls in just the
 photos the pages use, makes sized copies (small for phones, large for the full-screen view) and publishes them.
 Works on GitHub Pages and on Cloudflare. Built and proven on enricopolicardo.com, which has since moved to the
-hybrid below (photos in the repo, Dropbox as fallback).
+verified Dropbox restoration and Cloudflare deployment described in [the migration guide](cloudflare-media-migration.md).
 
 There are three ways to put a photo on a page. Mix them freely.
 
@@ -60,7 +60,9 @@ Remove `"term"` from `disableKinds` so the group pages exist, and add a `term.ht
 field is a relation to a projects collection (`value_field: slug`) and tags a plain list. Copy the templates from
 the enricopolicardo.com repo (`site/layouts/projects`, `site/layouts/tags`, `site/static/admin/config.yml`).
 
-## Hybrid: photos in the repo, Dropbox as fallback (enricopolicardo.com since 1 Dec 2026)
+## Historical hybrid: photos in the repo, Dropbox as fallback
+
+This was an intermediate approach, superseded on enricopolicardo.com by verified Dropbox restoration on 1 Dec 2026. For the current workflow see [the migration guide](cloudflare-media-migration.md).
 
 Downloading the whole Dropbox library on every build got slow. The fix: keep the photos a site actually uses in each
 post's folder in the repo, and only go to Dropbox when a page names a file the repo doesn't have.

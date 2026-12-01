@@ -1,8 +1,7 @@
 # enricopolicardo.com - how it works
 
 Enrico's art site, moved off Tumblr in Nov 2026. Repo `cardopoli/enricopolicardo.com` (**private**, on GitHub Pro since 1 Dec 2026), Hugo in `site/`,
-GitHub Pages. Live at https://enricopolicardo.com/ since 30 Nov 2026 (DNS at GoDaddy: four GitHub A records on
-`@`, `www` CNAME to `cardopoli.github.io`; email records untouched). The domain is disconnected from Tumblr.
+Cloudflare Workers static assets, built by GitHub Actions. Live at https://enricopolicardo.com/. User confirmed Cloudflare registrar transfer and functional domain on 1 Dec 2026; independent custom-domain routing check remains outstanding. Previously GitHub Pages and GoDaddy. The domain is disconnected from Tumblr. See [migration guide](../cloudflare-media-migration.md).
 
 Direction (Enrico): an artist portfolio, "simple but a bit weird". Elegant and modern, the technology underneath
 never shows off. Tumblr was the content source, not the blueprint.
@@ -18,14 +17,14 @@ never shows off. Tumblr was the content source, not the blueprint.
 | Bio, Tools page | `site/content/bio.md`, `site/content/tools.md` (picks only; the tools live in `cardopoli/tools`) |
 | Landing pages | `type: landing` (e.g. `site/content/thiswastomorrow.md`): pictures, text, link out, funder credit |
 | Funder credit | `site/data/funder.yml`: which projects show the National Lottery / Arts Council England logo and line |
-| Photos | In the repo, in each post's folder (352 renamed to `<slug>-NN.ext` on 1 Dec 2026). Dropbox `/03_PROJECTS/ZZ_Websites/enricopolicardo.com/photos/` (secret `PHOTOS_URL`) is now only the fallback for a name the repo doesn't have |
+| Photos | 397 verified originals now in Dropbox, restored into existing post bundles from the permanent manifest and CI cache; new local uploads and PHOTOS_URL fallback still supported |
 | Editor | `/admin/`, Sveltia 0.249.0 (pinned), `site/static/admin/config.yml`, nested folders (`nested: depth 3`). Needs a current browser: works in Firefox; Chrome 138 says "not supported" |
-| Build | `.github/workflows/site.yml` (the only workflow): checks local media, goes to Dropbox only if something is missing (or `refresh_photos` on a manual run), restores the resized-image cache, `hugo --gc --minify`, fails if the output passes 1 GB |
+| Build | `.github/workflows/site.yml`: restore verified originals, resolve fallback media, reuse resource cache, Hugo build, incremental Cloudflare deployment; Pages fallback controlled by CLOUDFLARE_ONLY |
 | Old addresses | `site/layouts/404.html` (script) reading `site/data/legacy_posts.json` (old Tumblr id > slug), + `aliases` in posts |
 | Media check | `site/tools/fetch_photos.py <library> <site> [--check-only] [--include-drafts]`: finds each post's media, fills gaps from Dropbox, writes the Post manager's `missing.json` |
-| Backups | branches `backup/pre-photo-optimisation-2026-12-01` and `backup/post-media-import-2026-12-01`. The Tumblr importer was removed from `main` (still in git history) |
+| Backups | `backup/pre-dropbox-media-cleanup` preserves all 397 originals; earlier photo/import backup branches remain. Git history untouched |
 
-Full record of the 1 Dec 2026 migration (media into the repo, project folders, native Hugo): docs/sites/enricopolicardo-migration-2026-12-01.json.
+Current media and hosting migration: [cloudflare-media-migration.md](../cloudflare-media-migration.md). The earlier import into Git was superseded by the verified Dropbox cleanup.
 
 ## Post pages ("layout C")
 
@@ -41,7 +40,7 @@ Full record of the 1 Dec 2026 migration (media into the repo, project folders, n
 
 ## Photos in posts
 
-Normal case: upload in the editor, or `![](media/<slug>-01.jpg)` for a file in the post's folder. Still works, see
+Existing verified media is restored at build time, so its old relative paths still work. New uploads in the editor remain local until verified. Use `![](media/<slug>-01.jpg)` for a file in the post's folder. Still works, see
 docs/photos-from-dropbox.md: `![](name.jpg)` (found in the post folder, else anywhere in the Dropbox photos folder),
 `![](<name with spaces.jpg>)`, pasted Dropbox file links, `{{% folder "folder link" %}}`. Covers likewise.
 Photos written one after another form one strip; the post template pulls every photo into a single strip.
@@ -79,8 +78,7 @@ page), `/page/N` (home), the This Was Tomorrow landing slugs, and the old tool p
 - The editor and a bot also commit to `main`: always rebase on `origin/main` before pushing.
 - After a push, the build log's "Check local media first" step says `0 photos copied, 0 missing`. If it isn't 0,
   the build fetches the Dropbox library (slow) and the Post manager's Check tab lists what was missing.
-- Builds take about 2 minutes. A build that has to resize every photo (after renaming them all, or with no cache)
-  takes about 12 (1,430 images on 1 Dec 2026); the next one reuses the cache.
+- The latest media-specific cache key avoids cache churn from ordinary prose and CSS changes. Performance has not yet been benchmarked after the optimisation. Cold builds still need originals and Hugo resources.
 - A commit made by a GitHub Actions job (with `GITHUB_TOKEN`) does not start a new build: such a job has to build
   and deploy itself, or be followed by a manual "Run workflow".
 - Hugo warns `.Site.Data was deprecated`: `site.Data.legacy_posts` in `404.html` should become `hugo.Data.legacy_posts`.

@@ -1,6 +1,6 @@
 # Hosting on GitHub Pages instead of Cloudflare
 
-Fine for a simple or photo-led site (enricopolicardo.com runs this way). What you lose: clean `/pdf/` addresses,
+Fine for a simple or photo-led site. enricopolicardo.com previously ran this way; it now uses Cloudflare with GitHub Actions as builder (see [migration guide](cloudflare-media-migration.md)). What you lose: clean `/pdf/` addresses,
 Dropbox PDFs in the reader, big files in R2 and live `{{< gallery >}}` folders (all of these need the Cloudflare
 worker). Uploaded PDFs still work, and Dropbox photos and `{{% folder %}}` work fully
 (docs/photos-from-dropbox.md).

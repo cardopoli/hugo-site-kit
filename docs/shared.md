@@ -18,7 +18,7 @@ Things that already exist and are reused. A new site doesn't remake them; it onl
 | --- | --- | --- | --- |
 | thiswastomorrow.co.uk | `cardopoli/this-was-tomorrow` | Cloudflare | The original: Studio, Dropbox galleries, map |
 | Desire Lines Editions | `cardopoli/desire-lines-editions` | Cloudflare | The kit's base: catalogue, PDF reader, R2 storage |
-| enricopolicardo.com | `cardopoli/enricopolicardo.com` (private, Hugo in `site/`) | GitHub Pages (GitHub Pro), custom domain since 30 Nov 2026 (DNS at GoDaddy) | Photos in the repo with Dropbox fallback, posts in project folders, projects and tags, old Tumblr addresses forwarded |
+| enricopolicardo.com | `cardopoli/enricopolicardo.com` (private, Hugo in `site/`) | Cloudflare Workers, GitHub Actions build; domain moved to Cloudflare (user confirmed 1 Dec 2026) | Verified Dropbox originals, cached Hugo media, projects/tags, old Tumblr redirects |
 | cardopoli.com | `cardopoli/cardopoli.com` | | Commercial portfolio |
 
 How each one works: docs/sites/. When a site is set up or moves, update this table and its page there.
@@ -28,8 +28,7 @@ How each one works: docs/sites/. When a site is set up or moves, update this tab
 - **Never commit secrets or private links.** Share links, tokens and keys go in the host's secrets, never in a file:
   a hidden file in a public repo is still public. The Tumblr backup links (they include private messages) stay
   switched off.
-- **Photos live in Dropbox by default** (docs/photos-from-dropbox.md), which keeps repos small. Exception:
-  enricopolicardo.com keeps its published photos in its private repo, with Dropbox as fallback (same doc, "Hybrid").
+- **Photos live in Dropbox by default** (docs/photos-from-dropbox.md), which keeps repos small. Existing enricopolicardo.com media is hash-verified and restored from Dropbox; new uploads can still be local. See [migration guide](cloudflare-media-migration.md).
 - **Nothing is deleted.** Replaced work goes to `cardopoli/archive`.
 - **Ask before changing** anything that's live, and check facts (addresses, DNS records, wording on funder logos)
   against the real source before using them.

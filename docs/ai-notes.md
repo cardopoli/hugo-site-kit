@@ -1,6 +1,6 @@
 # Notes for AI sessions (Claude) working on these sites
 
-Read this, docs/shared.md and the site's page in docs/sites/ before changing anything.
+Read this, docs/shared.md and the site's page in docs/sites/ before changing anything. For media/hosting changes also read docs/cloudflare-media-migration.md.
 
 ## Enrico's rules
 
@@ -10,8 +10,7 @@ Read this, docs/shared.md and the site's page in docs/sites/ before changing any
 - Check facts (DNS records, addresses, funder wording) against the real source before using them.
 - Never commit secrets or private share links; never read or publish Tumblr `conversations/`.
 - Never delete work: superseded things go to `cardopoli/archive`.
-- Photos live in Dropbox, except on enricopolicardo.com (in its private repo, Dropbox as fallback). Never delete
-  a photo to silence a warning: find it or ask.
+- Photos live in Dropbox, including the 397 verified originals on enricopolicardo.com. Never delete a photo to silence a warning. Retain the permanent restoration manifest; use the recovery branch if an original is missing. New uploads may still be local.
 - He edits in Firefox.
 
 ## How the session environment behaves (learned the hard way)
@@ -44,7 +43,7 @@ Read this, docs/shared.md and the site's page in docs/sites/ before changing any
 | Symptom | Look at |
 | --- | --- |
 | Photo missing | build log "Check local media first" line; Post manager › Check; file name spelling; spaces need `![](<...>)` |
-| Build takes 10+ minutes | every photo being resized: renamed media or a lost `hugo-resources-` cache. Next build is quick |
+| Build takes 10+ minutes | check original cache, media revision key, remote fetches and Hugo resource cache; do not assume all processed images were newly resized |
 | Post not on its project page | `projects:` empty; the folder doesn't set it |
 | Editor says "browser not supported" | Sveltia 0.249 needs a current browser; update it or use Firefox |
 | Folder shows nothing | `dropbox_proxy` in `hugo.toml`; the folder must be shared and in Enrico's Dropbox |
@@ -53,4 +52,5 @@ Read this, docs/shared.md and the site's page in docs/sites/ before changing any
 | CSS or links broken online only | `baseURL`, `relativeURLs` off, `relURL` in templates |
 | Menu all underlined in Safari | `text-decoration` shorthand: docs/tips.md |
 | Editor buttons missing | they only show in Rich text mode; `admin/components.js` loaded after Sveltia; console errors in /admin/ |
+| Pages deploy fails but Cloudflare succeeds | check artifact upload and Cloudflare logs separately; see migration guide |
 | Old address 404s | the site's 404 page script and `aliases` |

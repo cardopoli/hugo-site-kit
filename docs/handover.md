@@ -14,7 +14,7 @@ something that has gone wrong before. Tick it on the site's own repo (an issue, 
 | `{{< gallery >}}`, Dropbox PDFs, R2 | yes | no (needs the worker) |
 | Guide | README steps 1-5 | docs/github-pages.md |
 
-Both can use docs/photos-from-dropbox.md. Decide once; moving later is easy but means redoing DNS.
+Both can use docs/photos-from-dropbox.md. For large existing sites, the tested GitHub Actions to Cloudflare route with verified Dropbox restoration is documented in [cloudflare-media-migration.md](cloudflare-media-migration.md). Do not remove the previous publishing target until the new custom domain is verified.
 
 ## 2. Before the first deploy
 
@@ -56,7 +56,15 @@ Both can use docs/photos-from-dropbox.md. Decide once; moving later is easy but 
    the new pages (the 404 page forwards known patterns; see enricopolicardo.com's `site/layouts/404.html`).
 5. Update docs/shared.md.
 
-## 5. Handing it to someone else
+## 5. For a media migration
+
+- [ ] Inventory Dropbox and Git files, verify bytes against Git blob hashes; file-size matches alone are insufficient.
+- [ ] Test restoration in a disposable build, preview and confirm media functionality.
+- [ ] Create recovery branch and remove only unchanged verified duplicates; preserve manifest and restore script.
+- [ ] Verify custom domain and email DNS before disabling old publishing. Use CLOUDFLARE_ONLY=true on the reference workflow only after cutover.
+- [ ] Record successful runs and remaining untested steps in site-specific docs.
+
+## 6. Handing it to someone else
 
 - [ ] They have a GitHub account with write access to the repo (Settings › Collaborators).
 - [ ] They can sign in at `/admin/` (their GitHub account, same sign-in worker).
