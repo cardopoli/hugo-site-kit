@@ -20,3 +20,7 @@ Optional /admin/start/ editorial dashboard links to the existing CMS, Organise w
 ## Integration and verification
 
 Use the reference site's layouts/partials/cover.html, card.html, pager-item.html and existing responsive image and PDF helpers; adapt paths and CSS to each site. Verify build and actual Cloudflare deployment, old cover appearance, old more summaries, YouTube fallback, explicit none/custom, missing thumbnail behaviour, PDF canvas sizing, mobile and CMS editing. Check that the manager preserves new fields. Do not blindly copy photography configuration into a publication or audio-focused site. Production and browser checks for the reference implementation were still in progress at the time of writing.
+
+## Native rich-text toolbar customisation
+
+Verified against Sveltia v0.249.0 source: the field-based editor component API supports `trigger: 'button'` for direct toolbar placement; native image uses this same mechanism. Reference artist-site commit 9bc5d99a31287167743d7db33a290730320f5b11 adds direct controls for Dropbox gallery, video/audio embed and PDF. Keep uploaded video/audio, download and compatibility components in Insert to reduce crowding. Preserve component IDs and shortcode serializers. Check desktop/mobile toolbar layout and insertion/save/reopen before adopting on other sites. No fork, global CSS overrides or DOM interception required. JavaScript syntax checked; live browser verification outstanding.
