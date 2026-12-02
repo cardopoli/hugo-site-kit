@@ -95,3 +95,8 @@ For a nested photography site, retain the final bundle slug and use stable publi
 Reference implementation: cardopoli/enricopolicardo.com commit 9f65642f4e38406c6b9306d0a28a9a64039f425f, site/static/admin/manage/index.html. The move of three Mitteleuropa bundles from unpublishables to mitteleuropa changed 51 manifest destinations; all 397 original identities were preserved. JavaScript syntax and resulting repository tree were checked; browser interaction and production deployment were not yet verified.
 
 Cloudflare cutover: production apex and www custom domains were configured after removing the obsolete GitHub Pages A/CNAME records. Preserve email DNS. GitHub Pages is no longer the production host; workflow run 46785166012 confirmed Cloudflare deployment with Pages steps skipped. The user reported unpublishing Pages; the unpublish operation itself was not independently checked.
+
+
+## Optional photography editorial UX
+
+See [Editorial UX](../editorial-ux.md) for cover and preview settings, legacy compatibility, and purpose-specific editing recipes. Do not apply the photography schema to the default flat catalogue.

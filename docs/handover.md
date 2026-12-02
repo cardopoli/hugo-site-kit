@@ -76,3 +76,8 @@ Both can use docs/photos-from-dropbox.md. For large existing sites, the tested G
 ## Nested photography collections
 
 See [Nested collections](nested-collections.md) for the explicit folder-move policy, manifest migration and Mitteleuropa regression. The existing flat kit catalogue is not converted to nested mode by default.
+
+
+## Optional photography editorial UX
+
+See [Editorial UX](editorial-ux.md) for cover and preview settings, legacy compatibility, and purpose-specific editing recipes. Do not apply the photography schema to the default flat catalogue.

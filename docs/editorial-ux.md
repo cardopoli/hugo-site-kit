@@ -1,0 +1,22 @@
+# Editorial UX for photography sites
+
+Optional module, not a new default for the publishing catalogue. Reference site: cardopoli/enricopolicardo.com, commits ce7a1fa6008eaa3578f8d30c1b00f16d5c79a2d9 and c4bbd80cfe66c8d9781268a3248641021a73235a.
+
+## Data contract
+
+Keep existing Markdown, project arrays, post slugs, cover field and more markers intact. Add optional top-level fields:
+- cover_mode: legacy (default when missing), auto, custom, none. Existing image overrides auto; none suppresses images. Legacy retains previous explicit cover or text-only behaviour, except YouTube thumbnails may be added when no custom cover exists.
+- preview_mode: legacy (default when missing), auto, custom, none.
+- preview_text: plain short grid caption when custom is selected.
+
+Automatic cover: manually selected image first; then a YouTube thumbnail fetched at build time through the existing resource resolver; then first rendered photo, video poster or PDF first page in auto mode only. PDF covers use the existing lazy reader script. No automatic cover for arbitrary Vimeo, Bandcamp or SoundCloud links unless an image is supplied. Preview auto extracts opening text from rendered content; legacy uses Hugo Summary and existing separators. Full post body unchanged.
+
+## Interface
+
+Reorder Sveltia fields: title/subtitle/projects, full content, cover settings, preview settings, date/visibility, tags/internal name. Use plain language. Keep top-level fields so existing managers can continue patching individual front matter fields. Do not move existing data into nested objects merely for visual grouping. Keep media shortcode identifiers stable; change labels only.
+
+Optional /admin/start/ editorial dashboard links to the existing CMS, Organise work and Site design. Recipes for photography, moving image, publications, sound, writing and mixed media use Sveltia's documented /#/collections/work/new?cover_mode=auto&preview_mode=custom syntax; confirm query prefill in the pinned CMS version and nested folder creation before relying on it. No additional authentication or database. The dashboard is not a replacement for the native editor.
+
+## Integration and verification
+
+Use the reference site's layouts/partials/cover.html, card.html, pager-item.html and existing responsive image and PDF helpers; adapt paths and CSS to each site. Verify build and actual Cloudflare deployment, old cover appearance, old more summaries, YouTube fallback, explicit none/custom, missing thumbnail behaviour, PDF canvas sizing, mobile and CMS editing. Check that the manager preserves new fields. Do not blindly copy photography configuration into a publication or audio-focused site. Production and browser checks for the reference implementation were still in progress at the time of writing.

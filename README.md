@@ -128,3 +128,8 @@ Then open http://localhost:1313. Changes show as you save.
 ## Nested photo collections
 
 For physical bundle moves, taxonomy membership, media manifest safety and the reference manager, see [Nested collections](docs/nested-collections.md). The default flat publishing catalogue is unchanged.
+
+
+## Optional photography editorial UX
+
+See [Editorial UX](docs/editorial-ux.md) for cover and preview settings, legacy compatibility, and purpose-specific editing recipes. Do not apply the photography schema to the default flat catalogue.
