@@ -54,3 +54,8 @@ Read this, docs/shared.md and the site's page in docs/sites/ before changing any
 | Editor buttons missing | they only show in Rich text mode; `admin/components.js` loaded after Sveltia; console errors in /admin/ |
 | Pages deploy fails but Cloudflare succeeds | check artifact upload and Cloudflare logs separately; see migration guide |
 | Old address 404s | the site's 404 page script and `aliases` |
+
+
+## Nested photography collections
+
+See [Nested collections](nested-collections.md) for the explicit folder-move policy, manifest migration and Mitteleuropa regression. The existing flat kit catalogue is not converted to nested mode by default.

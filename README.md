@@ -123,3 +123,8 @@ Then open http://localhost:1313. Changes show as you save.
 ## Before you get stuck
 
 [docs/tips.md](docs/tips.md) lists every problem we've already hit and its fix. Worth a skim before you start.
+
+
+## Nested photo collections
+
+For physical bundle moves, taxonomy membership, media manifest safety and the reference manager, see [Nested collections](docs/nested-collections.md). The default flat publishing catalogue is unchanged.

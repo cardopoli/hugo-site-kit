@@ -71,3 +71,8 @@ Both can use docs/photos-from-dropbox.md. For large existing sites, the tested G
 - [ ] They know the photos folder in Dropbox (shared with them), and that file names are what matter.
 - [ ] They have the Studio address and the tools address.
 - [ ] They've read docs/tips.md.
+
+
+## Nested photography collections
+
+See [Nested collections](nested-collections.md) for the explicit folder-move policy, manifest migration and Mitteleuropa regression. The existing flat kit catalogue is not converted to nested mode by default.

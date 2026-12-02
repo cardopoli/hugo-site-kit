@@ -70,3 +70,8 @@ Reference optimisation commit 5a712892e256644b673c9d862367a2b1c0a05165. Not yet 
 - [Restoration test](https://github.com/cardopoli/enricopolicardo.com/actions/runs/46748626218)
 - [Cleanup build](https://github.com/cardopoli/enricopolicardo.com/actions/runs/46756398445)
 - [Site-specific notes](sites/enricopolicardo.md)
+
+
+## Nested photography collections
+
+See [Nested collections](nested-collections.md) for the explicit folder-move policy, manifest migration and Mitteleuropa regression. The existing flat kit catalogue is not converted to nested mode by default.
