@@ -51,3 +51,9 @@ failure the visitor downloads the file and is asked to email it. On cardopoli.co
 4. On the site's worker, as **Secrets**: `INBOX_APP_KEY`, `INBOX_APP_SECRET`, `INBOX_REFRESH_TOKEN`; put
    `CLIENTS_ROOT` in `wrangler.jsonc` `vars`. Deploy.
 5. Make `<CLIENTS_ROOT>/<CODE>/` for a client, send them `/brief/?c=<CODE>`.
+
+## Alert email
+Each saved form emails the owner (Brevo transactional API, `POST https://api.brevo.com/v3/smtp/email`):
+who, business, what they need, their email as reply-to, where it's saved, a Dropbox link.
+Set-up: Brevo › SMTP & API › API keys › generate one; Brevo › Senders › add and verify the `ALERT_FROM` address;
+on the site's worker add the Secret `BREVO_API_KEY`; set `ALERT_TO` and `ALERT_FROM` in `wrangler.jsonc` vars.

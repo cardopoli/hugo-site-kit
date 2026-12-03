@@ -18,7 +18,8 @@ add a row here and a short page in docs/ the same day (see "Procedure" below).
 | Funnels | Campaign pages `/go/<name>/`: page → form → booking link, each step optional; service buttons that steer the form | On cardopoli.com (`/go/start/`) | `layouts/go/`, `content/go/`, Sveltia › Funnels | docs/forms-and-funnels.md |
 | Client projects | Client profile (`/studio/<client>/profile`) and project briefs (`/studio/<client>/<project>/brief`, numbered project folder) in Dropbox; deliverables pages next | Brief part live on cardopoli.com; pages planned | `cardopoli/cardopoli.com`: `src/inbox.js`, `src/worker.js`, `static/brief/` | docs/client-projects.md |
 | Email-code login | Client pages behind a code sent by email (Cloudflare Access) | Planned | - | docs/client-projects.md |
-| Follow-up emails | An email after a form is sent (Brevo) | Planned | - | docs/forms-and-funnels.md |
+| Alert email | An email to the owner whenever a form lands: who, what, where it's saved | Built on cardopoli.com (needs `BREVO_API_KEY`) | `cardopoli/cardopoli.com`: `alert()` in `src/inbox.js`, `ALERT_TO`/`ALERT_FROM` in `wrangler.jsonc` | docs/client-projects.md |
+| Follow-up emails | An email to the person after a form is sent (Brevo) | Planned | - | docs/forms-and-funnels.md |
 | Forms into Dropbox | Sent forms filed into `<CLIENTS_ROOT>/<code>/_inbox/` | Live on cardopoli.com (`/04_CLIENTS`, tested 3 Dec 2026) | `cardopoli/cardopoli.com`: `src/inbox.js`, `/inbox` and `CLIENTS_ROOT` in `wrangler.jsonc`, `static/brief/brief.js` | docs/client-projects.md |
 
 ## Procedure (every session, every site)
