@@ -12,6 +12,9 @@ From cardopoli.com (Dec 2026). Code: `cardopoli/cardopoli.com` › `static/brief
   Questions with nothing to show (no pictures yet, no upload link) are left out by themselves.
 - Answers are kept in the visitor's browser as they go. On Send: a `<form>-<code>-<date>.md` file with the main
   answers as properties at the top (Obsidian-friendly). Planned: the Dropbox inbox (docs/client-projects.md).
+- **Steering choice:** a form can name a `selector` (a pick-several question, e.g. `needs`). Sections with `when`
+  (a list of its options) show only when one of those is picked; hidden sections are left out of the answers.
+  `?pick=photos,video` ticks options in advance. Example: cardopoli.com `forms/start.json`.
 - Wording is the site owner's to write; placeholders in [brackets] until then.
 
 ## Funnels
@@ -20,6 +23,9 @@ From cardopoli.com (Dec 2026). Code: `cardopoli/cardopoli.com` › `static/brief
   2. optional form (`form: <name>`), opened with the campaign name as its code;
   3. optional booking link (`booking_url`): after the form's Send, or straight from the button when there's no form.
 - Kept out of search engines and the sitemap (`cascade` in `content/go/_index.md`); the `/go/` list isn't built.
+- `client:` = the Dropbox client folder the answers go to (default: the campaign name), e.g. `leads`.
+- `picks: true` shows the form's steering options as buttons, each opening the form with that option ticked
+  (example: cardopoli.com `/go/start/`).
 - `example` + `forms/example-intake.json` are the template to duplicate.
 - Planned: follow-up emails through Brevo after Send (needs a worker; the key stays in Cloudflare settings).
 

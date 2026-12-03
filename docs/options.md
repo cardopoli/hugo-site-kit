@@ -15,7 +15,7 @@ add a row here and a short page in docs/ the same day (see "Procedure" below).
 | Photo grid look | White masonry grid, calm post pages, keyboard paging | On cardopoli.com | `cardopoli/cardopoli.com`: `layouts/index.html`, `layouts/work/`, `layouts/partials/grid.html`, `cover.html`, `static/css/cardopoli.css` | Copy those files; docs/sites/cardopoli.md |
 | Page colours (palette) | Every page/post picks a Page and Text colour from a fixed palette in the editor | On cardopoli.com | `layouts/_default/baseof.html` (colour block), `static/admin/config.yml` (select lists), `data/palette.yml` | docs/page-colours.md |
 | Forms | Questionnaires edited in the editor, one page for all forms, answers as an Obsidian-ready .md | On cardopoli.com | `static/brief/`, Sveltia › Forms | docs/forms-and-funnels.md |
-| Funnels | Campaign pages `/go/<name>/`: page → form → booking link, each step optional | On cardopoli.com | `layouts/go/`, `content/go/`, Sveltia › Funnels | docs/forms-and-funnels.md |
+| Funnels | Campaign pages `/go/<name>/`: page → form → booking link, each step optional; service buttons that steer the form | On cardopoli.com (`/go/start/`) | `layouts/go/`, `content/go/`, Sveltia › Funnels | docs/forms-and-funnels.md |
 | Client projects | `/studio/<client>/<project>/brief` makes a numbered project folder in Dropbox; deliverables pages next | Brief part live on cardopoli.com; pages planned | `cardopoli/cardopoli.com`: `src/inbox.js`, `src/worker.js`, `static/brief/` | docs/client-projects.md |
 | Email-code login | Client pages behind a code sent by email (Cloudflare Access) | Planned | - | docs/client-projects.md |
 | Follow-up emails | An email after a form is sent (Brevo) | Planned | - | docs/forms-and-funnels.md |
