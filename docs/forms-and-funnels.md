@@ -26,7 +26,8 @@ From cardopoli.com (Dec 2026). Code: `cardopoli/cardopoli.com` › `static/brief
 - `client:` = the Dropbox client folder the answers go to (default: the campaign name), e.g. `leads`.
 - `picks: true` shows the form's steering options as buttons, each opening the form with that option ticked
   (example: cardopoli.com `/go/start/`).
-- `example` + `forms/example-intake.json` are the template to duplicate.
+- Live examples on cardopoli.com: `hello` (quick first contact) and `start` (service picker); duplicate one to start.
+- Tip: reload /admin/ (Cmd+Shift+R) before editing; an editor tab left open from before can save old content back.
 - Planned: follow-up emails through Brevo after Send (needs a worker; the key stays in Cloudflare settings).
 
 ## Adding them to another kit site
