@@ -1,0 +1,30 @@
+# Options: everything a kit site can have, and where it comes from
+
+The menu of finished pieces. Each one has been built and tested on a real site; this page says what it is,
+where the working code lives and how to add it. **Keep it current:** whenever a site gains something reusable,
+add a row here and a short page in docs/ the same day (see "Procedure" below).
+
+| Option | What it gives | Status | Code lives in | How to add it |
+| --- | --- | --- | --- | --- |
+| Editor (Sveltia) | Edit text, photos, PDFs, design in the browser | In the kit | `static/admin/` | Comes with the kit; docs/sign-in.md |
+| Catalogue + PDF reader | Covers, entry pages, full-screen reader | In the kit | `layouts/work/` | Comes with the kit |
+| Photos from Dropbox | `![](name.jpg)`, `{{% folder %}}`, galleries | In the kit | `layouts/_default/_markup/`, `scripts/` | docs/photos-from-dropbox.md |
+| Studio | Embeds, QR, ISBN, colour, type | In the kit | `static/tools/studio.html` | docs/shared.md |
+| Tumblr move | Import tool, old-address forwarding, video/YouTube shortcodes | In the kit | `scripts/import_tumblr.py`, `layouts/404.html`, `layouts/shortcodes/` | docs/moving-from-tumblr.md |
+| Nested photo collections | Projects as folders, manifest-safe moves | Optional | `examples/nested-photo-site/` | docs/nested-collections.md |
+| Photo grid look | White masonry grid, calm post pages, keyboard paging | On cardopoli.com | `cardopoli/cardopoli.com`: `layouts/index.html`, `layouts/work/`, `layouts/partials/grid.html`, `cover.html`, `static/css/cardopoli.css` | Copy those files; docs/sites/cardopoli.md |
+| Page colours (palette) | Every page/post picks a Page and Text colour from a fixed palette in the editor | On cardopoli.com | `layouts/_default/baseof.html` (colour block), `static/admin/config.yml` (select lists), `data/palette.yml` | docs/page-colours.md |
+| Forms | Questionnaires edited in the editor, one page for all forms, answers as an Obsidian-ready .md | On cardopoli.com | `static/brief/`, Sveltia › Forms | docs/forms-and-funnels.md |
+| Funnels | Campaign pages `/go/<name>/`: page → form → booking link, each step optional | On cardopoli.com | `layouts/go/`, `content/go/`, Sveltia › Funnels | docs/forms-and-funnels.md |
+| Client projects | Dropbox folders per client and project, client page of deliverables | Planned (agreed 3 Dec 2026) | - | docs/client-projects.md |
+| Email-code login | Client pages behind a code sent by email (Cloudflare Access) | Planned | - | docs/client-projects.md |
+| Follow-up emails | An email after a form is sent (Brevo) | Planned | - | docs/forms-and-funnels.md |
+| Forms into Dropbox | A worker files answers into `Clients/<code>/` | Planned | - | docs/client-projects.md |
+
+## Procedure (every session, every site)
+
+1. Build on the site first, test it there.
+2. If it's reusable, add or update its row above (status, where the code lives) and its page in docs/.
+3. If it's general enough for every new site, move the code into the kit itself and mark it "In the kit".
+4. Update docs/shared.md (sites table) and docs/sites/<site>.md.
+5. Keep secrets out: anything with a key or private link stays in the host's settings, never in these files.

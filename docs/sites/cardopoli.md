@@ -1,0 +1,55 @@
+# cardopoli.com
+
+Enrico's commercial site (photography, art direction, visual marketing). Rebuilt from hugo-site-kit in Dec 2026 (on `main` since 3 Dec), ready to replace the Tumblr site when the export and theme arrive. The earlier static JSON version is kept on branch `archive/old-static` and in `cardopoli/archive/cardopoli-com/`.
+
+## What's here
+- The kit as it stands on 2 Dec 2026, set up for cardopoli.com (`npm run setup`, name "Cardopoli", section "Work"). Name, email and design are placeholders until Enrico decides.
+- `/brief/` - the client brief page (`static/brief/`, see its README). Standalone: plain HTML and JS, uses the site's `/fonts/`.
+- `scripts/import_tumblr.py` - turns the Tumblr export into `content/work/<slug>/index.md`, from the enricopolicardo.com move. Fill in its `PROJECTS` table from cardopoli's tags first. It writes `data/legacy_posts.json`.
+- `layouts/404.html` - forwards old Tumblr addresses: `/post/<id>/...` (via `data/legacy_posts.json`), `/tagged/<tag>` (via `data/legacy_tags.json`), `/page/N`, `/archive`, `/rss`.
+
+## Still to come
+- Tumblr export and theme from Enrico (theme HTML/CSS, `posts/`, `media/`; never `conversations/`).
+- Look and layouts from the Tumblr theme (projects/tags pages can follow enricopolicardo.com's).
+- Client pages `/work/<client>/` and the brief inbox worker (see the handover in the project notes).
+
+## Cut-over checklist (in order)
+1. **Cloudflare build.** Workers & Pages › Create application › GitHub › `cardopoli/cardopoli.com`. Production branch `main`. Build `npm run build`, deploy `npx wrangler deploy`. A `workers.dev` address appears.
+2. **Editor sign-in.** Add `cardopoli.com` (and the `workers.dev` address while testing) to `ALLOWED_DOMAINS` on `sveltia-cms-auth` (docs/sign-in.md).
+3. **Old addresses.** Import, then list the Tumblr addresses (API, export, sitemap) and test each against the new site.
+4. **Domain to Cloudflare DNS** (registration can stay at GoDaddy):
+   - First note down every record in GoDaddy's DNS for cardopoli.com (screenshot), above all MX and email records.
+   - Cloudflare › Domains › Onboard a domain › `cardopoli.com` › Free plan. Cloudflare scans the records; it can miss some, so check them against the screenshot.
+   - Set every record to DNS only (grey cloud) at first, so Tumblr and email keep working unchanged.
+   - If DNSSEC is on at GoDaddy, turn it off first.
+   - GoDaddy › the domain › DNS › Nameservers › Change › enter my own nameservers › the two Cloudflare gives. Wait for Cloudflare to say Active.
+5. **Switch.** Worker › Settings › Domains & Routes › Add › Custom domain › `cardopoli.com` (and `www`). Cloudflare replaces the Tumblr record for that name. Keep Tumblr as a backup.
+
+## Look (3 Dec 2026)
+- One style everywhere: Inter Tight, 14px, the same spacing. Photos sit on white by default.
+- Any page or post can pick a **Page colour** and **Text colour** in the editor, from the cardopoli palette (White, Orange, Rust, Lavender, Lilac, Violet, Rose; text Black or White). The list is in `static/admin/config.yml`, mirrored in `data/palette.yml`.
+- Info and Links use `layout: page` on Orange with black text. The orange cursor after the name takes the text colour on coloured pages.
+- The old Tumblr theme is kept for reference only, in `docs/tumblr-theme/`.
+
+## Forms and funnels (3 Dec 2026)
+- **Forms:** `/brief/?f=<form>&c=<code>`; one file per form in `static/brief/forms/`, edited in Sveltia › Forms. `brief.json` is the client brief (default). A form can have a Next step link shown after Send.
+- **Funnels:** campaign pages at `/go/<name>/` (`content/go/<name>/index.md`, Sveltia › Funnels), modular: the page (text, photos, palette colour), then optionally a form (opened with the campaign name as its code), then optionally a booking link (after the form, or straight from the button). Kept out of search engines and the sitemap. `example` + `forms/example-intake.json` are the template to duplicate.
+- **Not built yet:** follow-up emails (Brevo, needs a worker) and answers saved into Dropbox (inbox worker). Answers currently download as a .md file on the visitor's side.
+
+## Next: client projects in Dropbox (agreed 3 Dec 2026, not built yet)
+Dropbox is the system; the site is a window onto it. Enrico keeps working in Dropbox as usual.
+
+- **Project number** (also used on the invoice): `PRO-<CLIENT>-<NAME>_<MON><YY>_<NN>`, e.g. `PRO-3B1-MCWILLIAMS_JUN26_01`.
+  Client code = the client's Dropbox folder; NAME = given by Enrico; month and year = when the project starts;
+  NN = running number within that client and month. (Enrico's earlier invoices: `PRO-3B103`.)
+- **Dropbox:** `Clients/<CLIENT>/` is created by Enrico when he takes a client on (the folder is the invitation).
+  Each project: `Clients/<CLIENT>/<project number>/` with `brief.md`, `deliverables/` (what the client gets) and
+  `working/` (never shown).
+- **Flow:** brief sent → a small worker (own Dropbox app, write access) saves `brief.md` into the client's folder,
+  to be filed under a project once Enrico names it. Enrico finishes files into `deliverables/`.
+- **Client page:** `cardopoli.com/c/<client>` lists their projects (number, name, brief, deliverables gallery,
+  downloads), read live from Dropbox. Access: Dropbox email-specific sharing of each `deliverables/` folder;
+  the page links through Dropbox. To check before building: whether gallery previews need a separate link.
+- **Enrico's one-off set-up:** a Dropbox app with write access (walk-through next session).
+- **Login (agreed):** client pages behind an email code (Cloudflare Access, one-time PIN), once the domain is on
+  Cloudflare; files also shared by email in Dropbox. Full plan: hugo-site-kit docs/client-projects.md.

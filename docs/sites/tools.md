@@ -1,6 +1,7 @@
 # Tools - how it works
 
-Repo `cardopoli/tools` (public), plain HTML, no build, GitHub Pages: https://cardopoli.github.io/tools/
+Repo `cardopoli/tools` (private, on GitHub Pro; the pages stay open to anyone with the address), plain HTML, no build, GitHub Pages: https://cardopoli.github.io/tools/
+Because the repo is private, the homepage can't read GitHub's public file list: new tools show once added to the `known` list in `assets/js/directory.js`.
 Each tool sits at the root: `cardopoli.github.io/tools/<tool>`. Moved out of the enricopolicardo.com repo on
 29 Nov 2026; the old addresses are forwarded by enricopolicardo.com's 404 page.
 

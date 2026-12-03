@@ -8,9 +8,9 @@ Things that already exist and are reused. A new site doesn't remake them; it onl
 | **Sign-in worker** | `https://sveltia-cms-auth.cardopoli.workers.dev` (repo `cardopoli/sveltia-cms-auth`) | Lets `/admin/` sign in with GitHub | Add the site's address (and `www.`) to `ALLOWED_DOMAINS` in the worker's Cloudflare settings. Also the `github.io` address while testing. See docs/sign-in.md |
 | **Dropbox proxy** | `https://dropbox-proxy.cardopoli.workers.dev` | Lists Enrico's shared Dropbox folders and hands out file links. Used by the Studio's Gallery/Playlist and by `{{% folder %}}` | Nothing. Set `dropbox_proxy` in `hugo.toml` (already the default) |
 | **Studio** | `/tools/studio.html` in each kit site (live one: https://thiswastomorrow.co.uk/tools/studio.html) | Embeds (image, layout, audio, playlist, video, Dropbox gallery, iframe), QR, ISBN, colour, type, snippets | Tabs and colours in `static/tools/studio.json` (or Settings › Studio in the editor) |
-| **Tools** | https://cardopoli.github.io/tools/ (repo `cardopoli/tools`, public) | Enrico's browser tools (Positive Film, 1-bit, Shredder, InDesign scripts, Writing desk, Music...) | Link to them; don't copy them into a site repo. A site can list its picks on a Tools page |
+| **Tools** | https://cardopoli.github.io/tools/ (repo `cardopoli/tools`, private on GitHub Pro; the pages are still open to anyone with the address) | Enrico's browser tools (Positive Film, 1-bit, Shredder, InDesign scripts, Writing desk, Music...) | Link to them; don't copy them into a site repo. A site can list its picks on a Tools page |
 | **Archive** | repo `cardopoli/archive` (private) | Superseded versions of anything. Nothing gets deleted, it moves here | Old files you're replacing go here |
-| **This kit** | repo `cardopoli/hugo-site-kit` (private, template) | The starting point | Use this template › Create a new repository |
+| **This kit** | repo `cardopoli/hugo-site-kit` (template, meant for public use) | The starting point | Use this template › Create a new repository |
 
 ## The sites
 
@@ -19,9 +19,10 @@ Things that already exist and are reused. A new site doesn't remake them; it onl
 | thiswastomorrow.co.uk | `cardopoli/this-was-tomorrow` | Cloudflare | The original: Studio, Dropbox galleries, map |
 | Desire Lines Editions | `cardopoli/desire-lines-editions` | Cloudflare | The kit's base: catalogue, PDF reader, R2 storage |
 | enricopolicardo.com | `cardopoli/enricopolicardo.com` (private, Hugo in `site/`) | Cloudflare Workers, GitHub Actions build; domain moved to Cloudflare (user confirmed 1 Dec 2026) | Verified Dropbox originals, cached Hugo media, projects/tags, old Tumblr redirects |
-| cardopoli.com | `cardopoli/cardopoli.com` | | Commercial portfolio |
+| cardopoli.com | `cardopoli/cardopoli.com` | Cloudflare Workers Builds from GitHub (worker `cardopoli`); domain still on Tumblr until the switch | Photo grid, page colours, forms, funnels; client projects planned |
 
 How each one works: docs/sites/. When a site is set up or moves, update this table and its page there.
+Everything reusable is listed in docs/options.md, with its procedure.
 
 ## Rules that hold everywhere
 

@@ -12,6 +12,9 @@ Read this, docs/shared.md and the site's page in docs/sites/ before changing any
 - Never delete work: superseded things go to `cardopoli/archive`.
 - Photos live in Dropbox, including the 397 verified originals on enricopolicardo.com. Never delete a photo to silence a warning. Retain the permanent restoration manifest; use the recovery branch if an original is missing. New uploads may still be local.
 - He edits in Firefox.
+- **Keep the kit current.** Anything built on a site that could be reused goes into docs/options.md (status, where
+  the code lives) and a docs page the same session; general pieces move into the kit itself. Follow the procedure
+  at the bottom of docs/options.md.
 
 ## How the session environment behaves (learned the hard way)
 
