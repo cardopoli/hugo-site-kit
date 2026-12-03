@@ -4,7 +4,7 @@ Dropbox is the system; the website is a window onto it. Enrico keeps working in 
 
 ## Project number (also on the invoice)
 `PRO-<CLIENT>-<NAME>_<MON><YY>_<NN>` - e.g. `PRO-3B1-MCWILLIAMS_JUN26_01`.
-Client code = the client's Dropbox folder; NAME = given by Enrico; month as a word and year = when it starts;
+Client code = the client's Dropbox folder name without spaces or hyphens (a hyphen in a link matches a space in the folder name); NAME = given by Enrico; month as a word and year = when it starts;
 NN = running number within that client and month. (Earlier invoices: `PRO-3B103`.)
 
 ## Dropbox
