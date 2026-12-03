@@ -1,4 +1,4 @@
-# Client projects (agreed 3 Dec 2026; inbox live, client pages next)
+# Client projects (agreed 3 Dec 2026; inbox, client pages and link page live)
 
 Dropbox is the system; the website is a window onto it. Enrico keeps working in Dropbox as usual.
 
@@ -22,13 +22,23 @@ NN = running number within that client and month. (Earlier invoices: `PRO-3B103`
 - `/studio/<client>/<project>/brief` - brief; on Send makes the numbered project folder with `brief.md`,
   `deliverables/`, `working/` (later briefs for the same project join it). Route in `src/worker.js`,
   logic in `src/inbox.js`, page in `static/brief/`.
-- Next: `/studio/<client>/<project>` (deliverables) and `/studio/<client>` (projects list). Invoices: later.
+- `/studio/<client>` - the client's projects, newest first.
+- `/studio/<client>/<project>` - deliverables, live from the project's `deliverables/` folder. Each subfolder is a
+  section (files loose in `deliverables/` show first, as "Files"). Built for big shoots: uniform square grid, first 36
+  pictures then "Show more", a full-screen viewer (arrows, swipe, Esc, download), a jump menu with counts, and zips
+  (`/zip` everything, `/zip/<section>` one section; Dropbox limit 20 GB / 10,000 files). Files go out through
+  short-lived Dropbox links; nothing outside `deliverables/` can be reached. `src/studio.js`.
+- `/studio/links` - the owner's link page (passcode: Secret `STUDIO_KEY`, remembered a year per browser). Every
+  client folder (not `LEADS`, not `_...`) with Copy link / Copy message for: all projects, profile form, a new
+  project's brief (type the name), and per project the deliverables page and another brief. A box makes a new client
+  folder (upper case). Message wording: `MESSAGES` at the top of `src/links.js`. `src/links.js`.
+- Invoices: later.
 
 ## Flow
 1. The client sends the brief → a small worker (its own Dropbox app, write access) saves `brief.md` into
    `Clients/<CLIENT>/`, only if that folder exists; filed under a project once Enrico names it.
 2. Enrico finishes files into `deliverables/`.
-3. The client's page, `/c/<client>`, lists their projects (number, name, brief, deliverables gallery and downloads),
+3. The client's page, `/studio/<client>`, lists their projects (number, name, brief, deliverables gallery and downloads),
    read live from Dropbox.
 
 ## Login
@@ -50,10 +60,15 @@ failure the visitor downloads the file and is asked to email it. On cardopoli.co
 3. Refresh token as in docs/dropbox.md (step 2). Don't paste the secret or token into a chat.
 4. On the site's worker, as **Secrets**: `INBOX_APP_KEY`, `INBOX_APP_SECRET`, `INBOX_REFRESH_TOKEN`; put
    `CLIENTS_ROOT` in `wrangler.jsonc` `vars`. Deploy.
-5. Make `<CLIENTS_ROOT>/<CODE>/` for a client, send them `/brief/?c=<CODE>`.
+5. Add the Secret `STUDIO_KEY` (any passcode) and open `/studio/links`: make the client there, copy their links.
 
 ## Alert email
 Each saved form emails the owner (Brevo transactional API, `POST https://api.brevo.com/v3/smtp/email`):
 who, business, what they need, their email as reply-to, where it's saved, a Dropbox link.
 Set-up: Brevo › SMTP & API › API keys › generate one; Brevo › Senders › add and verify the `ALERT_FROM` address;
 on the site's worker add the Secret `BREVO_API_KEY`; set `ALERT_TO` and `ALERT_FROM` in `wrangler.jsonc` vars.
+
+## Tested (3 Dec 2026)
+Mock client `ROSAMOND MARTIN`: profile and brief sent through `/inbox`, project folder made and numbered by the
+worker, 4 pictures + 1 video + 1 file in `deliverables/`, pages checked in Chrome. Gallery also checked offline with
+150 pictures.
