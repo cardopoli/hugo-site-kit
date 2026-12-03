@@ -11,12 +11,14 @@ NN = running number within that client and month. (Earlier invoices: `PRO-3B103`
 ```
 04_CLIENTS/<CLIENT>/                 made by Enrico when he takes a client on (the folder is the invitation)
   <project number>/
-    brief.md                         the client's answers
+    brief.md                         this job (the client's taste is in <CLIENT>/profile.md)
     deliverables/                    what the client gets (shared with the client's email in Dropbox)
     working/                         never shown
 ```
 
 ## Addresses (live on cardopoli.com)
+- `/studio/<client>/profile` - the client profile, once per client (who they are, tone, colours, type, references,
+  what they have); saved as `<CLIENT>/profile.md`, an earlier one kept as `profile-<date>.md`.
 - `/studio/<client>/<project>/brief` - brief; on Send makes the numbered project folder with `brief.md`,
   `deliverables/`, `working/` (later briefs for the same project join it). Route in `src/worker.js`,
   logic in `src/inbox.js`, page in `static/brief/`.
