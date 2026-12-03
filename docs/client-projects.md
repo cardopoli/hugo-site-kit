@@ -1,4 +1,4 @@
-# Client projects (planned, agreed 3 Dec 2026)
+# Client projects (agreed 3 Dec 2026; inbox live, client pages next)
 
 Dropbox is the system; the website is a window onto it. Enrico keeps working in Dropbox as usual.
 
@@ -9,7 +9,7 @@ NN = running number within that client and month. (Earlier invoices: `PRO-3B103`
 
 ## Dropbox
 ```
-Clients/<CLIENT>/                    made by Enrico when he takes a client on (the folder is the invitation)
+04_CLIENTS/<CLIENT>/                 made by Enrico when he takes a client on (the folder is the invitation)
   <project number>/
     brief.md                         the client's answers
     deliverables/                    what the client gets (shared with the client's email in Dropbox)
@@ -30,5 +30,16 @@ Clients/<CLIENT>/                    made by Enrico when he takes a client on (t
 - Files are also shared by email in Dropbox, so downloads are protected twice.
 - To check before building: whether gallery previews need a link separate from the email-only Dropbox share.
 
-## Enrico's one-off set-up
-A Dropbox app with write access (walk-through when it's built).
+## Inbox (live on cardopoli.com, tested 3 Dec 2026)
+`src/inbox.js` (route `/inbox`, POST): a form sent with `?c=<CODE>` is saved as
+`<CLIENTS_ROOT>/<CODE>/_inbox/<form>-<date-time>.md`, only if the client folder exists. Without a code or on
+failure the visitor downloads the file and is asked to email it. On cardopoli.com `CLIENTS_ROOT` is `/04_CLIENTS`
+(set in `wrangler.jsonc`, with `keep_vars: true`). Enrico chose to start fresh: the backlog stays where it is.
+
+## One-off set-up (per site that uses it)
+1. https://www.dropbox.com/developers/apps › Create app › **Scoped access**, **Full Dropbox**.
+2. Permissions: `files.metadata.read`, `files.content.read`, `files.content.write`, `sharing.read`, `sharing.write` › Submit.
+3. Refresh token as in docs/dropbox.md (step 2). Don't paste the secret or token into a chat.
+4. On the site's worker, as **Secrets**: `INBOX_APP_KEY`, `INBOX_APP_SECRET`, `INBOX_REFRESH_TOKEN`; put
+   `CLIENTS_ROOT` in `wrangler.jsonc` `vars`. Deploy.
+5. Make `<CLIENTS_ROOT>/<CODE>/` for a client, send them `/brief/?c=<CODE>`.

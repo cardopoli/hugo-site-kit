@@ -19,7 +19,7 @@ add a row here and a short page in docs/ the same day (see "Procedure" below).
 | Client projects | Dropbox folders per client and project, client page of deliverables | Planned (agreed 3 Dec 2026) | - | docs/client-projects.md |
 | Email-code login | Client pages behind a code sent by email (Cloudflare Access) | Planned | - | docs/client-projects.md |
 | Follow-up emails | An email after a form is sent (Brevo) | Planned | - | docs/forms-and-funnels.md |
-| Forms into Dropbox | A worker files answers into `Clients/<code>/` | Planned | - | docs/client-projects.md |
+| Forms into Dropbox | Sent forms filed into `<CLIENTS_ROOT>/<code>/_inbox/` | Live on cardopoli.com (`/04_CLIENTS`, tested 3 Dec 2026) | `cardopoli/cardopoli.com`: `src/inbox.js`, `/inbox` and `CLIENTS_ROOT` in `wrangler.jsonc`, `static/brief/brief.js` | docs/client-projects.md |
 
 ## Procedure (every session, every site)
 
