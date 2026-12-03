@@ -16,6 +16,12 @@ NN = running number within that client and month. (Earlier invoices: `PRO-3B103`
     working/                         never shown
 ```
 
+## Addresses (live on cardopoli.com)
+- `/studio/<client>/<project>/brief` - brief; on Send makes the numbered project folder with `brief.md`,
+  `deliverables/`, `working/` (later briefs for the same project join it). Route in `src/worker.js`,
+  logic in `src/inbox.js`, page in `static/brief/`.
+- Next: `/studio/<client>/<project>` (deliverables) and `/studio/<client>` (projects list). Invoices: later.
+
 ## Flow
 1. The client sends the brief → a small worker (its own Dropbox app, write access) saves `brief.md` into
    `Clients/<CLIENT>/`, only if that folder exists; filed under a project once Enrico names it.
