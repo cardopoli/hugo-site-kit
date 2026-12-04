@@ -2,10 +2,19 @@
 
 Dropbox is the system; the website is a window onto it. Enrico keeps working in Dropbox as usual.
 
-## Project number (also on the invoice)
-`PRO-<CLIENT>-<NAME>_<MON><YY>_<NN>` - e.g. `PRO-3B1-MCWILLIAMS_JUN26_01`.
-Client code = the client's Dropbox folder name without spaces or hyphens (a hyphen in a link matches a space in the folder name); NAME = given by Enrico; month as a word and year = when it starts;
-NN = running number within that client and month. (Earlier invoices: `PRO-3B103`.)
+## Project number (also on the invoice) - one name, three uses
+`PRO-<CODE>-<KIND>-<NAME>_<MON><YY>_<NN>`, e.g. `PRO-RMAR-PH-CLASSES_DEC26_01`. KIND or NAME may be left out (not both):
+`PRO-RMAR-PH_DEC26_01`. Built for you on `/studio/links` (Make project), so it can't be typed wrong.
+- CODE: the client's 2-8 letter code, chosen once (`<CLIENT>/code.txt`; unique, checked). Older folders without one
+  use the folder name without spaces (`PRO-ROSAMONDMARTIN-...`), and still work.
+- KIND: from the kinds list (PH photo, VID video, AD art direction, WEB website design, WC website care, GD graphic
+  design, STR marketing strategy, DM digital marketing, CON consultation), edited in /admin/ > Settings > Client links
+  (`static/client-settings.json`, with the link-page messages).
+- NN: next free number for that client and month.
+- The folder name is the number (and the invoice line). The web address and page heading are read from it: NAME
+  given -> `/classes`, "Classes"; no NAME -> `/photo-dec26`, "Photo". A later project of the same client with the same
+  address gets the month added (`/classes-jan27`), so links already sent never change.
+- Don't rename a project folder after its links are out. Rules live in one file: `src/projects.js`.
 
 ## Dropbox
 ```
@@ -28,10 +37,14 @@ NN = running number within that client and month. (Earlier invoices: `PRO-3B103`
   pictures then "Show more", a full-screen viewer (arrows, swipe, Esc, download), a jump menu with counts, and zips
   (`/zip` everything, `/zip/<section>` one section; Dropbox limit 20 GB / 10,000 files). Files go out through
   short-lived Dropbox links; nothing outside `deliverables/` can be reached. `src/studio.js`.
-- `/studio/links` - the owner's link page (passcode: Secret `STUDIO_KEY`, remembered a year per browser). Every
-  client folder (not `LEADS`, not `_...`) with Copy link / Copy message for: all projects, profile form, a new
-  project's brief (type the name), and per project the deliverables page and another brief. A box makes a new client
-  folder (upper case). Message wording: `MESSAGES` at the top of `src/links.js`. `src/links.js`.
+- `/studio/links` - the owner's link page (passcode: Secret `STUDIO_KEY`, remembered a year per browser). A "How this
+  works" guide at the top, a client search, then every client folder (not `LEADS`, not `_...`): Open in Dropbox, its
+  code, Open / Copy link / Copy message for all projects and the profile form, Make project (kind, name, month, live
+  preview of the number), and per project: Copy number, Open in Dropbox, deliverables and brief links.
+  + New client: name, code (suggested from the name), tick a lead file from `LEADS/_inbox` to move it in.
+  Messages and kinds: /admin/ > Settings > Client links. `src/links.js`.
+- A brief sent to `/studio/<client>/<project>/brief` joins the project with that address; if none exists yet, one is
+  made with that name (fallback only - make projects on the link page).
 - Invoices: later.
 
 ## Flow
@@ -71,4 +84,5 @@ on the site's worker add the Secret `BREVO_API_KEY`; set `ALERT_TO` and `ALERT_F
 ## Tested (3 Dec 2026)
 Mock client `ROSAMOND MARTIN`: profile and brief sent through `/inbox`, project folder made and numbered by the
 worker, 4 pictures + 1 video + 1 file in `deliverables/`, pages checked in Chrome. Gallery also checked offline with
-150 pictures.
+150 pictures. 4 Dec: codes, numbering, duplicate names, code clash, lead moved into a new client and briefs by address
+all checked offline against a pretend Dropbox.
