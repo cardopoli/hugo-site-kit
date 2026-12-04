@@ -73,5 +73,7 @@ to `/admin/` once, then Posts and the Overview's build status work, private repo
 
 - Sveltia 0.249.0 wants `media_libraries: default: config: {...}` and `logo: src:` (0.182's `media_libraries: all:` and
   `logo_url` were changed on This Was Tomorrow when it moved up). Test a new Sveltia at a second address first.
+- Sveltia 0.249.0 has no `{{#if field}}...{{/if}}` in a collection's `summary`: it reads `#if field` as a field name
+  and shows an error. Use plain `{{title}} · {{location}}` (This Was Tomorrow's Audio collection, fixed 4 Dec 2026).
 - The Overview's "Status unavailable" means the browser has no Sveltia sign-in for a private repo: sign in at `/admin/`.
 - On cardopoli.com the bar is drawn by the worker and only for the owner (passcode cookie); `backend.js` stays out.
