@@ -37,12 +37,18 @@ Dropbox is the system; the website is a window onto it. Enrico keeps working in 
   pictures then "Show more", a full-screen viewer (arrows, swipe, Esc, download), a jump menu with counts, and zips
   (`/zip` everything, `/zip/<section>` one section; Dropbox limit 20 GB / 10,000 files). Files go out through
   short-lived Dropbox links; nothing outside `deliverables/` can be reached. `src/studio.js`.
-- `/studio/links` - the owner's link page (passcode: Secret `STUDIO_KEY`, remembered a year per browser). A "How this
-  works" guide at the top, a client search, then every client folder (not `LEADS`, not `_...`): Open in Dropbox, its
-  code, Open / Copy link / Copy message for all projects and the profile form, Make project (kind, name, month, live
-  preview of the number), and per project: Copy number, Open in Dropbox, deliverables and brief links.
-  + New client: name, code (suggested from the name), tick a lead file from `LEADS/_inbox` to move it in.
-  Messages and kinds: /admin/ > Settings > Client links. `src/links.js`.
+- `/studio/links` - **Clients**, the owner's page (passcode: Secret `STUDIO_KEY`, remembered a year per browser).
+  Two views, chosen by the address so the browser's Back/Forward work: **Clients** (search, client list, **+ New
+  client**, **New leads** with **Make client**, **Help**, **Open in Dropbox**) and one client (`#rosamond-martin`:
+  **‹ All clients**, code, **Client pages** card - Projects page, Profile form - and **Projects**: **+ New project**
+  with a live project number, then a card per project with **Copy number**, **Open in Dropbox**, and Deliverables /
+  Brief lines). Every shareable page has the same three buttons: **View**, **Copy link**, **Copy message** (filled
+  black = the main action). Messages and kinds: /admin/ > Settings > Client links. `src/links.js`.
+- Owner bar: a black bar on every /studio page, only in the passcode browser (cookie `cp_links`, Path=/studio):
+  Back, Forward, Clients, This client, Projects page, Deliverables, Profile form, Website admin, Website. `src/owner.js`.
+- Standard names, used the same everywhere: Clients, New client, Make client, New leads, Projects page, Profile form,
+  Deliverables, Brief, New project, Create project, Project number, View, Copy link, Copy message, Copy number,
+  Open in Dropbox, Help, Website admin.
 - A brief sent to `/studio/<client>/<project>/brief` joins the project with that address; if none exists yet, one is
   made with that name (fallback only - make projects on the link page).
 - Invoices: later.
