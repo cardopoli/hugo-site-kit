@@ -30,4 +30,6 @@ add a row here and a short page in docs/ the same day (see "Procedure" below).
 4. Update docs/shared.md (sites table) and docs/sites/<site>.md.
 5. Keep secrets out: anything with a key or private link stays in the host's settings, never in these files.
 
-| Back-end family | Clients, Posts (Post manager), Overview, Tools, Website admin share fonts, palette buttons and one owner bar | Live on cardopoli.com (4 Dec 2026) | `cardopoli/cardopoli.com`: `static/css/backend.css`, `static/js/palette.js`, `src/owner.js`, `static/admin/manage/` | docs/sites/cardopoli.md |
+| Back end (standard) | Overview, Posts, Tools (+ Design, + Clients where a site has them) under one black bar, a colour per tool, Inter Tight + IBM Plex Mono, Sveltia 0.249.0 with the pill | In the kit; live on cardopoli.com, thiswastomorrow.co.uk, enricopolicardo.com (4 Dec 2026) | `static/css/backend.css`, `static/js/backend.js`, `static/backend.json`, `static/admin/manage/`, `static/tools/studio.html`, `layouts/_default/manage.html` | docs/backend.md |
+| Design tool | Live type, spacing, grid and colour settings with preview, saved to `site/data/design.yml` | Live on enricopolicardo.com | `cardopoli/enricopolicardo.com`: `site/static/admin/design/` | docs/backend.md |
+| Owner-only bar (worker) | The black bar drawn by the site's worker, only for a browser with the passcode cookie; client pages get it too | Live on cardopoli.com | `cardopoli/cardopoli.com`: `src/owner.js` | docs/client-projects.md |

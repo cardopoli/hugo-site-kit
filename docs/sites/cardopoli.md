@@ -118,3 +118,11 @@ Needs the secret `BREVO_API_KEY` on the cardopoli worker and `ALERT_FROM` verifi
   seven filters, pin posts on the homepage grid via data/order.yml + layouts/partials/ordered.html), Overview
   (/manage/, the kit dashboard, kept dark), Tools (/tools/studio.html), Website admin (Sveltia, with a bottom-left
   link pill). Owner bar on all of them in that order (src/owner.js, cookie Path=/).
+
+### Back end on the kit's shared files (4 Dec 2026, evening)
+
+`backend.css`, `js/backend.js`, Posts, Overview and Tools are now the kit's files, the same as This Was Tomorrow's and
+enricopolicardo.com's ([backend.md](../backend.md)); `static/js/palette.js` is no longer loaded by the back end.
+cardopoli's own: `static/backend.json` (`clients: true`, `bar: worker`) and `static/admin/manage/settings.js`
+(the seven filters, home page grid order). The Sveltia pill now comes from `backend.js`.
+

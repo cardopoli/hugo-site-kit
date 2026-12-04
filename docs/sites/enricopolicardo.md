@@ -100,3 +100,12 @@ Cloudflare cutover: production apex and www custom domains were configured after
 ## Optional photography editorial UX
 
 See [Editorial UX](../editorial-ux.md) for cover and preview settings, legacy compatibility, and purpose-specific editing recipes. Do not apply the photography schema to the default flat catalogue.
+
+## Back end (4 Dec 2026)
+
+The kit's shared back end ([backend.md](../backend.md)): new Overview `/manage/` (black; `site/content/manage.md`,
+`site/layouts/_default/manage.html`), Posts `/admin/manage/` (the old Post manager, now the kit's page + `settings.js`:
+projects from `site/content/projects`, Move folder with `site/tools/media-audit.json`, tags, order; title editing
+added), Design `/admin/design/` (Design colour, the bar), Tools `/tools/studio.html` (new here; shared Dropbox proxy),
+the black bar, and the pill in Sveltia (next to `components.js` / `editor.js`). The old `/admin/start/` dashboard keeps
+its page and gets the bar. The repo is private, so the Overview's build status needs the Sveltia sign-in.

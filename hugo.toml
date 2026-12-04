@@ -23,7 +23,7 @@ disableKinds = ["taxonomy", "term"]
     # The shared one already works for any folder in Enrico's Dropbox; your own site worker's /dropbox-api works too.
     dropbox_proxy = "https://dropbox-proxy.cardopoli.workers.dev"
     [params.kit.tools]
-      studio = ["Studio", "Embeds, QR codes, ISBN barcodes, colours and type."]
+      studio = ["Tools", "Embeds, QR codes, ISBN barcodes, colours and type."]
 
 # the menu at the top of every page
 [[menus.main]]

@@ -1,0 +1,77 @@
+# The back end - the same on every site
+
+Since 4 Dec 2026 every site (cardopoli.com, thiswastomorrow.co.uk, enricopolicardo.com, and every new site from this
+kit) has the same back end: same tools, same names, same black bar, same colours, same fonts. The model is
+cardopoli.com's Clients page (`/studio/links`): a utilitarian look where links, buttons and differences are easy to
+see. Sveltia keeps its own look; it only gets the small pill.
+
+## The tools
+
+| Tool | Address | Colour | What it does |
+| --- | --- | --- | --- |
+| Overview | `/manage/` | black (the whole page) | Every tool, every page and file, with Edit / Text / Layout links. Build status and recent changes. |
+| Posts | `/admin/manage/` | Lavender `#b1b4dc` | Many posts at once: titles typed in the list, hide and show, tags, filters or projects, order. One save = one commit. |
+| Tools | `/tools/studio.html` | Violet `#c99fe6` | Embeds, QR codes, ISBN barcodes, colours, type, snippets. |
+| Design | `/admin/design/` | Rust `#c85028` | Optional (enricopolicardo.com): type, spacing, grid, colours with a live preview. |
+| Clients | `/studio/links` | Orange `#ff6b1a` | Optional add-on (cardopoli.com only): clients, projects, forms, deliverables. See client-projects.md. |
+| Website admin | `/admin/` | Rose `#d9adc8` (the pill's rim) | Sveltia 0.249.0. |
+
+Every back-end page has the black bar at the top: ‹ Back, Forward ›, then the site's tools in this order (Clients,
+Posts, Design, Overview, Tools), then Website admin and Website on the right. The open tool is filled with its colour,
+and the page has a 6px strip of it along the top. Inside Sveltia the same links sit in a small black pill, bottom
+left, opening in new tabs.
+
+Type: Inter Tight for words, IBM Plex Mono (small capitals) for labels and code. Nothing else. Both are served from
+the site (`static/fonts`, OFL).
+
+## The files
+
+The same files on every site. Change them here in the kit, then copy them to each site (never edit one site's copy
+on its own, or the sites drift apart):
+
+| File | What |
+| --- | --- |
+| `static/css/backend.css` | The whole look: tool colours, the Clients-page components, the bar, the pill, Overview in black |
+| `static/js/backend.js` | Draws the bar (or the pill in Sveltia) from `/backend.json`, and sets `data-tool` from the address |
+| `static/fonts/inter-tight-latin(-ext)-wght-normal.woff2`, `ibm-plex-mono-latin(-ext)-500-normal.woff2` | The two fonts |
+| `static/admin/manage/index.html` | Posts |
+| `static/tools/studio.html` | Tools (its own settings stay in `studio.json`, Sveltia › Settings › Tools) |
+| `layouts/_default/manage.html` + `content/manage.md` | Overview |
+| `static/admin/index.html` | Sveltia 0.249.0 + the pill (two lines: `backend.css` and `backend.js`) |
+
+What differs per site, and only this:
+
+- `static/backend.json`: the site's name and which tools it has.
+  ```json
+  { "site": "This Was Tomorrow", "tools": ["posts", "overview", "tools"], "clients": false,
+    "posts_line": "What Posts does here, one line for the Overview." }
+  ```
+  `tools` can hold `posts`, `design`, `overview`, `tools`. `clients: true` only with the Clients add-on.
+  `"bar": "worker"` when the site's worker draws the bar itself, for the owner only (cardopoli.com, `src/owner.js`).
+- `static/admin/manage/settings.js`: where Posts finds the posts (comments in the kit copy explain each line).
+- `hugo.toml` `[params.kit]`: repo, branch, and names for the files in `static/tools/` (`studio = ["Tools", "..."]`).
+  Hugo's `[security.funcs] getenv` must allow `^GITHUB_SHA$` and `^CF_PAGES_COMMIT_SHA$` (the Overview shows the commit).
+
+A page that is not one of the tools can still have the bar: add `<link rel="stylesheet" href="/css/backend.css">` and
+`<script src="/js/backend.js" defer></script>` to its head (enricopolicardo.com's old `/admin/start/` does).
+To give a new tool its own colour, add it to the table above, to `ALL` in `backend.js` and a
+`body[data-tool="..."]` line in `backend.css`, then copy both to every site.
+
+## Posts settings, per site (4 Dec 2026)
+
+| Site | Sections | Groups | Also |
+| --- | --- | --- | --- |
+| cardopoli.com | Work (`content/work`) | the seven filters, as a list | tags, order of the home page grid (`data/order.yml`) |
+| enricopolicardo.com | Work (`site/content/work`) | projects, from the folders in `site/content/projects` | tags, Move folder (keeps `site/tools/media-audit.json` in step), order of the home page and each project |
+| thiswastomorrow.co.uk | Sites, Audio (`content/exhibition`), Publications (`content/readers`) | none | titles and hide/show only |
+
+A post is a folder with `index.md` in it, or a single `.md` file (not `_index.md`). Posts only ever changes the
+`title`, `tags`, `projects` and `draft` lines, and the order file. It uses Sveltia's sign-in (same browser): sign in
+to `/admin/` once, then Posts and the Overview's build status work, private repos included.
+
+## Gotchas
+
+- Sveltia 0.249.0 wants `media_libraries: default: config: {...}` and `logo: src:` (0.182's `media_libraries: all:` and
+  `logo_url` were changed on This Was Tomorrow when it moved up). Test a new Sveltia at a second address first.
+- The Overview's "Status unavailable" means the browser has no Sveltia sign-in for a private repo: sign in at `/admin/`.
+- On cardopoli.com the bar is drawn by the worker and only for the owner (passcode cookie); `backend.js` stays out.

@@ -75,6 +75,8 @@ patch('wrangler.jsonc', [
 ]);
 patch('package.json', [[/("name": )"[^"]*"/, `$1"${worker}"`]]);
 patch('static/tools/studio.json', [[/("name": )"[^"]*"/, `$1${JSON.stringify(short)}`]]);
+patch('static/admin/manage/settings.js', [[/^(  repo: )'[^']*'/m, `$1'${repo}'`]]);
+patch('static/backend.json', [[/("site": )"[^"]*"/, `$1${JSON.stringify(name)}`]]);
 
 console.log(`
 Done (${changed} files). Next:

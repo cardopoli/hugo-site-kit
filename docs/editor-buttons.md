@@ -52,7 +52,10 @@ The post template moves `a.pdf` and `a.yt` onto the stage with the photos, like 
   whose one file (`site/assets/editor-help.md`, not published) is a cheat sheet in plain words.
 - Photo names with spaces work as `![](<name.jpg>)` or `%20`; the fetcher and the photo partial accept both.
 
-## Post manager (bulk changes and order), enricopolicardo.com `site/static/admin/manage/index.html`
+## Posts (bulk changes and order), `static/admin/manage/index.html` - in the kit since 4 Dec 2026
+
+Now one shared page on every site, set per site in `settings.js` next to it (see [backend.md](backend.md)). It
+started as enricopolicardo.com's Post manager; what follows describes how it works.
 
 A single page at `/admin/manage/`, next to the editor, reusing the editor's sign-in (Sveltia keeps the GitHub token
 in `localStorage['sveltia-cms.user']`, same origin). It finds every `index.md` with the REST tree call (posts sit in project folders, any depth), reads them with

@@ -11,9 +11,10 @@ This Was Tomorrow and Desire Lines Editions, so a new site starts with all of it
 - **A full-screen PDF reader** for each entry: single page or spreads, zoom, keyboard and swipe, scanned spreads
   handled automatically. PDFs can be uploaded, linked from Dropbox, or kept in Cloudflare storage, and always
   appear at a clean address (`/pdf/<entry>.pdf`) with the real source hidden.
-- **`/manage/`**: a dashboard of every page and file, with links to edit each one.
-- **The Studio** (`/tools/studio.html`): embeds (image, audio, video, Dropbox galleries and playlists), QR codes,
-  ISBN barcodes, colour contrast and type tests. Which tabs show is a setting.
+- **The back end, the same on every site** ([docs/backend.md](docs/backend.md)): Overview (`/manage/`, every page
+  and file with links to edit each one), Posts (`/admin/manage/`, many posts at once), Tools (`/tools/studio.html`:
+  embeds, Dropbox galleries and playlists, QR codes, ISBN barcodes, colour and type tests), all under one black bar,
+  each with its own colour, and a small pill inside Sveltia linking to them.
 - Hosting on **Cloudflare** (free plan is plenty), with a small worker for the PDF and Dropbox parts.
 
 Nothing here needs a server of your own, a database or a monthly fee.
@@ -71,7 +72,7 @@ Open `https://your-address/admin/`, sign in, and:
 - **Pages › Homepage**: your heading and statement.
 - **Settings › Design**: colours and fonts.
 - **Work**: delete *An Example Entry* and add your own.
-- **Settings › Studio**: choose which Studio tabs you need.
+- **Settings › Tools**: choose which Tools tabs you need.
 
 ---
 
@@ -97,7 +98,8 @@ Single Dropbox *files* (one PDF, one image, one audio file) work without any ext
 | Footer email | `/admin/` › Settings › Contact |
 | The menu at the top | `hugo.toml`, the `[[menus.main]]` blocks |
 | What the main section is called | `hugo.toml`, `section_label`, and the menu name |
-| Studio tabs and colours | `/admin/` › Settings › Studio (saved in `static/tools/studio.json`) |
+| Tools tabs and colours | `/admin/` › Settings › Tools (saved in `static/tools/studio.json`) |
+| Which back-end tools the site has | `static/backend.json`; where Posts looks: `static/admin/manage/settings.js` ([docs/backend.md](docs/backend.md)) |
 | Page templates | `layouts/` |
 | Styles | `static/css/site.css` |
 
@@ -116,6 +118,7 @@ Then open http://localhost:1313. Changes show as you save.
   archive), the list of sites, and the rules that hold everywhere.
 - [docs/sites/](docs/sites/): how each existing site works - [enricopolicardo.com](docs/sites/enricopolicardo.md),
   [thiswastomorrow.co.uk](docs/sites/this-was-tomorrow.md), [cardopoli.com](docs/sites/cardopoli.md), [tools](docs/sites/tools.md).
+- [docs/backend.md](docs/backend.md): the back end every site shares (tools, bar, colours, fonts, files, settings).
 - [docs/options.md](docs/options.md): every finished piece a site can have (forms, funnels, page colours, photo grid,
   client projects...), where its code lives, how to add it, and the procedure for keeping this list current.
 - [docs/moving-from-tumblr.md](docs/moving-from-tumblr.md): export, the import tool (`scripts/import_tumblr.py`), redirects, what Tumblr can't do.

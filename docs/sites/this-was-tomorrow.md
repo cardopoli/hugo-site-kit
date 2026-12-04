@@ -18,3 +18,12 @@ The site for "Is This the Future We Were Dreaming Of?" (Arts Council England DYC
   the offer letter before reusing it elsewhere.
 - WebFetch-style readers see only the map page's text: the gallery photos load in the browser from Dropbox, so
   to find them read the source files (`dropbox_url` / `data-full`) or list the folder.
+
+## Back end (4 Dec 2026)
+
+The kit's shared back end ([backend.md](../backend.md)): Overview `/manage/` (black), Posts `/admin/manage/` (Sites,
+Audio, Publications: titles, hide and show), Tools `/tools/studio.html` and `/tools/qr.html`, the black bar, Sveltia
+0.249.0 (moved up from 0.182.0; `media_libraries` and `logo` rewritten in the 0.249 form) with the pill.
+Settings: `static/backend.json`, `static/admin/manage/settings.js`, `[params.kit]` in `hugo.toml`. The repo is private,
+so the Overview's build status needs the Sveltia sign-in in the same browser. Built by GitHub Actions
+(`.github/workflows/hugo.yml`, Hugo 0.160.1).

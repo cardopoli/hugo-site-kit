@@ -1,0 +1,6 @@
+{
+  "site": "New Site",
+  "tools": ["posts", "overview", "tools"],
+  "clients": false,
+  "_help": "Which back-end tools this site has, for the black bar, the pill in Sveltia and the Overview. tools: posts, design, overview, tools. clients: true only with the Clients add-on (cardopoli.com). See docs/backend.md."
+}
