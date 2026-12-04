@@ -37,6 +37,13 @@ Dropbox is the system; the website is a window onto it. Enrico keeps working in 
   pictures then "Show more", a full-screen viewer (arrows, swipe, Esc, download), a jump menu with counts, and zips
   (`/zip` everything, `/zip/<section>` one section; Dropbox limit 20 GB / 10,000 files). Files go out through
   short-lived Dropbox links; nothing outside `deliverables/` can be reached. `src/studio.js`.
+- **Passcode per client** (4 Dec 2026, `src/gate.js`): everything under `/studio/<client>/` (projects, deliverables,
+  zips, profile and brief forms) asks for that client's passcode once, then the browser remembers it for a year (cookie
+  `cp_c_<client>`, Path=/studio/<client>, so it opens that client only). Six letters/numbers without look-alikes,
+  worked out from the client's address and the Secret `CLIENT_KEY` (or `STUDIO_KEY` if unset), so nothing is stored;
+  changing `CLIENT_KEY` gives every client a new one. Shown next to the client's name on the Clients page (Copy
+  passcode); every Copy message includes it (`{passcode}` in the wording, otherwise added on its own line). A wrong
+  passcode waits 0.8 s. The owner (cookie `cp_links`) is never asked.
 - `/studio/links` - **Clients**, the owner's page (passcode: Secret `STUDIO_KEY`, remembered a year per browser).
   Two views, chosen by the address so the browser's Back/Forward work: **Clients** (search, client list, **+ New
   client**, **New leads** with **Make client**, **Help**, **Open in Dropbox**) and one client (`#rosamond-martin`:
@@ -86,10 +93,16 @@ failure the visitor downloads the file and is asked to email it. On cardopoli.co
 5. Add the Secret `STUDIO_KEY` (any passcode) and open `/studio/links`: make the client there, copy their links.
 
 ## Alert email
-Each saved form emails the owner (Brevo transactional API, `POST https://api.brevo.com/v3/smtp/email`):
-who, business, what they need, their email as reply-to, where it's saved, a Dropbox link.
-Set-up: Brevo › SMTP & API › API keys › generate one; Brevo › Senders › add and verify the `ALERT_FROM` address;
-on the site's worker add the Secret `BREVO_API_KEY`; set `ALERT_TO` and `ALERT_FROM` in `wrangler.jsonc` vars.
+Each saved form (new lead, profile, brief) emails the owner: who, business, what they need, their email as Reply-To
+(replying to the alert answers them), where it's saved, a Dropbox link, the Clients page.
+Sent with **Cloudflare Email Sending** through the Workers binding (`"send_email": [{ "name": "EMAIL" }]` in
+`wrangler.jsonc`, `env.EMAIL.send({...})`). On the Workers Free plan it sends only to **verified destination
+addresses** (the ones verified under Email Routing), free (Cloudflare docs, checked 4 Dec 2026).
+Set-up: Cloudflare › the domain › Email › Email Sending › add the domain (it adds its DNS records); on the worker
+add the variable `ALERT_TO` = the verified destination address (in the dashboard, not in a public repo);
+`ALERT_FROM` (on the onboarded domain) is in `wrangler.jsonc` vars. Errors are logged (`alert not sent: <code>`,
+e.g. `E_SENDER_DOMAIN_NOT_CONFIGURED`, `E_RECIPIENT_PLAN_RESTRICTED`) and the answers are saved in Dropbox anyway.
+Brevo (Secret `BREVO_API_KEY`) is kept as a fallback when there is no `EMAIL` binding.
 
 ## Tested (3 Dec 2026)
 Mock client `ROSAMOND MARTIN`: profile and brief sent through `/inbox`, project folder made and numbered by the
