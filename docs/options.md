@@ -29,3 +29,5 @@ add a row here and a short page in docs/ the same day (see "Procedure" below).
 3. If it's general enough for every new site, move the code into the kit itself and mark it "In the kit".
 4. Update docs/shared.md (sites table) and docs/sites/<site>.md.
 5. Keep secrets out: anything with a key or private link stays in the host's settings, never in these files.
+
+| Back-end family | Clients, Posts (Post manager), Overview, Tools, Website admin share fonts, palette buttons and one owner bar | Live on cardopoli.com (4 Dec 2026) | `cardopoli/cardopoli.com`: `static/css/backend.css`, `static/js/palette.js`, `src/owner.js`, `static/admin/manage/` | docs/sites/cardopoli.md |

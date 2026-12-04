@@ -96,3 +96,25 @@ Needs the secret `BREVO_API_KEY` on the cardopoli worker and `ALERT_FROM` verifi
 - Client folders may have spaces: a hyphen in the link matches a space (`/studio/rosamond-martin/...` finds
   `/04_CLIENTS/ROSAMOND MARTIN`); the number then reads `PRO-ROSAMONDMARTIN-<PROJECT>_<MON><YY>_<NN>`.
 - Lead files are named after the person: `LEADS/_inbox/<date> <time> <Name> (<Business>) - <form>.md`.
+
+
+## 4 Dec 2026 - live on cardopoli.com, off Tumblr
+- **Domain:** DNS on Cloudflare (nameservers aspen/bjorn), registrar transfer from GoDaddy started. cardopoli.com and
+  www are attached to the worker in the dashboard (Workers > cardopoli > Settings > Domains & Routes) - NOT in
+  wrangler.jsonc: Workers Builds can't create domains and the build fails. www > root by a Redirect Rule
+  ("Redirect from WWW to root"; deploy it despite the proxy warning). Delete old A/CNAME records first; expect a
+  short NXDOMAIN on the machine that looked during the gap (negative caching up to 30 min).
+- **Email:** Cloudflare Email Routing (info@ forwards to Enrico's inbox); delete GoDaddy's MX + SPF first.
+  Lead alerts next via Cloudflare Email Sending (free to verified addresses). Gmail "Send mail as" ends Jan 2027.
+- **Tumblr import:** GitHub Action `.github/workflows/import-tumblr.yml` (secret TUMBLR_EXPORT_URL = export folder
+  share link with dl=1), `scripts/tumblr-live-ids.txt` (76 live posts), photos at 2400 px in the repo, originals stay
+  in Dropbox. All 76 `/post/<id>` addresses tested; `/tagged/<tag>` forwards to `?tag=`.
+- **Public look:** opener GIF fills the screen (centred crop; width-fit on upright phones; clear header over it);
+  logo `cardopoli.`; site white #fcfcfc (the GIF's); type option D: Inter Tight + IBM Plex Mono capitals, served from
+  /fonts; filters centred, chosen one with a dot, others faded, grid reshuffles in place (FLIP, no reload); posts:
+  gallery first with a viewer, text in a quiet left panel, "Photos per row" setting; Info and Links on orange.
+- **Back end, one family** (shared `static/css/backend.css` + `static/js/palette.js`):
+  Clients (/studio/links), Posts (/admin/manage/ - Post manager from enricopolicardo.com, titles typed in the list,
+  seven filters, pin posts on the homepage grid via data/order.yml + layouts/partials/ordered.html), Overview
+  (/manage/, the kit dashboard, kept dark), Tools (/tools/studio.html), Website admin (Sveltia, with a bottom-left
+  link pill). Owner bar on all of them in that order (src/owner.js, cookie Path=/).
