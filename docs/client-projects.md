@@ -46,6 +46,10 @@ Dropbox is the system; the website is a window onto it. Enrico keeps working in 
   black = the main action). Messages and kinds: /admin/ > Settings > Client links. `src/links.js`.
 - Owner bar: a black bar on every /studio page, only in the passcode browser (cookie `cp_links`, Path=/studio):
   Back, Forward, Clients, This client, Projects page, Deliverables, Profile form, Website admin, Website. `src/owner.js`.
+- The procedure is printed on the Clients page, always visible, in 7 numbered steps, and the same numbers sit on the
+  matching buttons: once per client 1 lead arrives, 2 Make client, 3 send Profile form; every new job 4 + New project,
+  5 send Brief (optional), 6 files into deliverables (Open in Dropbox), 7 send Deliverables. Clients keep one link:
+  their Projects page, `/studio/<client-name>`.
 - Standard names, used the same everywhere: Clients, New client, Make client, New leads, Projects page, Profile form,
   Deliverables, Brief, New project, Create project, Project number, View, Copy link, Copy message, Copy number,
   Open in Dropbox, Help, Website admin.
