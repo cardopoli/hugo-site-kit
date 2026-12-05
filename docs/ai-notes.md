@@ -16,6 +16,12 @@ Read this, docs/shared.md and the site's page in docs/sites/ before changing any
   the code lives) and a docs page the same session; general pieces move into the kit itself. Follow the procedure
   at the bottom of docs/options.md.
 
+- **The ecosystem comes first.** Before any change, check it against what is already built (the three sites, their
+  back ends, the shared Posts/Overview/Tools pages, the kit) and warn Enrico up front, before building, if it alters
+  the structure, touches other pages or sites, or could break something. Say what it costs (work, build time,
+  addresses, follow-on fixes). A change that shifts the balance a lot gets weighed against that cost first.
+  Example: renaming post folders forces every photo to be resized again on the next build (about 30 minutes) -
+  say so before, not after.
 - Check every design or UX idea of Enrico's against UX and UI principles before building it, and say so when a
   principle points elsewhere (e.g. hover-only panels fail on touch screens: add a tap target too). Build the better
   version; he asked for this explicitly (5 Dec 2026).
