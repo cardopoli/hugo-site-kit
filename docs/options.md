@@ -22,6 +22,12 @@ add a row here and a short page in docs/ the same day (see "Procedure" below).
 | Follow-up emails | An email to the person after a form is sent (Brevo) | Planned | - | docs/forms-and-funnels.md |
 | Forms into Dropbox | Sent forms filed into `<CLIENTS_ROOT>/<code>/_inbox/` | Live on cardopoli.com (`/04_CLIENTS`, tested 3 Dec 2026) | `cardopoli/cardopoli.com`: `src/inbox.js`, `/inbox` and `CLIENTS_ROOT` in `wrangler.jsonc`, `static/brief/brief.js` | docs/client-projects.md |
 
+Sveltia list sections (5 Dec 2026):
+
+| Option | What | Status | Where | Docs |
+| --- | --- | --- | --- | --- |
+| Sveltia sections per tag | `view_filters` on a collection: a filter menu per tag/filter in the entry list (Sveltia 0.249 matches list fields, so a post in several filters shows in each), plus Hidden and Off the homepage. Visual only - no nested folders, so the list can't drift from the repo | Live on cardopoli.com (5 Dec 2026) | `static/admin/config.yml` (work collection) | docs/backend.md |
+
 ## Parked ideas (decided not to build yet, and why)
 
 | Idea | Why parked | Build it when |
