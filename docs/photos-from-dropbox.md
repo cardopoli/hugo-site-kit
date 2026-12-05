@@ -82,3 +82,10 @@ post's folder in the repo, and only go to Dropbox when a page names a file the r
 - `photo link failed: ...` in the build log: that link isn't shared publicly, or isn't an image.
 - The photos folder link was made from a parent folder? Fine: the fetcher looks one level in too.
 - Never paste a share link for a folder that holds anything private: the photos folder link can download all of it.
+
+## Alt text (5 Dec 2026, cardopoli.com)
+Write what is in the photo, then the job: `![Dalston's cherry can topped with cherries - still life and e-commerce
+for Dalston's](03.jpg)`. Plain words someone would search for (client, artist, place, discipline), no adjectives
+like "stunning", no list of keywords. The grid tile uses its cover photo's alt text. Search engines read alt text
+to know what a photo shows: on a photography site it is the main way photos turn up in image search.
+

@@ -65,6 +65,10 @@ To give a new tool its own colour, add it to the table above, to `ALL` in `backe
 | enricopolicardo.com | Work (`site/content/work`) | projects, from the folders in `site/content/projects` | tags, Move folder (keeps `site/tools/media-audit.json` in step), order of the home page and each project |
 | thiswastomorrow.co.uk | Sites, Audio (`content/exhibition`), Publications (`content/readers`) | none | titles and hide/show only |
 
+Optional `homeSwitch: true` adds **Off / On the homepage** (writes `home: false`); the site's grid must read it.
+On cardopoli.com an off-homepage post leaves the All grid but still shows under its filters, so the homepage is a
+selection and nothing is lost (Sveltia: "Show on the homepage").
+
 A post is a folder with `index.md` in it, or a single `.md` file (not `_index.md`). Posts only ever changes the
 `title`, `tags`, `projects` and `draft` lines, and the order file. It uses Sveltia's sign-in (same browser): sign in
 to `/admin/` once, then Posts and the Overview's build status work, private repos included.
