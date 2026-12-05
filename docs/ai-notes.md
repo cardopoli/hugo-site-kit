@@ -22,6 +22,9 @@ Read this, docs/shared.md and the site's page in docs/sites/ before changing any
   addresses, follow-on fixes). A change that shifts the balance a lot gets weighed against that cost first.
   Example: renaming post folders forces every photo to be resized again on the next build (about 30 minutes) -
   say so before, not after.
+  Enrico's rule of thumb: change is always fine; a lot of change is fine when the gain is noticeable; a lot of
+  change and risk for little gain is not worth it. Also weigh: can it be undone easily (then it's cheap to try),
+  and does it leave one more thing someone has to remember.
 - Check every design or UX idea of Enrico's against UX and UI principles before building it, and say so when a
   principle points elsewhere (e.g. hover-only panels fail on touch screens: add a tap target too). Build the better
   version; he asked for this explicitly (5 Dec 2026).
