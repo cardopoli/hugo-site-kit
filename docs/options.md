@@ -22,6 +22,12 @@ add a row here and a short page in docs/ the same day (see "Procedure" below).
 | Follow-up emails | An email to the person after a form is sent (Brevo) | Planned | - | docs/forms-and-funnels.md |
 | Forms into Dropbox | Sent forms filed into `<CLIENTS_ROOT>/<code>/_inbox/` | Live on cardopoli.com (`/04_CLIENTS`, tested 3 Dec 2026) | `cardopoli/cardopoli.com`: `src/inbox.js`, `/inbox` and `CLIENTS_ROOT` in `wrangler.jsonc`, `static/brief/brief.js` | docs/client-projects.md |
 
+## Parked ideas (decided not to build yet, and why)
+
+| Idea | Why parked | Build it when |
+| --- | --- | --- |
+| "Also show in the grid": extra photos of a post as their own homepage tiles, opening the post at that photo (5 Dec 2026, cardopoli.com) | Only the McWilliams set needed it (5-6 tiles); it touches the grid, filtering and order - the most delicate part of the site - and adds a rule to remember. Separate posts do the job. Not the same as "Show on the homepage" (built), which picks which posts are on the homepage. | A future shoot needs several of its photos as tiles |
+
 ## Procedure (every session, every site)
 
 1. Build on the site first, test it there.
