@@ -16,6 +16,12 @@ Read this, docs/shared.md and the site's page in docs/sites/ before changing any
   the code lives) and a docs page the same session; general pieces move into the kit itself. Follow the procedure
   at the bottom of docs/options.md.
 
+- Check every design or UX idea of Enrico's against UX and UI principles before building it, and say so when a
+  principle points elsewhere (e.g. hover-only panels fail on touch screens: add a tap target too). Build the better
+  version; he asked for this explicitly (5 Dec 2026).
+- His portfolios are a curated selection aimed at now and the future, not an archive: hide rather than delete,
+  no import dates, homepage = a selection.
+
 ## How the session environment behaves (learned the hard way)
 
 - **The workspace can't reach `*.github.io`, `*.workers.dev` or Dropbox file links** through its proxy. So:
