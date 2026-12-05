@@ -7,6 +7,8 @@
    tags:     false hides tags
    order:    a data file for "Order on the site" (e.g. 'data/order.yml'), or '' for none;
              orderPages 'all' also orders each group's page, homeLabel names the first page.
+   homeSwitch: true adds "Off / On the homepage" (writes home: false); the site's grid has to read it
+             (cardopoli.com: off-homepage posts show only when a filter is chosen).
    See hugo-site-kit docs/backend.md. `npm run setup` fills in repo. */
 window.POSTS = {
   repo: 'your-github-name/your-site', branch: 'main',
