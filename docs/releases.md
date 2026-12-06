@@ -32,3 +32,6 @@ Start with a read-only release check and a reviewed per-site update. A central p
 
 ## Read-only release check
 Run `node /path/to/hugo-site-kit/scripts/check-release.mjs /path/to/website` with Node 18 or newer. It compares the local files, previously recorded immutable baseline, and the current upstream release. It reports aligned files, available updates and local divergence without writing anything. It is not a deployer. The initial three compatible sites are now source-aligned; Desire Lines Editions and Tools have tracking records only.
+
+### Site-originated contributions - Cardopoli, 6 December 2026
+Cardopoli commit 1a5468c introduces a separate management favicon at /favicon-backend.svg. Static admin, Posts, Overview and Tools pages link it; the owner worker injects it only for authenticated Clients and Contact sheet routes. Public and client-facing favicons remain independent. Reusable lesson: a distinct backend favicon is an optional convention, not a mandatory shared design. Each site supplies its own artwork. Do not propagate this specific icon or overwrite local template customisations. Record site-originated improvements as core candidates, optional modules or site-specific knowledge; the Kit receives reusable contributions as well as distributing reviewed releases. Source committed; deployment and visual verification pending.

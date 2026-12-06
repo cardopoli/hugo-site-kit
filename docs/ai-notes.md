@@ -129,3 +129,6 @@ Tools repository: application installation must follow Positive Film and 1-bit R
 
 ## Shared release discipline
 Read docs/releases.md and kit-release.json before modifying shared infrastructure. Update the central register and the affected site's SITE-KIT-LOG.md and kit-version.json in each release. Never claim a version is deployed or tested just because it was committed. Preserve local settings and explicitly record incompatible modules.
+
+### Site-originated contributions - Cardopoli, 6 December 2026
+Cardopoli commit 1a5468c introduces a separate management favicon at /favicon-backend.svg. Static admin, Posts, Overview and Tools pages link it; the owner worker injects it only for authenticated Clients and Contact sheet routes. Public and client-facing favicons remain independent. Reusable lesson: a distinct backend favicon is an optional convention, not a mandatory shared design. Each site supplies its own artwork. Do not propagate this specific icon or overwrite local template customisations. Record site-originated improvements as core candidates, optional modules or site-specific knowledge; the Kit receives reusable contributions as well as distributing reviewed releases. Source committed; deployment and visual verification pending.
