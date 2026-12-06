@@ -15,31 +15,41 @@
       "repo": "cardopoli/cardopoli.com",
       "prefix": "",
       "cms": "0.249.0",
-      "status": "source-aligned"
+      "status": "source-aligned",
+      "record_commit": "5b4063c03706e7278849aef74c0f85f6cfb183eb",
+      "verification": "pending"
     },
     {
       "repo": "cardopoli/enricopolicardo.com",
       "prefix": "site/",
       "cms": "0.249.0",
-      "status": "pending"
+      "status": "source-aligned",
+      "record_commit": "2f8514303af3e5f397ebecfeabf233f37f1e4bc9",
+      "verification": "pending"
     },
     {
       "repo": "cardopoli/this-was-tomorrow",
       "prefix": "",
       "cms": "0.249.0",
-      "status": "pending"
+      "status": "source-aligned",
+      "record_commit": "a6e464122e6aaa6a926e05d90e072f49cab97746",
+      "verification": "pending"
     },
     {
       "repo": "cardopoli/desire-lines-editions",
       "prefix": "",
       "cms": "0.182.0",
-      "status": "compatibility-review"
+      "status": "compatibility-review",
+      "record_commit": "fcde18a106a404c962f290ebec383751f8b9735e",
+      "verification": "pending"
     },
     {
       "repo": "cardopoli/tools",
       "prefix": "",
       "cms": "0.182.0",
-      "status": "independent"
+      "status": "independent",
+      "record_commit": "070ae0d66c46c8c1267644a92ffccef76eecbfdc",
+      "verification": "pending"
     }
   ],
   "changes": [

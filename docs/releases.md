@@ -14,8 +14,8 @@ Hugo Site Kit is the source of shared code and technical knowledge. Sites create
 
 | Improvement | Scope | Cardopoli | Enrico Policardo | This Was Tomorrow | Desire Lines Editions | Tools |
 | --- | --- | --- | --- | --- | --- | --- |
-| Sveltia 0.249 entry subpaths | Core | Source aligned | Pending | Pending | CMS review | Not applicable |
-| Grouped navigation and workflow help | Core | Source aligned | Pending | Pending | Integration review | Not applicable |
+| Sveltia 0.249 entry subpaths | Core | Source aligned | Source aligned | Source aligned | CMS review | Not applicable |
+| Grouped navigation and workflow help | Core | Source aligned | Source aligned | Source aligned | Integration review | Not applicable |
 | Work disciplines and client briefs | Optional business module | Applied | Not applicable | Not applicable | Not applicable | Not applicable |
 | Inline app installation | Applications module | Not applicable | Link only | Link only | Not applicable | Applied in source |
 | Dropbox media build caching | Optional media module | Review | Existing implementation | Review | Review | Not applicable |
@@ -29,3 +29,6 @@ Never automatically replace hugo.toml, CMS config, backend.json, Posts settings.
 ## Automation policy
 
 Start with a read-only release check and a reviewed per-site update. A central push does not deploy dependent sites; each approved update must reach that site's repository, then its own deployment pipeline. Do not enable automatic writes or share personal repository credentials across projects. Future automation may open pull requests using a narrowly scoped GitHub App; merge only after compatibility/build checks. Never auto-merge site-specific changes.
+
+## Read-only release check
+Run `node /path/to/hugo-site-kit/scripts/check-release.mjs /path/to/website` with Node 18 or newer. It compares the local files, previously recorded immutable baseline, and the current upstream release. It reports aligned files, available updates and local divergence without writing anything. It is not a deployer. The initial three compatible sites are now source-aligned; Desire Lines Editions and Tools have tracking records only.
