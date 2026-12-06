@@ -140,3 +140,6 @@ cardopoli's own: `static/backend.json` (`clients: true`, `bar: worker`) and `sta
 
 ### 6 Dec - portfolio contact sheet
 - `/studio/sheet` (owner only, `src/sheet.js`): every job in Dropbox COMMISSIONS/<year>, up to 10 frames each as Dropbox thumbnails through the worker. New post / Add frames / Skip, click frames to mark. "Save picks" writes `COMMISSIONS/_portfolio-picks.json`; the next session reads that to build posts. Private-looking shoots (weddings, one-to-ones, family) sit in a collapsed list - Enrico decides.
+
+### 6 Dec - project controls
+Project INFO stays on the left with its left-hand frosted panel. The upper All work link aligns right with Links; the bottom All work remains centred. CSS only in `static/css/cardopoli.css`.
