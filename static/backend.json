@@ -6,6 +6,6 @@
     "tools"
   ],
   "clients": false,
-  "_help": "Optional navigation modules: tools, clients, contact_sheet. Worker sites supply authenticated navigation.",
+  "_help": "Optional modules: tools, clients, contact_sheet (contextual action within Posts, not global navigation). Worker sites supply authenticated navigation.",
   "contact_sheet": false
 }
