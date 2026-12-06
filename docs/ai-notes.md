@@ -101,3 +101,11 @@ See [Editorial UX](editorial-ux.md) for cover and preview settings, legacy compa
   behaviour per state: hover = peek, click = pin.
 - An overlay must never cover its own trigger; give a pinned overlay its own Close once the trigger scrolls away.
 - position: relative inherits any old `top:` offset - reset `top: auto` when changing a fixed/sticky element back.
+
+## UX/UI checks before calling a page done (6 Dec 2026)
+
+- Run axe (WCAG 2 A/AA) on home, a post, Info, Links, in Playwright; target: no violations.
+- Grey text on the paper needs 4.5:1: --cp-dim #6b6b6b (not #8a8a8a); faded filters at opacity .64 (not .4).
+- Tap areas at least 24px on phones: invisible ::after padding on small links, so the look stays the same.
+- Every page needs one h1 (visually hidden where the design has none).
+- A full-screen opener image must not be cropped to nothing on wide screens: object-fit: contain, and leave the filters in view.
