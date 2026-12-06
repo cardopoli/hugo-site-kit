@@ -143,3 +143,8 @@ cardopoli's own: `static/backend.json` (`clients: true`, `bar: worker`) and `sta
 
 ### 6 Dec - project controls
 Project INFO stays on the left with its left-hand frosted panel. The upper All work link aligns right with Links; the bottom All work remains centred. CSS only in `static/css/cardopoli.css`.
+
+### 6 Dec - project INFO interaction and client document previews
+- Project INFO opens on deliberate click/tap only. Left frosted panel starts below the project metadata (or sticky header when scrolling). Close, INFO or Escape dismisses; no hover, Keep open or remembered pin. Caption stays in place. All work alignment unchanged.
+- Owner-only Clients dashboard shows profile/brief submission status, previews the actual Markdown text on demand, lists dated submissions, and offers existing forms for new submissions. Form sharing and How it works are collapsed. Dropbox folder and document names are resolved server-side under the authenticated owner route; no document content is added to Git. Existing submissions and forms are preserved.
+- Source changes committed; worker and embedded client JavaScript syntax checked. Cloudflare deployment, Playwright desktop/mobile screenshots, axe and authenticated document preview checks remain outstanding. Existing Dropbox clients had no submitted profiles or briefs at inspection.
