@@ -1,0 +1,67 @@
+{
+  "version": "2026.12.06.1",
+  "source_commit": "6d52c78700d9520993fdddb7883be2786354d66b",
+  "cms_compatibility": [
+    "0.249.0"
+  ],
+  "shared_files": [
+    "static/admin/manage/index.html",
+    "layouts/_default/manage.html",
+    "static/js/backend.js",
+    "static/css/backend.css"
+  ],
+  "sites": [
+    {
+      "repo": "cardopoli/cardopoli.com",
+      "prefix": "",
+      "cms": "0.249.0",
+      "status": "source-aligned"
+    },
+    {
+      "repo": "cardopoli/enricopolicardo.com",
+      "prefix": "site/",
+      "cms": "0.249.0",
+      "status": "pending"
+    },
+    {
+      "repo": "cardopoli/this-was-tomorrow",
+      "prefix": "",
+      "cms": "0.249.0",
+      "status": "pending"
+    },
+    {
+      "repo": "cardopoli/desire-lines-editions",
+      "prefix": "",
+      "cms": "0.182.0",
+      "status": "compatibility-review"
+    },
+    {
+      "repo": "cardopoli/tools",
+      "prefix": "",
+      "cms": "0.182.0",
+      "status": "independent"
+    }
+  ],
+  "changes": [
+    {
+      "id": "cms-entry-subpath",
+      "scope": "core",
+      "summary": "Collection-relative entry path including index for Hugo bundles"
+    },
+    {
+      "id": "backend-navigation",
+      "scope": "core",
+      "summary": "Grouped navigation, contextual contact sheet and workflow help"
+    },
+    {
+      "id": "work-disciplines",
+      "scope": "cardopoli-only",
+      "summary": "Expanded disciplines and client brief alignment"
+    },
+    {
+      "id": "inline-install",
+      "scope": "tools-only",
+      "summary": "Small native install prompt near introduction"
+    }
+  ]
+}

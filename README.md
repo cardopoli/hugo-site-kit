@@ -138,3 +138,7 @@ For physical bundle moves, taxonomy membership, media manifest safety and the re
 ## Optional photography editorial UX
 
 See [Editorial UX](docs/editorial-ux.md) for cover and preview settings, legacy compatibility, and purpose-specific editing recipes. Do not apply the photography schema to the default flat catalogue.
+
+## Versioned ecosystem updates
+
+See [release log](CHANGELOG.md), [release manifest](kit-release.json) and [cross-site improvement register](docs/releases.md). Each consumer keeps a local SITE-KIT-LOG.md and kit-version.json. Template copies do not update automatically; apply reviewed compatible releases separately.
