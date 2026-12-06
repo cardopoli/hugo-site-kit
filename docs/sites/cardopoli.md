@@ -137,3 +137,6 @@ cardopoli's own: `static/backend.json` (`clients: true`, `bar: worker`) and `sta
   Charlie Boxer, Munari, the textures, Sticks.
 - Slideshow option live; Scuola Furano uses it.
 - Names fixed: McWilliam (client 3b1), Elliot Dodd, Henry Hudson.
+
+### 6 Dec - portfolio contact sheet
+- `/studio/sheet` (owner only, `src/sheet.js`): every job in Dropbox COMMISSIONS/<year>, up to 10 frames each as Dropbox thumbnails through the worker. New post / Add frames / Skip, click frames to mark. "Save picks" writes `COMMISSIONS/_portfolio-picks.json`; the next session reads that to build posts. Private-looking shoots (weddings, one-to-ones, family) sit in a collapsed list - Enrico decides.
