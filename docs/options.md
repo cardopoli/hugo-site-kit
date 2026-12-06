@@ -4,6 +4,18 @@ The menu of finished pieces. Each one has been built and tested on a real site; 
 where the working code lives and how to add it. **Keep it current:** whenever a site gains something reusable,
 add a row here and a short page in docs/ the same day (see "Procedure" below).
 
+## Models (6 Dec 2026)
+
+Every site shares one base (Hugo, Sveltia, the back end: Overview, Posts, Tools; the shared fonts and palette).
+On top of it, each site is a model - a set of features. Start a new site from the model it is closest to.
+
+| Model | Example | Features on top of the base |
+| --- | --- | --- |
+| Portfolio + client management | cardopoli.com | Photo grid and filters, post page with INFO strip and slideshow, SEO layer, organising layers (discipline/client/project, internal credits), client pages with passcodes, briefs, profiles, deliverables from Dropbox, funnels and forms, lead alert email, Email everything |
+| Artist website + content management | enricopolicardo.com | Projects as nested collections, margin text beside photo strips, PDF reader, Experiential section, Tools page |
+| Project site (name to confirm) | thiswastomorrow.co.uk | One project: audio, visits, publication pages, take-part material |
+| Web bookshop (planned) | Desire Lines Editions | To define when it is built (Cloudflare, Brevo already in use) |
+
 | Option | What it gives | Status | Code lives in | How to add it |
 | --- | --- | --- | --- | --- |
 | Editor (Sveltia) | Edit text, photos, PDFs, design in the browser | In the kit | `static/admin/` | Comes with the kit; docs/sign-in.md |
