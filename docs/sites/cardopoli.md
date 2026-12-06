@@ -126,3 +126,14 @@ enricopolicardo.com's ([backend.md](../backend.md)); `static/js/palette.js` is n
 cardopoli's own: `static/backend.json` (`clients: true`, `bar: worker`) and `static/admin/manage/settings.js`
 (the seven filters, home page grid order). The Sveltia pill now comes from `backend.js`.
 
+
+## 6 Dec 2026 - organising, facts, SEO, slideshow
+
+- Every post has `discipline` and `client` (internal); Posts > Organise shows the tree. Credits (internal) on posts with a sourced fact.
+- Public filter bar: still life, people, ecom, motion, creative direction.
+- SEO layer A live (titles, descriptions from alt text, schema.org, sitemap in robots.txt).
+- Facts + links written on ~30 posts so far; still to do: fabric (which release each still life went on), Faux Naïf,
+  Isabell Giardini, Afterlife/Anyma, Farfetch & Browns art direction, Browns bathroom, Barbican, Lauwd, Cork Midsummer,
+  Charlie Boxer, Munari, the textures, Sticks.
+- Slideshow option live; Scuola Furano uses it.
+- Names fixed: McWilliam (client 3b1), Elliot Dodd, Henry Hudson.

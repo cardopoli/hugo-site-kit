@@ -82,3 +82,13 @@ See [Nested collections](nested-collections.md) for the explicit folder-move pol
 ## Optional photography editorial UX
 
 See [Editorial UX](editorial-ux.md) for cover and preview settings, legacy compatibility, and purpose-specific editing recipes. Do not apply the photography schema to the default flat catalogue.
+
+## Facts, names and links on portfolio posts (6 Dec 2026)
+
+- Check every name against the person's or brand's own page before it goes public. Found this way: McWilliams was McWilliam (Bags),
+  Eliot Dodd was Elliot Dodd, Hendry Hudson was Henry Hudson. Fix titles, client, tags and alt text; keep the page address.
+- Client = who commissioned and paid. Agencies and retailers come first: McWilliam came through 3b1, Saint Laurent through Farfetch,
+  Fiorious through Defected, Pure Reason Revolution through Sony Music. The brand goes in Credits.
+- Artists are usually direct commissions. Own projects (The Behaviourist, This Was Tomorrow) are Personal.
+- Facts lines are plain, sourced and short; Enrico rewrites any of them in his voice. Credits stay internal.
+- Pronouns in alt text: follow the person's own published wording (Ebe Oke: they), or leave pronouns out.
