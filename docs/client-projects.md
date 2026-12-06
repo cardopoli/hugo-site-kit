@@ -109,3 +109,7 @@ Mock client `ROSAMOND MARTIN`: profile and brief sent through `/inbox`, project 
 worker, 4 pictures + 1 video + 1 file in `deliverables/`, pages checked in Chrome. Gallery also checked offline with
 150 pictures. 4 Dec: codes, numbering, duplicate names, code clash, lead moved into a new client and briefs by address
 all checked offline against a pretend Dropbox.
+
+## Email everything (6 Dec 2026, cardopoli.com)
+
+On a client in /studio/links: **Email everything** opens one email with their page, passcode, what they will find (profile, briefs, files) and every job with its brief and files links. Open in Mail (mailto, To remembered per client in that browser) or Copy message. Wording: Sveltia > Settings > Client links > Email ({name}, {link}, {profile}, {passcode}, {projects}). Code: `src/links.js` (emailPanel), `static/client-settings.json`.
