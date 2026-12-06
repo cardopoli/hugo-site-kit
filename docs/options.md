@@ -33,6 +33,8 @@ Sveltia list sections (5 Dec 2026):
 | Idea | Why parked | Build it when |
 | --- | --- | --- |
 | "Also show in the grid": extra photos of a post as their own homepage tiles, opening the post at that photo (5 Dec 2026, cardopoli.com) | Only the McWilliams set needed it (5-6 tiles); it touches the grid, filtering and order - the most delicate part of the site - and adds a rule to remember. Separate posts do the job. Not the same as "Show on the homepage" (built), which picks which posts are on the homepage. | A future shoot needs several of its photos as tiles |
+| Move thebehaviourist.net off Tumblr (6 Dec 2026) | Enrico: it's fine on Tumblr as it is. | He asks |
+| Credits shown on posts (6 Dec 2026, cardopoli.com) | Credits are internal for now (Sveltia > Credits (internal), with a source per line); Enrico decides case by case. | He wants a credit public on a post |
 
 ## Procedure (every session, every site)
 
