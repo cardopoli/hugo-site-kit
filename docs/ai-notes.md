@@ -111,3 +111,5 @@ See [Editorial UX](editorial-ux.md) for cover and preview settings, legacy compa
 - A full-screen opener image must not be cropped to nothing on wide screens: object-fit: contain, and leave the filters in view.
 
 - Cardopoli project controls: keep INFO and its panel on the left, upper All work aligned right, bottom All work centred. Do not move the panel to match the return link.
+
+- Cardopoli project INFO interaction (6 Dec): explicit click/tap, no hover/pin persistence; panel below metadata, close on INFO/Close/Escape. Client dashboard document previews are owner-only, rendered as escaped text; distinguish missing submissions from Dropbox read errors. Do not expose raw Dropbox paths or documents to public routes. Deployment, Playwright and axe checks outstanding.
