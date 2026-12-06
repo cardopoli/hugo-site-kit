@@ -8,6 +8,10 @@
    order:    a data file for "Order on the site" (e.g. 'data/order.yml'), or '' for none;
              orderPages 'all' also orders each group's page, homeLabel names the first page.
    dates:    false hides the Date column and lists posts A-Z (for portfolios where dates mean nothing)
+   organise: an Organise tab showing the posts as a tree, for organising only, e.g.
+             { levels: [ { field: 'discipline', names: { photography: 'Photography' } },
+                         { field: 'projects', only: ['still-life', 'people'], names: { 'still-life': 'Still life' } },
+                         { field: 'client' } ] }
    homeSwitch: true adds "Off / On the homepage" (writes home: false); the site's grid has to read it
              (cardopoli.com: off-homepage posts show only when a filter is chosen).
    See hugo-site-kit docs/backend.md. `npm run setup` fills in repo. */

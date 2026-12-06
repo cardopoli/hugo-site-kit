@@ -69,6 +69,9 @@ Optional `homeSwitch: true` adds **Off / On the homepage** (writes `home: false`
 On cardopoli.com an off-homepage post leaves the All grid but still shows under its filters, so the homepage is a
 selection and nothing is lost (Sveltia: "Show on the homepage").
 
+Optional `organise` adds an **Organise** tab: the posts as a collapsible tree by any fields, e.g. discipline >
+genre > client > project (cardopoli.com, 6 Dec 2026). For organising only; levels with nothing set are skipped.
+
 A post is a folder with `index.md` in it, or a single `.md` file (not `_index.md`). Posts only ever changes the
 `title`, `tags`, `projects` and `draft` lines, and the order file. It uses Sveltia's sign-in (same browser): sign in
 to `/admin/` once, then Posts and the Overview's build status work, private repos included.
