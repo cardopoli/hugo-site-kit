@@ -92,3 +92,12 @@ See [Editorial UX](editorial-ux.md) for cover and preview settings, legacy compa
 - Artists are usually direct commissions. Own projects (The Behaviourist, This Was Tomorrow) are Personal.
 - Facts lines are plain, sourced and short; Enrico rewrites any of them in his voice. Credits stay internal.
 - Pronouns in alt text: follow the person's own published wording (Ebe Oke: they), or leave pronouns out.
+
+## Layout lessons (6 Dec 2026)
+
+- Before redesigning a page "like the other site", open the other site and look (build it locally and screenshot) - two
+  drafts were wasted guessing what "like enricopolicardo.com" meant.
+- A reveal-on-hover plus a click toggle makes the button look dead (the click opens what hover already showed). Pick one
+  behaviour per state: hover = peek, click = pin.
+- An overlay must never cover its own trigger; give a pinned overlay its own Close once the trigger scrolls away.
+- position: relative inherits any old `top:` offset - reset `top: auto` when changing a fixed/sticky element back.
