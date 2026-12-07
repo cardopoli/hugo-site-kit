@@ -132,3 +132,9 @@ Read docs/releases.md and kit-release.json before modifying shared infrastructur
 
 ### Site-originated contributions - Cardopoli, 6 December 2026
 Cardopoli commit 1a5468c introduces a separate management favicon at /favicon-backend.svg. Static admin, Posts, Overview and Tools pages link it; the owner worker injects it only for authenticated Clients and Contact sheet routes. Public and client-facing favicons remain independent. Reusable lesson: a distinct backend favicon is an optional convention, not a mandatory shared design. Each site supplies its own artwork. Do not propagate this specific icon or overwrite local template customisations. Record site-originated improvements as core candidates, optional modules or site-specific knowledge; the Kit receives reusable contributions as well as distributing reviewed releases. Source committed; deployment and visual verification pending.
+
+## Lessons, 7 Dec 2026
+- See-through + blur panels turn grey over dark photos. Use solid paper for labels on photography.
+- An unlabelled arrow on a photo reads as "next picture". Keep mobile and desktop interactions the same where possible; two stages beat three.
+- Hover states stick after a tap on phones: wrap hover-only styling in `@media (hover:hover)`.
+- Push to main, then confirm the Cloudflare check run on GitHub (`gh api repos/<owner>/<repo>/commits/<sha>/check-runs`) before saying it's live.

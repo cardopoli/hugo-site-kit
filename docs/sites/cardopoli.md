@@ -168,3 +168,11 @@ Cardopoli commit 3639577: project pages provide explicit All projects links, Pro
 
 ### 7 December 2026 - Site-originated portfolio navigation
 Cardopoli commits c0cead1, 4998ed8 and 0baef49: public-only Helvetica typography, fixed content-sized project information panel with animated plus/X, clickable client and existing category/discipline metadata, active filter and result count, reset and history-entry scroll restoration. Client filter uses exact normalised client field separately from tag membership. Curated homepage filters remain independent of available classifications. No related-work engine; existing previous/next footer links remain. Reusable UX principle: make existing metadata meaningful navigation, preserve browsing context, use a single expandable description and avoid redundant destinations. Optional site-specific implementation, not a mandatory core update. Backend unchanged. Source script syntax checked; Hugo build, deployment and real desktop/mobile browser tests remain pending.
+
+### 7 Dec 2026 (evening) - public site signed off by Enrico ("excellent spot")
+- Project panel: solid white, soft shadow, 4px corners, thin + / x. Sits inside the first photo. Client line hidden when the title already starts with the client.
+- Mobile: two stages like desktop (title +, then details); the earlier arrow-tab third stage is hidden.
+- Desktop only: drag the panel by its title bar; position remembered per visitor (localStorage cp-panel-pos), double-click resets. Hand cursor is the only hint.
+- Homepage: no "All projects / N projects" line until a filter is picked. Opener is opener-glasses-3.gif (the previous one is kept).
+- Checked at 390px on home, filtered grid, photo / slideshow / video / long-text posts, Info, Links, 404: no overflow, axe WCAG 2 AA clean. Cloudflare build d62372e succeeded 22:46.
+- Open: on video posts the panel covers the top of the video on phones (suggested: sit above the video); panel categories show internal labels (commissions, photography) - Enrico to decide.
