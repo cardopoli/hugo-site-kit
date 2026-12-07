@@ -184,3 +184,4 @@ Cardopoli commits c0cead1, 4998ed8 and 0baef49: public-only Helvetica typography
 - **Panel:** no flash of the open details while loading (`html.js` set in the head; details closed by CSS before scripts run); panel fades at the pager.
 - **Focus rings only for keyboard use** (`html.kbd`, set on Tab/arrows/Enter/Space, cleared on any pointer press) - no leftover frame on a photo after closing the viewer, or on the X. No selection flash on photos/controls.
 - **Gotcha:** `.cp-next` / `.cp-prev` are the slideshow buttons - new navigation uses `.cp-pager` (and `.cp-steps`/`.cp-step` were removed).
+- **Films (7 Dec night):** one frame like a photo - still, quiet white play button, plays in place; YouTube link in the panel; still not repeated. Panel fades only when the pager reaches it.
