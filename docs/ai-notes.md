@@ -138,3 +138,10 @@ Cardopoli commit 1a5468c introduces a separate management favicon at /favicon-ba
 - An unlabelled arrow on a photo reads as "next picture". Keep mobile and desktop interactions the same where possible; two stages beat three.
 - Hover states stick after a tap on phones: wrap hover-only styling in `@media (hover:hover)`.
 - Push to main, then confirm the Cloudflare check run on GitHub (`gh api repos/<owner>/<repo>/commits/<sha>/check-runs`) before saying it's live.
+
+## Lessons, 7 Dec 2026 (late)
+- Show, don't describe: Enrico judges by looking. Send one annotated screenshot of the real page, explained in plain words ("the bottom of the McWilliam post"), not a collage.
+- Build previews locally and only push after he says yes; offer an off switch for anything experimental.
+- Check class names before styling a new component (`grep` the templates): reusing `.cp-next` would have broken the slideshow.
+- Restoring focus after closing a viewer is correct for accessibility, but draws a ring for mouse users in some browsers: track keyboard vs pointer (`html.kbd`) instead of fighting `:focus-visible`.
+- Anything hidden by JavaScript on load must start hidden in CSS (`html.js`), or it flashes.

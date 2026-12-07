@@ -176,3 +176,11 @@ Cardopoli commits c0cead1, 4998ed8 and 0baef49: public-only Helvetica typography
 - Homepage: no "All projects / N projects" line until a filter is picked. Opener is opener-glasses-3.gif (the previous one is kept).
 - Checked at 390px on home, filtered grid, photo / slideshow / video / long-text posts, Info, Links, 404: no overflow, axe WCAG 2 AA clean. Cloudflare build d62372e succeeded 22:46.
 - Open: on video posts the panel covers the top of the video on phones (suggested: sit above the video); panel categories show internal labels (commissions, photography) - Enrico to decide.
+
+### 7 Dec 2026 (late evening) - navigation and polish
+- **Logo = back to your spot:** opened a post from the grid? The logo returns to the same filter with that tile centred (sessionStorage `cp-trail`). Arrived from outside: homepage.
+- **Pager** (bottom of posts): `← [icon] NAME` / `NAME [icon] →`, black text, 44px square 1-bit dithered icon of that project (canvas, Bayer 8x8, levels stretched), icon orange (`--cp-accent`) on hover, only the arrow moves. Previous/next follow the filter the visitor came from. Tried and dropped the same day: one big next cover (clunky), a lone dithered "next" square (Enrico preferred names).
+- **Info / Links:** two columns from 900px - Info picture left, Links picture right (`cp-page--<name>` class on page.html); picture sticky; even spacing.
+- **Panel:** no flash of the open details while loading (`html.js` set in the head; details closed by CSS before scripts run); panel fades at the pager.
+- **Focus rings only for keyboard use** (`html.kbd`, set on Tab/arrows/Enter/Space, cleared on any pointer press) - no leftover frame on a photo after closing the viewer, or on the X. No selection flash on photos/controls.
+- **Gotcha:** `.cp-next` / `.cp-prev` are the slideshow buttons - new navigation uses `.cp-pager` (and `.cp-steps`/`.cp-step` were removed).
