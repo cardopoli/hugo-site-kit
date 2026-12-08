@@ -32,7 +32,7 @@ For any AI or person working on cardopoli.com, enricopolicardo.com, thiswastomor
 | Lessons for AIs | `docs/ai-notes.md` |
 | Options, features, parked ideas | `docs/options.md` |
 | One page per site (state, build, open tasks) | `docs/sites/*.md` |
-| Dated handovers (newest: 2026-12-08) | `docs/handovers/` |
+| Dated handovers (newest: 2026-12-08, evening update at the end) | `docs/handovers/` |
 | Each site's change log | `SITE-KIT-LOG.md` in its repo, plus `git log` |
 | Back-end files (notes, picks) | Dropbox `/03_PROJECTS/ZZ_Websites/<site folder>/Back end/` |
 | Client material | Dropbox `/04_CLIENTS/` |
