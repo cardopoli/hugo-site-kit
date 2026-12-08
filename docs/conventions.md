@@ -13,3 +13,9 @@ Anything that happens more than once gets one rule, written here, before it's bu
 
 ## Words
 - Use the names in docs/glossary.md (also the Terms page in each back end).
+
+## Privacy and forms (8 Dec 2026)
+- Every site has a **Privacy** page (`content/privacy.md`, template in the kit) linked from the footer or About, and a line under every form's send button: "How your details are used: Privacy".
+- Update it whenever the site starts collecting something new (a form, a newsletter, analytics). No analytics or tracking without updating it first; anything that isn't needed for a feature also needs a consent banner.
+- Fonts are self-hosted (`static/fonts/`), never loaded from Google.
+- Send buttons: solid, the page's own ink on its colour, at least 44px tall - never a colour that could match the page.
