@@ -1,3 +1,5 @@
+// Back-end pages mark this browser as the owner's, so public pages show the owner pill (layouts/partials/owner-pill.html)
+try{localStorage.setItem('cp-owner','1')}catch(e){}
 /* Hugo Site Kit: navigation grouped by activity. Worker-managed sites supply their authenticated navigation. */
 (function(){
   const defaults={tools:['posts','overview','tools']};

@@ -1,0 +1,17 @@
+{{- /* SITE KIT - owner pill on public pages (8 Dec 2026). Shows only in a browser that has opened this site's back end
+     (localStorage cp-owner = 1, set by static/js/backend.js); visitors never see it.
+     Note: opens the shared notes window on cardopoli.com (site.Params.kit.notes_url), which saves the direction to
+     Dropbox /03_PROJECTS/ZZ_Websites/Site notes/_site-notes.json, keyed by site + page. Assistants act on "do the notes".
+     Include once, just before </body>: {{ partial "owner-pill.html" . }} */ -}}
+{{- $notes := site.Params.kit.notes_url | default "https://cardopoli.com/studio/note" -}}
+<script>(() => { try { if (localStorage.getItem('cp-owner') !== '1') return; } catch (e) { return; }
+  const d = document.createElement('nav'); d.id = 'cp-edit'; d.setAttribute('aria-label', 'Owner');
+  d.innerHTML = '<button type="button" class="cp-note-btn">Note</button><a href="/admin/">Edit in Sveltia</a><a href="/manage/">Overview</a><a href="/admin/manage/">Posts</a><a href="/manage/terms/">Terms</a><a href="/manage/#workflow">Help</a>';
+  const st = document.createElement('style');
+  st.textContent = '#cp-edit{position:fixed;left:12px;bottom:12px;z-index:2147483000;display:flex;flex-wrap:wrap;max-width:calc(100vw - 24px);box-sizing:border-box;gap:2px;padding:4px;border-radius:999px;background:#111;box-shadow:0 6px 24px rgba(0,0,0,.25);font:13px/1 -apple-system,Helvetica,Arial,sans-serif}#cp-edit a,#cp-edit button{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;font:inherit;background:none;border:0;cursor:pointer}#cp-edit a:hover,#cp-edit button:hover{background:#333}#cp-edit .cp-note-btn{background:#fcfcfc;color:#111}#cp-edit .cp-note-btn:hover{background:#fff}#cp-edit .cp-note-btn.has{background:#ff6b1a;color:#111}@media print{#cp-edit{display:none}}';
+  document.head.append(st); document.body.append(d);
+  const nb = d.querySelector('.cp-note-btn');
+  nb.addEventListener('click', () => { const u = {{ $notes }} + '?u=' + encodeURIComponent(location.href.split('#')[0].split('?')[0]) + '&t=' + encodeURIComponent(document.title);
+    const w = window.open(u, 'cp-note', 'width=440,height=360'); if (!w) location.href = u; });
+  addEventListener('message', e => { if (e.data && e.data.cpNote) { nb.classList.toggle('has', !!e.data.has); nb.textContent = e.data.has ? 'Note •' : 'Note'; } });
+})();</script>

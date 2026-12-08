@@ -44,5 +44,6 @@
     <span>{{ with hugo.Data.site.email }}<a href="mailto:{{ . }}">{{ . }}</a>{{ end }}</span>
   </footer>
   {{ if .Store.Get "covers" }}<script type="module" src="{{ "JS/covers.mjs" | relURL }}"></script>{{ end }}
+  {{ partial "owner-pill.html" . }}
 </body>
 </html>
