@@ -33,3 +33,8 @@ Anything that happens more than once gets one rule, written here, before it's bu
 
 ### Candidates (local now, kit when a second site wants them)
 - cardopoli: dithered 1-bit pager icons; logo returns to your spot in the grid (sessionStorage trail); films as one framed still with a quiet play button; draggable project panel.
+
+## Standalone tools maintenance (8 Dec 2026)
+- cardopoli/tools follows the shared approval, incremental catch-up, main-only commit, verification and logging rules, with its own START-HERE.md, SITE-KIT-LOG.md, docs/tools/ and docs/handovers/.
+- Every approved change in every participating repository includes a dated local log entry in the same commit; update relevant documentation and handovers for changed behaviour, decisions or blockers. Record actual verification, not assumed success.
+- Shared conventions and reusable lessons belong in this kit with Enrico's approval. Local changes do not require unrelated website commits. Static tools have their own test and deployment procedure; do not impose Hugo builds or Dropbox connections.

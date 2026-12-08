@@ -1,6 +1,6 @@
 # START HERE - Enrico's websites
 
-For any AI or person working on cardopoli.com, enricopolicardo.com, thiswastomorrow.co.uk or this kit. Read this first, every session. Keep it short: detail lives in the files it points to.
+For any AI or person working on cardopoli.com, enricopolicardo.com, thiswastomorrow.co.uk, cardopoli/tools or this kit. Read this first, every session. Keep it short: detail lives in the files it points to.
 
 ## Hard rules - Enrico stays in control
 1. **Nothing changes without Enrico's yes.** Reading and looking are free. Editing, pushing, deleting, publishing, installing: ask first ("Should I ...?"), then act on his yes without asking again.
@@ -21,7 +21,7 @@ For any AI or person working on cardopoli.com, enricopolicardo.com, thiswastomor
 
 ## How to finish
 - Commit with a clear message, push to `main`, confirm the build.
-- Add a short entry to the site's `SITE-KIT-LOG.md` for anything beyond the commit line: decisions, lessons, things the next person must know.
+- Include a dated entry in the affected repository's `SITE-KIT-LOG.md` in every approved change commit: decisions, scope, tests, lessons and outstanding checks. Update local tool/site documentation and handover as needed.
 - If you learned something a new site would benefit from, propose adding it to the kit (see "Kit or local" in `docs/conventions.md`) - with his yes.
 
 ## Where things are
@@ -43,6 +43,10 @@ For any AI or person working on cardopoli.com, enricopolicardo.com, thiswastomor
 | cardopoli.com | cardopoli/cardopoli.com | Cloudflare Workers Builds on push to main | Portfolio + client management |
 | enricopolicardo.com | cardopoli/enricopolicardo.com (site in `site/`) | GitHub Actions -> Cloudflare | Artist website + content management |
 | thiswastomorrow.co.uk | cardopoli/this-was-tomorrow | GitHub Actions | Project site |
+| Tools & files | cardopoli/tools | GitHub Pages | Standalone browser tools; own log and handovers |
 | hugo-site-kit | cardopoli/hugo-site-kit | - | The shared base and this knowledge |
 
 Back end on every site: Overview `/manage/`, Posts `/admin/manage/`, Sveltia `/admin/`, Terms `/manage/terms/`; on cardopoli also Clients `/studio/links` and the contact sheet `/studio/sheet`. Enrico edits in Sveltia (Firefox) while you work: always `git pull --rebase` before pushing.
+
+## Tools repository
+Read [docs/sites/tools.md](docs/sites/tools.md), then the tools repository's own START-HERE.md and latest local handover. The shared rules apply; Hugo build commands and Dropbox page-note paths do not automatically apply to standalone tools. Do not mix tool-specific history into other websites' logs.

@@ -1,21 +1,15 @@
-# Tools - how it works
+# Tools & files
 
-Repo `cardopoli/tools` (private, on GitHub Pro; the pages stay open to anyone with the address), plain HTML, no build, GitHub Pages: https://cardopoli.github.io/tools/
-Because the repo is private, the homepage can't read GitHub's public file list: new tools show once added to the `known` list in `assets/js/directory.js`.
-Each tool sits at the root: `cardopoli.github.io/tools/<tool>`. Moved out of the enricopolicardo.com repo on
-29 Nov 2026; the old addresses are forwarded by enricopolicardo.com's 404 page.
+Repository: https://github.com/cardopoli/tools
+Live directory: https://cardopoli.github.io/tools/
+Standalone static HTML/JavaScript tools, GitHub Pages, not a Hugo template consumer.
 
-- **Universal things only.** Nothing project-specific (ReThinkable, etc.). No ChatGPT references in public copy.
-- Homepage: `index.html` + `assets/js/directory.js` (lists files; titles and descriptions in its `known` map;
-  `group()` decides the section; a `hidden` set keeps files off the list - still public by direct link).
-- Editor: Sveltia at `/tools/admin/`. Needs `cardopoli.github.io` in the sign-in worker's `ALLOWED_DOMAINS`.
-- **Links inside tools must be relative** (`./`, `../`), never `/...`: on github.io a leading `/` goes to
-  `cardopoli.github.io`, which is a 404.
-- Favicon (black square, white "EP", orange full stop): `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`.
-- Music (`music.html`) signs in to Dropbox with PKCE: its Dropbox app needs the redirect URI
-  `https://cardopoli.github.io/tools/music.html` (and the same pattern for any tool that uses Dropbox sign-in).
-- Daily job `.github/workflows/tender-updates.yml` (07:23 UTC) refreshes the Opportunities source checks.
-- Tests: `node --test tests/*.test.mjs` (Node 22 won't take the bare folder).
-- After a deploy, check in a private window: favicons and service workers (Positive Film is a PWA) cache hard.
-- Public picks shown on enricopolicardo.com/tools/: Positive Film, 1-bit reduction, Shredder (browser and InDesign),
-  InDesign relinker, Writing desk, Music.
+## Read before working
+- https://github.com/cardopoli/tools/blob/main/START-HERE.md
+- https://github.com/cardopoli/tools/blob/main/SITE-KIT-LOG.md
+- https://github.com/cardopoli/tools/tree/main/docs/tools
+- https://github.com/cardopoli/tools/tree/main/docs/handovers
+
+Follow shared approval and main-only commit rules. Every approved change includes the local dated log entry; update tool documentation and handover. Test locally using a static server, then check Pages deployment and live functionality. Record any unavailable verification. No private images, credentials or share links in public assets. No unrelated website changes.
+
+Processing Studio current details live in the tools repository, not here. Shared lessons can be proposed for inclusion in the kit.
