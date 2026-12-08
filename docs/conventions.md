@@ -7,7 +7,7 @@ Anything that happens more than once gets one rule, written here, before it's bu
 - **Client material** (briefs, deliverables, enquiries from the forms): `/04_CLIENTS/<CLIENT>/...` as set up in docs/client-projects.md; enquiries without a client in `/04_CLIENTS/LEADS/_inbox/`. Client pages only ever show project folders and their deliverables.
 - **Photo originals:** `/00_Images/...` - only trimmed copies go online.
 
-- **Website photos (Dropbox as a source):** each site's photo library is a small folder `/03_PROJECTS/ZZ_Websites/<site folder>/Photos`, shared view-only; its link is the build secret `PHOTOS_URL`. Never point `PHOTOS_URL` at `00_Photos` (134 GB) or at a whole site folder (its Back end must stay private). Photos already inside the repo keep working.
+- **Website photos (Dropbox as a source):** each site's photo library is a small folder `/03_PROJECTS/ZZ_Websites/<site folder>/Photos`, shared view-only; its link is the build secret `PHOTOS_URL` - in Cloudflare it must go under Settings > Build > Variables and secrets (not Runtime variables). To rebuild by hand: Deployments > latest build > Retry, or push any commit. Never point `PHOTOS_URL` at `00_Photos` (134 GB) or at a whole site folder (its Back end must stay private). Photos already inside the repo keep working.
 
 ## Notes for assistants
 - Enrico leaves directions with **Note** on any page; they're in each site's `Back end/site-notes.json`, keyed `site/page/`.
