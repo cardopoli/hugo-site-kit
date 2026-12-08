@@ -1,0 +1,48 @@
+# START HERE - Enrico's websites
+
+For any AI or person working on cardopoli.com, enricopolicardo.com, thiswastomorrow.co.uk or this kit. Read this first, every session. Keep it short: detail lives in the files it points to.
+
+## Hard rules - Enrico stays in control
+1. **Nothing changes without Enrico's yes.** Reading and looking are free. Editing, pushing, deleting, publishing, installing: ask first ("Should I ...?"), then act on his yes without asking again.
+2. **Every approved change = one commit to `main`** with a plain description of what and why. That is the log. No commit, no deploy. Never push to another branch.
+3. **After pushing, check it's live** (GitHub check runs / build status) before saying "done". Say plainly what you couldn't check.
+4. **His notes are requests, not orders:** read them, show the plan, wait for his yes.
+5. **His words are his.** Never write text in his voice. Facts only, from a real source (his Gmail, Dropbox, the client's site), and say which. Never guess names, dates, clients.
+6. **Never delete.** Archive (private repo `cardopoli/archive`) or hide instead.
+7. **No secrets** (passcodes, keys, private share links) in repos or docs. Never type his passwords.
+8. **When unsure, ask.** One short question beats a wrong guess.
+9. **Language:** British English. No em or en dashes - use a spaced hyphen. Avoid: delve, eager, keen, tapestry, vibrant, landscape, realm, embark, excels, vital, comprehensive, intricate, pivotal, moreover, arguably, notably.
+
+## How to start a session (incremental)
+1. Read this file, then the site's page: `docs/sites/<site>.md`.
+2. Catch up on what's new only: in the site repo run `git log --since="<date of your last session>" --format="%ad %an %s" --date=short`, and read the newest entries of its `SITE-KIT-LOG.md`.
+3. Check Enrico's page notes: Dropbox `/03_PROJECTS/ZZ_Websites/<site folder>/Back end/site-notes.json` ("do the notes" = act on them, with his yes).
+4. Then do the task.
+
+## How to finish
+- Commit with a clear message, push to `main`, confirm the build.
+- Add a short entry to the site's `SITE-KIT-LOG.md` for anything beyond the commit line: decisions, lessons, things the next person must know.
+- If you learned something a new site would benefit from, propose adding it to the kit (see "Kit or local" in `docs/conventions.md`) - with his yes.
+
+## Where things are
+| What | Where |
+| --- | --- |
+| Shared rules and folder conventions | `docs/conventions.md` |
+| Words for page parts and code | `docs/glossary.md` (also the Terms page in each back end) |
+| Lessons for AIs | `docs/ai-notes.md` |
+| Options, features, parked ideas | `docs/options.md` |
+| One page per site (state, build, open tasks) | `docs/sites/*.md` |
+| Dated handovers | `docs/handovers/` |
+| Each site's change log | `SITE-KIT-LOG.md` in its repo, plus `git log` |
+| Back-end files (notes, picks) | Dropbox `/03_PROJECTS/ZZ_Websites/<site folder>/Back end/` |
+| Client material | Dropbox `/04_CLIENTS/` |
+
+## The sites
+| Site | Repo | Deploys | Model |
+| --- | --- | --- | --- |
+| cardopoli.com | cardopoli/cardopoli.com | Cloudflare Workers Builds on push to main | Portfolio + client management |
+| enricopolicardo.com | cardopoli/enricopolicardo.com (site in `site/`) | GitHub Actions -> Cloudflare | Artist website + content management |
+| thiswastomorrow.co.uk | cardopoli/this-was-tomorrow | GitHub Actions | Project site |
+| hugo-site-kit | cardopoli/hugo-site-kit | - | The shared base and this knowledge |
+
+Back end on every site: Overview `/manage/`, Posts `/admin/manage/`, Sveltia `/admin/`, Terms `/manage/terms/`; on cardopoli also Clients `/studio/links` and the contact sheet `/studio/sheet`. Enrico edits in Sveltia (Firefox) while you work: always `git pull --rebase` before pushing.

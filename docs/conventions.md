@@ -19,3 +19,15 @@ Anything that happens more than once gets one rule, written here, before it's bu
 - Update it whenever the site starts collecting something new (a form, a newsletter, analytics). No analytics or tracking without updating it first; anything that isn't needed for a feature also needs a consent banner.
 - Fonts are self-hosted (`static/fonts/`), never loaded from Google.
 - Send buttons: solid, the page's own ink on its colour, at least 44px tall - never a colour that could match the page.
+
+## Changes and logging (8 Dec 2026)
+- Every change Enrico approves is one commit to `main` with a plain message ("What: why"). The Git history is the automatic, incremental log; Cloudflare deploys from it.
+- `SITE-KIT-LOG.md` (in each repo) holds the why: decisions, lessons, things the next person must know. Newest entries at the bottom, dated.
+
+## Kit or local (8 Dec 2026)
+- **Kit:** anything a new site would benefit from - shared code and fixes, process and rules, lessons about the tools (Hugo, Cloudflare, Sveltia, accessibility, AI working habits).
+- **Local:** a site's own content and look, client facts, one-off layouts.
+- **Unsure:** keep it local and add a line to "Candidates" below. When a second site needs it, move it into the kit ("rule of two"). Moving something into the kit needs Enrico's yes.
+
+### Candidates (local now, kit when a second site wants them)
+- cardopoli: dithered 1-bit pager icons; logo returns to your spot in the grid (sessionStorage trail); films as one framed still with a quiet play button; draggable project panel.
