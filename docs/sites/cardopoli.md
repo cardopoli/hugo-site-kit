@@ -185,3 +185,7 @@ Cardopoli commits c0cead1, 4998ed8 and 0baef49: public-only Helvetica typography
 - **Focus rings only for keyboard use** (`html.kbd`, set on Tab/arrows/Enter/Space, cleared on any pointer press) - no leftover frame on a photo after closing the viewer, or on the X. No selection flash on photos/controls.
 - **Gotcha:** `.cp-next` / `.cp-prev` are the slideshow buttons - new navigation uses `.cp-pager` (and `.cp-steps`/`.cp-step` were removed).
 - **Films (7 Dec night):** one frame like a photo - still, quiet white play button, plays in place; YouTube link in the panel; still not repeated. Panel fades only when the pager reaches it.
+
+## 9 December 2026 - portfolio draft batch and Tasker pilot
+
+See [dated handover](../handovers/2026-12-09.md). New Overview/Masonry modes deployed; Tasker registry deployed and real mixed batch retrieved. Portfolio draft commit 07aef2ffe0c6945de750b9972fdaed05e287ed82 (17 drafts, two existing pages updated) pushed; deployment/visual verification pending. No kit module promotion yet.
