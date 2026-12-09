@@ -9,7 +9,7 @@ see. Sveltia keeps its own look; it only gets the small pill.
 
 | Tool | Address | Colour | What it does |
 | --- | --- | --- | --- |
-| Overview | `/manage/` | black (the whole page) | Every tool, every page and file, with Edit / Text / Layout links. Build status and recent changes. |
+| Overview | `/manage/` | Dark by default, light on Cardopoli | Every tool, every page and file, with Edit / Text / Layout links. Build status and recent changes. |
 | Posts | `/admin/manage/` | Lavender `#b1b4dc` | Many posts at once: titles typed in the list, hide and show, tags, filters or projects, order. One save = one commit. |
 | Tools | `/tools/studio.html` | Violet `#c99fe6` | Embeds, QR codes, ISBN barcodes, colours, type, snippets. |
 | Design | `/admin/design/` | Rust `#c85028` | Optional (enricopolicardo.com): type, spacing, grid, colours with a live preview. |
@@ -95,3 +95,8 @@ The individual client dashboard now prioritises client identity and New project,
 
 ### 6 Dec 2026 - Sveltia deep links and work classification
 Sveltia v0.249.0 resolves entry routes by collection-relative subPath without the file extension, not by the generated slug. For `content/work/example/index.md`, use `/admin/#/collections/work/entries/example/index`. File collection routes still use the configured file name. Encode path segments individually and preserve slashes. Cardopoli public Edit shortcuts, Posts manager and Overview have been corrected. Other site copies require a compatibility check against their pinned CMS version before synchronisation. Cardopoli's multi-select discipline field now covers Photography, Motion / video, Creative / art direction, Graphic design, Brand strategy, Marketing strategy, Digital marketing, Website design, Website management and Consultation. Existing discipline values and public filters are retained; do not infer historical service credits. Client project kinds keep existing codes and words; Brand strategy adds BS. Brief and start questionnaires include a dedicated Brand strategy section. No content migration or public filter expansion.
+
+
+### Posts workflow
+
+Select posts in All posts, then stage bulk edits and save once. Add several tags by separating them with commas. Manage tags handles renaming and merging. Browse by group uses the site's `organise` configuration. Portfolio client tools require `clients: true` in Posts settings and are separate from the client portal. Display order appears on sites with an order file and supports drag and drop plus button controls. Only offer category or project ordering where the site consumes those keys.

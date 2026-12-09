@@ -162,3 +162,20 @@ body[data-tool="overview"] .workflow h3{font-size:15px;margin:20px 0 8px}
 body[data-tool="overview"] .workflow li{margin:6px 0}
 body[data-tool="overview"] .workflow a{color:inherit;text-decoration:underline}
 @media(max-width:640px){#cp-owner .sp,#cp-float .sp{display:none}#cp-owner .cp-navgroup,#cp-float .cp-navgroup{padding-left:5px}}
+
+/* Admin overview and Posts: keep controls readable on narrow screens. */
+body[data-tool="overview"] { min-height: 100vh; }
+body[data-tool="overview"] .wrap { padding-inline: clamp(14px, 4vw, 24px) !important; }
+body[data-tool="overview"] .search { position: static; }
+body[data-tool="overview"] .tool { min-height: 0; }
+body[data-tool="overview"] .row :is(.t,.p), body[data-tool="overview"] .tool .what { min-width: 0; overflow-wrap: anywhere; }
+body[data-tool="overview"] :is(input,a,summary):focus-visible { outline: 2px solid #9175bf; outline-offset: 3px; }
+body[data-tool="posts"] nav.tabs { flex-wrap: wrap; gap: 0 16px; }
+body[data-tool="posts"] nav.tabs button[hidden] { display: none; }
+body[data-tool="posts"] #tab-posts .bar :is(input,select) { max-width: 100%; }
+@media (max-width: 580px) {
+  body[data-tool="overview"] header.top { flex-wrap: wrap; }
+  body[data-tool="overview"] .row { grid-template-columns: minmax(0,1fr); }
+  body[data-tool="overview"] .row .acts { grid-column: 1; margin-top: 6px; }
+  body[data-tool="posts"] :is(header,main) { padding-inline: 14px; }
+}
