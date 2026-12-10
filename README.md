@@ -123,6 +123,7 @@ Then open http://localhost:1313. Changes show as you save.
 - [docs/backend.md](docs/backend.md): the back end every site shares (tools, bar, colours, fonts, files, settings).
 - [docs/options.md](docs/options.md): every finished piece a site can have (forms, funnels, page colours, photo grid,
   client projects...), where its code lives, how to add it, and the procedure for keeping this list current.
+- [docs/upgrading.md](docs/upgrading.md): upgrading Hugo or Sveltia safely, and the breaks already found.
 - [docs/moving-from-tumblr.md](docs/moving-from-tumblr.md): export, the import tool (`scripts/import_tumblr.py`), redirects, what Tumblr can't do.
 - [docs/ai-notes.md](docs/ai-notes.md): for Claude sessions - Enrico's rules, how the environment behaves, where
   to look when something breaks.

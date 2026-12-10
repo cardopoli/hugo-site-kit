@@ -18,6 +18,7 @@ Hugo Site Kit is the source of shared code and technical knowledge. Sites create
 | Grouped navigation and workflow help | Core | Source aligned | Source aligned | Source aligned | Integration review | Not applicable |
 | Work disciplines and client briefs | Optional business module | Applied | Not applicable | Not applicable | Not applicable | Not applicable |
 | Inline app installation | Applications module | Not applicable | Link only | Link only | Not applicable | Applied in source |
+| Hugo 0.171.2 and Sveltia 5.7.0 (docs/upgrading.md) | Core | Applied 10 Dec | Applied 10 Dec | Applied 10 Dec | Not checked | Not applicable |
 | Dropbox media build caching | Optional media module | Review | Existing implementation | Review | Review | Not applicable |
 | Private application hosting | Optional security module | Review | Review | Review | Review | Pending |
 | Dithered favicon support | Optional design module | Pending design approval | Review | Review | Review | Review |

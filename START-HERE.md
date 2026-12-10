@@ -31,6 +31,7 @@ For any AI or person working on cardopoli.com, enricopolicardo.com, thiswastomor
 | Words for page parts and code | `docs/glossary.md` (also the Terms page in each back end) |
 | Lessons for AIs | `docs/ai-notes.md` |
 | Options, features, parked ideas | `docs/options.md` |
+| Upgrading Hugo or Sveltia (order, known breaks) | `docs/upgrading.md` |
 | One page per site (state, build, open tasks) | `docs/sites/*.md` |
 | Dated handovers (newest: 2026-12-09; previous evening update in 2026-12-08) | `docs/handovers/` |
 | Each site's change log | `SITE-KIT-LOG.md` in its repo, plus `git log` |
