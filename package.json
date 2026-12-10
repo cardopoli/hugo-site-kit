@@ -8,6 +8,6 @@
     "setup": "node scripts/setup.mjs"
   },
   "devDependencies": {
-    "hugo-extended": "0.160.1"
+    "hugo-extended": "0.171.2"
   }
 }

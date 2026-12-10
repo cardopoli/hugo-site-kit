@@ -1,6 +1,6 @@
 # hugo-site-kit. `npm run setup` fills in the name, address and repo below for you.
 baseURL = "https://example.com/"
-languageCode = "en-gb"
+locale = "en-gb"
 title = "New Site"
 disableKinds = ["taxonomy", "term"]
 
