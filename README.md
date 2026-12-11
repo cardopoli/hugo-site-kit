@@ -119,7 +119,7 @@ Then open http://localhost:1313. Changes show as you save.
 - [docs/shared.md](docs/shared.md): what's already built and shared (sign-in, Dropbox proxy, Studio, tools,
   archive), the list of sites, and the rules that hold everywhere.
 - [docs/sites/](docs/sites/): how each existing site works - [enricopolicardo.com](docs/sites/enricopolicardo.md),
-  [thiswastomorrow.co.uk](docs/sites/this-was-tomorrow.md), [cardopoli.com](docs/sites/cardopoli.md), [tools](docs/sites/tools.md).
+  [thiswastomorrow.co.uk](docs/sites/this-was-tomorrow.md), [cardopoli.com](docs/sites/cardopoli.md), [desirelineseditions.co.uk](docs/sites/desire-lines-editions.md), [tools](docs/sites/tools.md).
 - [docs/backend.md](docs/backend.md): the back end every site shares (tools, bar, colours, fonts, files, settings).
 - [docs/options.md](docs/options.md): every finished piece a site can have (forms, funnels, page colours, photo grid,
   client projects...), where its code lives, how to add it, and the procedure for keeping this list current.

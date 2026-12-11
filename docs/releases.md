@@ -14,25 +14,25 @@ Hugo Site Kit is the source of shared code and technical knowledge. Sites create
 
 | Improvement | Scope | Cardopoli | Enrico Policardo | This Was Tomorrow | Desire Lines Editions | Tools |
 | --- | --- | --- | --- | --- | --- | --- |
-| Sveltia 0.249 entry subpaths | Core | Source aligned | Source aligned | Source aligned | CMS review | Not applicable |
-| Grouped navigation and workflow help | Core | Source aligned | Source aligned | Source aligned | Integration review | Not applicable |
+| Sveltia 0.249 entry subpaths | Core | Source aligned | Source aligned | Source aligned | Applied 11 Dec (with Sveltia 5.7.0) | Not applicable |
+| Grouped navigation and workflow help | Core | Source aligned | Source aligned | Source aligned | Applied 11 Dec | Not applicable |
 | Work disciplines and client briefs | Optional business module | Applied | Not applicable | Not applicable | Not applicable | Not applicable |
 | Inline app installation | Applications module | Not applicable | Link only | Link only | Not applicable | Applied in source |
-| Hugo 0.171.2 and Sveltia 5.7.0 (docs/upgrading.md) | Core | Applied 10 Dec | Applied 10 Dec | Applied 10 Dec | Not checked | Not applicable |
+| Hugo 0.171.2 and Sveltia 5.7.0 (docs/upgrading.md) | Core | Applied 10 Dec | Applied 10 Dec | Applied 10 Dec | Applied 10 Dec | Not applicable |
 | Dropbox media build caching | Optional media module | Review | Existing implementation | Review | Review | Not applicable |
 | Private application hosting | Optional security module | Review | Review | Review | Review | Pending |
 | Dithered favicon support | Optional design module | Pending design approval | Review | Review | Review | Review |
 
 ## Protected configuration
 
-Never automatically replace hugo.toml, CMS config, backend.json, Posts settings.js, site templates outside the explicit release list, Dropbox mappings, worker/authentication files or content. The artist site uses a site/ prefix. Desire Lines Editions currently pins CMS 0.182.0; do not distribute the 0.249 routing changes there until compatibility is established. Tools is not a Hugo consumer.
+Never automatically replace hugo.toml, CMS config, backend.json, Posts settings.js, site templates outside the explicit release list, Dropbox mappings, worker/authentication files or content. The artist site uses a site/ prefix. Desire Lines Editions moved to Sveltia 5.7.0 on 10 Dec 2026 and took the shared back end on 11 Dec 2026. Tools is not a Hugo consumer.
 
 ## Automation policy
 
 Start with a read-only release check and a reviewed per-site update. A central push does not deploy dependent sites; each approved update must reach that site's repository, then its own deployment pipeline. Do not enable automatic writes or share personal repository credentials across projects. Future automation may open pull requests using a narrowly scoped GitHub App; merge only after compatibility/build checks. Never auto-merge site-specific changes.
 
 ## Read-only release check
-Run `node /path/to/hugo-site-kit/scripts/check-release.mjs /path/to/website` with Node 18 or newer. It compares the local files, previously recorded immutable baseline, and the current upstream release. It reports aligned files, available updates and local divergence without writing anything. It is not a deployer. The initial three compatible sites are now source-aligned; Desire Lines Editions and Tools have tracking records only.
+Run `node /path/to/hugo-site-kit/scripts/check-release.mjs /path/to/website` with Node 18 or newer. It compares the local files, previously recorded immutable baseline, and the current upstream release. It reports aligned files, available updates and local divergence without writing anything. It is not a deployer. The initial three compatible sites are now source-aligned; Desire Lines Editions joined on 11 Dec 2026; Tools has a tracking record only.
 
 ### Site-originated contributions - Cardopoli, 6 December 2026
 Cardopoli commit 1a5468c introduces a separate management favicon at /favicon-backend.svg. Static admin, Posts, Overview and Tools pages link it; the owner worker injects it only for authenticated Clients and Contact sheet routes. Public and client-facing favicons remain independent. Reusable lesson: a distinct backend favicon is an optional convention, not a mandatory shared design. Each site supplies its own artwork. Do not propagate this specific icon or overwrite local template customisations. Record site-originated improvements as core candidates, optional modules or site-specific knowledge; the Kit receives reusable contributions as well as distributing reviewed releases. Source committed; deployment and visual verification pending.

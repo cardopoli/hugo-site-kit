@@ -38,10 +38,10 @@
     {
       "repo": "cardopoli/desire-lines-editions",
       "prefix": "",
-      "cms": "0.182.0",
-      "status": "compatibility-review",
-      "record_commit": "fcde18a106a404c962f290ebec383751f8b9735e",
-      "verification": "pending"
+      "cms": "5.7.0",
+      "status": "source-aligned",
+      "record_commit": "25aee51ae7dea08484bc9dbec17cea586138ef8c",
+      "verification": "build passed on Cloudflare; signed-in editor, Posts and build status pending"
     },
     {
       "repo": "cardopoli/tools",

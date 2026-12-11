@@ -1,6 +1,6 @@
 # START HERE - Enrico's websites
 
-For any AI or person working on cardopoli.com, enricopolicardo.com, thiswastomorrow.co.uk, cardopoli/tools or this kit. Read this first, every session. Keep it short: detail lives in the files it points to.
+For any AI or person working on cardopoli.com, enricopolicardo.com, thiswastomorrow.co.uk, desirelineseditions.co.uk, cardopoli/tools or this kit. Read this first, every session. Keep it short: detail lives in the files it points to.
 
 ## Hard rules - Enrico stays in control
 1. **Nothing changes without Enrico's yes.** Reading and looking are free. Editing, pushing, deleting, publishing, installing: ask first ("Should I ...?"), then act on his yes without asking again.
@@ -44,6 +44,7 @@ For any AI or person working on cardopoli.com, enricopolicardo.com, thiswastomor
 | cardopoli.com | cardopoli/cardopoli.com | Cloudflare Workers Builds on push to main | Portfolio + client management |
 | enricopolicardo.com | cardopoli/enricopolicardo.com (site in `site/`) | GitHub Actions -> Cloudflare | Artist website + content management |
 | thiswastomorrow.co.uk | cardopoli/this-was-tomorrow | GitHub Actions | Project site |
+| desirelineseditions.co.uk | cardopoli/desire-lines-editions | Cloudflare Workers Builds on push to main | Publishing imprint: catalogue, PDF reader, Il tavolo |
 | Tools & files | cardopoli/tools | GitHub Pages | Standalone browser tools; own log and handovers |
 | hugo-site-kit | cardopoli/hugo-site-kit | - | The shared base and this knowledge |
 

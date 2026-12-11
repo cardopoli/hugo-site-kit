@@ -1,5 +1,13 @@
 # Site Kit update log
 
+## 11 December 2026 - Desire Lines Editions joins the kit
+
+With Enrico's yes. desirelineseditions.co.uk now follows the same rules and has the same back end as the other sites:
+- 10 Dec, on its `main`: CLAUDE.md and AGENTS.md (a81793f), languageCode to locale (8709f9b), Hugo 0.171.2 (c8d089d), Sveltia 5.7.0 (78f2b5c). The old draft-branch routine is retired; a draft branch had failed to build on Cloudflare while `main` built fine.
+- 11 Dec: the shared back end copied unchanged (25aee51): black bar, Sveltia pill, owner pill, Posts for the catalogue, Terms, Overview and Tools at the kit versions.
+- Here: docs/sites/desire-lines-editions.md, a row in START-HERE, the README list, the register in docs/releases.md and kit-release.json.
+Pending: Enrico signing in to Sveltia 5.7.0 on that site, then Posts and the Overview's build status signed in.
+
 ## 10 December 2026 - Hugo 0.171.2
 
 Kit moved to Hugo 0.171.2 and locale (f49b388), then Sveltia 5.7.0 (4bd8eb1) once Enrico confirmed it on cardopoli; all three sites now match. Upgrade breaks found across the sites, worth knowing for any kit site: Hugo 0.171 trusts image file extensions (a JPEG named .png stops the build); 0.162+ blocks .html content files unless security.allowContent allows them; 0.171 removed site.Data (use hugo.Data); languageCode is deprecated (use locale). Sveltia 5 needs Chrome 140+, Firefox or Safari 18.2+. Method used: build every page on both versions, compare text and accessibility attributes, fix so both versions build, then switch.
