@@ -1,6 +1,6 @@
 {
   "name": "Site",
-  "tabs": ["image", "audio", "playlist", "video", "gallery", "iframe", "qr", "isbn", "colour", "css", "type"],
+  "tabs": ["image", "audio", "playlist", "video", "gallery", "iframe", "qr", "isbn", "pdf", "colour", "css", "type"],
   "accent": "#2f6b3a",
   "accent_dark": "#8fd19e",
   "dropbox_proxy": "/dropbox-api",

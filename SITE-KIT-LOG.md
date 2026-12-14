@@ -15,3 +15,9 @@ Kit moved to Hugo 0.171.2 and locale (f49b388), then Sveltia 5.7.0 (4bd8eb1) onc
 ## 9 December 2026 - Shared admin workflow
 
 Synced the Posts manager and improved responsive Overview and Posts styling. Posts tools follow site settings for tags, clients, browsing and order. Preserved each site's Overview links, theme and content configuration. Checked shared JavaScript syntax. Deployed browser verification pending.
+
+## 14 December 2026 - Tools: PDF tab and pdf_compress.py
+
+- Asked by Enrico (installs PDF handler, "mostly compression"; tool page, kit script, and each Studio where it makes sense).
+- Studio (`static/tools/studio.html`): new Files › PDF tab; kit `studio.json` lists it. `scripts/pdf_compress.py` does the same on the Mac. Rules and test results in docs/pdf.md. archive-pdf-tools and Ghostscript tested and not used (reasons there).
+- Tests: headless Chrome 1300 and 390 wide, 5 PDFs, outputs pass `qpdf --check`, two-tone pages pixel-identical; Python script same files, same checks. Not checked: Safari, very large PDFs (memory).
