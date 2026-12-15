@@ -13,6 +13,8 @@ For any AI or person working on cardopoli.com, enricopolicardo.com, thiswastomor
 8. **When unsure, ask.** One short question beats a wrong guess.
 9. **Language:** British English. No em or en dashes - use a spaced hyphen. Avoid: delve, eager, keen, tapestry, vibrant, landscape, realm, embark, excels, vital, comprehensive, intricate, pivotal, moreover, arguably, notably.
 
+10. **UX and UI are mandatory for every change.** Follow the intent-led, consistent, accessible and tested interaction rules in `docs/conventions.md`, including loading, errors and mobile use.
+
 ## How to start a session (incremental)
 1. Read this file, then the site's page: `docs/sites/<site>.md`.
 2. Catch up on what's new only: in the site repo run `git log --since="<date of your last session>" --format="%ad %an %s" --date=short`, and read the newest entries of its `SITE-KIT-LOG.md`.

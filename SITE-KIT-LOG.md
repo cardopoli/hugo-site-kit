@@ -21,3 +21,7 @@ Synced the Posts manager and improved responsive Overview and Posts styling. Pos
 - Asked by Enrico (installs PDF handler, "mostly compression"; tool page, kit script, and each Studio where it makes sense).
 - Studio (`static/tools/studio.html`): new Files › PDF tab; kit `studio.json` lists it. `scripts/pdf_compress.py` does the same on the Mac. Rules and test results in docs/pdf.md. archive-pdf-tools and Ghostscript tested and not used (reasons there).
 - Tests: headless Chrome 1300 and 390 wide, 5 PDFs, outputs pass `qpdf --check`, two-tone pages pixel-identical; Python script same files, same checks. Not checked: Safari, very large PDFs (memory).
+
+## 15 December 2026 - Standing UX and UI requirements
+
+Enrico requires established UX/UI good practice for every website and tool change. Added hard rule in START-HERE and reusable conventions covering user intention, consistency, low friction, accessible controls, explicit feedback, recovery and actual journey verification. Documentation only; no unverified project-builder code promoted or other sites changed.

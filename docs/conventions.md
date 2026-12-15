@@ -38,3 +38,11 @@ Anything that happens more than once gets one rule, written here, before it's bu
 - cardopoli/tools follows the shared approval, incremental catch-up, main-only commit, verification and logging rules, with its own START-HERE.md, SITE-KIT-LOG.md, docs/tools/ and docs/handovers/.
 - Every approved change in every participating repository includes a dated local log entry in the same commit; update relevant documentation and handovers for changed behaviour, decisions or blockers. Record actual verification, not assumed success.
 - Shared conventions and reusable lessons belong in this kit with Enrico's approval. Local changes do not require unrelated website commits. Static tools have their own test and deployment procedure; do not impose Hugo builds or Dropbox connections.
+
+## UX and UI - standing requirements (15 Dec 2026)
+- Design for the user's intent, not the implementation. Buttons name the specific action and outcome; technical workflow names are secondary explanations. Distinguish requests from completed changes and publication.
+- Reuse established visual tokens, typography, spacing, controls and interaction patterns. Avoid introducing a new design system for an isolated feature.
+- Minimise typing and repeated decisions: searchable real records, sensible safe defaults, preserved selections and clear contextual choices. Use progressive disclosure for advanced controls.
+- Loading, paging, empty results, errors, retries and confirmations are part of the design. Preserve context and prevent duplicate submissions. Never report success before confirmation.
+- Keep keyboard access, focus, labels, contrast, target sizes and responsive desktop/mobile layouts in scope. Respect reduced motion. Check WCAG guidance and established usability heuristics where relevant.
+- Test actual user journeys, including failure and recovery paths, at desktop and mobile sizes. A successful build is not a usability test. Record actual results and outstanding checks before wider rollout.
