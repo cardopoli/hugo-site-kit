@@ -13,7 +13,8 @@ const config={tools:['posts','overview','tools'],house_css:'/_design.css',extra:
  {key:'tasker',href:'/manage/tasker/',label:'Tasker',group:'Business'}
 ]};
 async function fixture(browser,viewport,{worker=false,failCss=false}={}){
- const page=await browser.newPage({viewport});
+ const context=await browser.newContext({viewport});
+ const page=await context.newPage();
  await page.route(origin+'/**',async route=>{
   const url=new URL(route.request().url()),p=url.pathname;
   if(p==='/backend.json')return route.fulfill({json:worker?{bar:'worker'}:config});
