@@ -35,3 +35,5 @@ Desire Lines requested consistent neutral Clean and site-specific House styling.
 ## 17 December 2026 - Compact mobile back-end navigation
 
 Approved after Enrico's iPhone screenshot showed the full desktop menu wrapping into an oversized Sveltia pill. Introduced a reusable responsive disclosure component (960px and below), preserving desktop navigation, grouped links and their destinations, Clean / House, private/Worker-supplied bar boundaries, 44px touch targets, safe areas, scrollable panels and Escape/outside/resize dismissal. No changes to site content, authentication, data or the native CMS. Added browser and scoped accessibility checks in GitHub Actions; local JavaScript syntax passed but this executor's Chromium binary is unavailable. Rollout to the Desire Lines site follows successful kit tests; other site copies must preserve their own navigation and permissions.
+
+Browser test runner follow-up: the initial GitHub run stopped at browser installation (ubuntu-latest now reports 26.04; the older Playwright release did not support it). Pin the runner to Ubuntu 24.04 and use the current Playwright release. No site rollout until the browser check passes.
