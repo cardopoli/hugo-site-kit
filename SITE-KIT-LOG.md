@@ -39,3 +39,5 @@ Approved after Enrico's iPhone screenshot showed the full desktop menu wrapping 
 Browser test runner follow-up: the initial GitHub run stopped at browser installation (ubuntu-latest now reports 26.04; the older Playwright release did not support it). Pin the runner to Ubuntu 24.04 and use the current Playwright release. No site rollout until the browser check passes.
 
 The first supported browser run successfully opened the 390px menu, checked its bounds, targets, dismissal and House switching, then stopped because axe requires an explicit Playwright browser context. Changed the test fixture to use one. Browser acceptance remains the rollout gate.
+
+Scoped axe found insufficient contrast on two mobile group labels in the House palette because of their opacity. Labels now use the full inherited ink colour. The test captures all remaining interaction checks before asserting contrast; use the runner's existing Chrome if available to avoid redundant browser downloads.

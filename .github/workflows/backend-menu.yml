@@ -19,7 +19,13 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save --package-lock=false playwright@1.62.1 @axe-core/playwright@4.10.2
-      - run: npx playwright install --with-deps --only-shell chromium
+      - name: Use installed Chrome or install Chromium
+        run: |
+          if command -v google-chrome >/dev/null 2>&1; then
+            echo "BROWSER_EXECUTABLE=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            npx playwright install --with-deps --only-shell chromium
+          fi
       - run: node tests/backend-menu.browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()

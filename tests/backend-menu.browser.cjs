@@ -57,7 +57,7 @@ async function checkMobile(page,id){
  return {nav,toggle,panel};
 }
 (async()=>{
- const browser=await chromium.launch({headless:true});
+ const browser=await chromium.launch({headless:true,...(process.env.BROWSER_EXECUTABLE?{executablePath:process.env.BROWSER_EXECUTABLE}:{})});
  try{
   const page=await fixture(browser,{width:390,height:844});
   await page.goto(origin+'/admin/');
@@ -71,7 +71,7 @@ async function checkMobile(page,id){
   assert.equal(await panel.getByRole('button',{name:'House'}).getAttribute('aria-pressed'),'true');
   await bounds(page,panel);
   const a11y=await new AxeBuilder({page}).include('#cp-float').withTags(['wcag2a','wcag2aa']).analyze();
-  assert.deepEqual(a11y.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),[]);
+  const violations=a11y.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}));
   await fs.mkdir('test-results',{recursive:true});await page.screenshot({path:'test-results/mobile-open.png'});
   await toggle.click();await page.screenshot({path:'test-results/mobile-closed.png'});
   await page.setViewportSize({width:320,height:568});await checkMobile(page,'cp-float');
@@ -98,6 +98,7 @@ async function checkMobile(page,id){
   await fail.waitForLoadState('networkidle');
   assert.equal(await fail.locator('#cp-float').getAttribute('data-cp-menu'),null);
   await fail.close();
+  assert.deepEqual(violations,[]);
   console.log('Mobile, landscape, desktop, keyboard, House theme, current link, worker markup and CSS failure passed.');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
