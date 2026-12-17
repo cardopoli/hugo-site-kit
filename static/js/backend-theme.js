@@ -20,7 +20,7 @@
   for(const [mode,label] of [['clean','Clean'],['house','House']]){
    const b=document.createElement('button');b.type='button';b.dataset.backendMode=mode;b.textContent=label;b.addEventListener('click',()=>apply(mode,nav));box.append(b);
   }
-  nav.append(box);apply(get(),nav);
+  (nav.querySelector('.cp-nav-panel')||nav).append(box);apply(get(),nav);
   window.addEventListener('storage',e=>{if(e.key===key)apply(get(),nav)});
  }
  root.SiteKitTheme={install};

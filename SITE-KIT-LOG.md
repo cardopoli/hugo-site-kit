@@ -30,3 +30,8 @@ Enrico requires established UX/UI good practice for every website and tool chang
 ## 16 December 2026 - Optional Clean / House back-end style
 
 Desire Lines requested consistent neutral Clean and site-specific House styling. Added opt-in backend theme controller and stylesheet, plus optional site-specific navigation links; default sites and Worker-managed navigation remain unchanged. Documented the tokens and adoption procedure in docs/backend.md. JS syntax checked in the connected workspace; browser binaries unavailable for local visual verification. This registers an optional kit feature, not a rollout to other sites. Revert this commit to undo the kit change.
+
+
+## 17 December 2026 - Compact mobile back-end navigation
+
+Approved after Enrico's iPhone screenshot showed the full desktop menu wrapping into an oversized Sveltia pill. Introduced a reusable responsive disclosure component (960px and below), preserving desktop navigation, grouped links and their destinations, Clean / House, private/Worker-supplied bar boundaries, 44px touch targets, safe areas, scrollable panels and Escape/outside/resize dismissal. No changes to site content, authentication, data or the native CMS. Added browser and scoped accessibility checks in GitHub Actions; local JavaScript syntax passed but this executor's Chromium binary is unavailable. Rollout to the Desire Lines site follows successful kit tests; other site copies must preserve their own navigation and permissions.

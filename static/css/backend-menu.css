@@ -1,0 +1,74 @@
+/* Shared responsive navigation: the existing desktop links remain horizontal.
+   A disclosure button replaces wrapping on phones. No Sveltia styles are changed. */
+:is(#cp-owner,#cp-float)[data-cp-menu] {
+  box-sizing:border-box;min-width:0;
+}
+:is(#cp-owner,#cp-float)[data-cp-menu] .cp-nav-panel {
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-width:0;flex:1 1 auto;
+}
+#cp-float[data-cp-menu] {border-radius:12px}
+#cp-float[data-cp-menu] .cp-nav-panel {gap:2px}
+:is(#cp-owner,#cp-float)[data-cp-menu] .cp-nav-toggle {display:none}
+@media(max-width:960px){
+  #cp-owner[data-cp-menu] {
+    position:sticky;top:0;max-width:100%;width:100%;max-height:none;overflow:visible;
+    padding:4px calc(8px + env(safe-area-inset-right,0px)) 4px calc(8px + env(safe-area-inset-left,0px));
+  }
+  #cp-float[data-cp-menu] {
+    position:fixed;left:calc(10px + env(safe-area-inset-left,0px));right:auto;
+    bottom:calc(10px + env(safe-area-inset-bottom,0px));width:max-content;
+    max-width:calc(100vw - 20px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));
+    max-height:none;overflow:visible;padding:2px;border-radius:10px;
+  }
+  :is(#cp-owner,#cp-float)[data-cp-menu] .cp-nav-toggle {
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    color:inherit;background:transparent;border:1px solid currentColor;
+    box-sizing:border-box;min-height:44px;padding:8px 12px;border-radius:7px;
+    font:500 13px/1.25 var(--sans,system-ui,sans-serif);white-space:nowrap;cursor:pointer;
+  }
+  :is(#cp-owner,#cp-float)[data-cp-menu] .cp-nav-icon {
+    display:inline-block;width:16px;height:12px;border-block:2px solid currentColor;
+    position:relative;box-sizing:border-box;flex-shrink:0;
+  }
+  :is(#cp-owner,#cp-float)[data-cp-menu] .cp-nav-icon::after {
+    content:"";position:absolute;left:0;right:0;top:50%;border-top:2px solid currentColor;
+    transform:translateY(-50%);
+  }
+  :is(#cp-owner,#cp-float)[data-cp-menu] .cp-nav-toggle:focus-visible,
+  :is(#cp-owner,#cp-float)[data-cp-menu] .cp-nav-panel :is(a,button):focus-visible {
+    outline:2px solid currentColor;outline-offset:2px;
+  }
+  :is(#cp-owner,#cp-float)[data-cp-menu] .cp-nav-panel {
+    display:none;position:absolute;box-sizing:border-box;z-index:1;
+    flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:6px;
+    width:min(320px,calc(100vw - 20px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));
+    max-width:none;max-height:min(60vh,480px);max-height:min(60dvh,480px);overflow:auto;
+    overscroll-behavior:contain;scrollbar-width:thin;padding:10px;border:1px solid currentColor;
+    border-radius:10px;background:inherit;color:inherit;box-shadow:0 8px 26px #0004;
+  }
+  #cp-owner[data-cp-menu] .cp-nav-panel {top:calc(100% + 6px);left:calc(8px + env(safe-area-inset-left,0px))}
+  #cp-float[data-cp-menu] .cp-nav-panel {bottom:calc(100% + 8px);left:0}
+  :is(#cp-owner,#cp-float)[data-cp-menu] .cp-nav-toggle[aria-expanded="true"]+.cp-nav-panel {display:flex;gap:6px}
+  :is(#cp-owner,#cp-float)[data-cp-menu] .cp-nav-panel .cp-navgroup {
+    display:flex;flex-direction:column;align-items:stretch;gap:4px;flex:0 0 auto;
+    border:0;border-top:1px solid currentColor;padding:8px 0 0;margin:0;min-width:0;max-width:100%;
+  }
+  :is(#cp-owner,#cp-float)[data-cp-menu] .cp-nav-panel .cp-navlabel {
+    display:block;color:inherit;opacity:.85;padding:0 8px;font-size:11px;
+  }
+  :is(#cp-owner,#cp-float)[data-cp-menu] .cp-nav-panel :is(a,button) {
+    display:flex;align-items:center;justify-content:flex-start;box-sizing:border-box;
+    flex:0 0 auto;min-height:44px;padding:8px 10px;border-radius:6px;
+    font-size:13px;line-height:1.35;white-space:normal;overflow-wrap:anywhere;
+  }
+  :is(#cp-owner,#cp-float)[data-cp-menu] .cp-nav-panel a {width:100%}
+  :is(#cp-owner,#cp-float)[data-cp-menu] .cp-nav-panel .sp {display:none}
+  :is(#cp-owner,#cp-float)[data-cp-menu] .cp-nav-panel .cp-theme-switch {
+    display:flex;flex:0 0 auto;gap:6px;align-items:stretch;white-space:normal;
+    border-top:1px solid currentColor;padding-top:8px;
+  }
+  :is(#cp-owner,#cp-float)[data-cp-menu] .cp-nav-panel .cp-theme-switch button {
+    flex:1 1 0;justify-content:center;min-height:44px;
+  }
+}
+@media print {:is(#cp-owner,#cp-float)[data-cp-menu]{display:none!important}}

@@ -25,6 +25,9 @@ try{localStorage.setItem('cp-owner','1')}catch(e){}
       return links?'<span class="cp-navgroup"><span class="cp-navlabel">'+name+'</span>'+links+'</span>':'';
     }).join('')+'<span class="sp"></span>'+a('/manage/terms/','Terms',false,pill)+a('/manage/#workflow','Help',false,pill)+a('/','Website',false,pill);
     pill?b.appendChild(n):b.prepend(n);
+    if(window.SiteKitMenu)window.SiteKitMenu.install(n);else{
+      const menu=document.createElement('script');menu.src='/js/backend-menu.js';menu.onload=()=>window.SiteKitMenu?.install(n);document.head.append(menu);
+    }
     if(c.house_css){const script=document.createElement('script');script.src='/js/backend-theme.js';script.onload=()=>window.SiteKitTheme?.install(n,c);document.head.append(script);}
   }
   const go=()=>fetch('/backend.json',{cache:'no-cache'}).then(r=>r.ok?r.json():defaults).catch(()=>defaults).then(run);
