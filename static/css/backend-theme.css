@@ -1,0 +1,30 @@
+/* Shared Clean / House controller. The House tokens are supplied by each site, not the application. */
+:root { --house-paper: var(--paper,#fcfcfc); --house-ink: var(--ink,#111); --house-display: var(--display, var(--sans)); --house-ui: var(--ui,var(--mono)); --house-serif: var(--serif,var(--sans)); }
+#cp-float {max-width:calc(100vw - 24px);flex-wrap:wrap;}
+.cp-theme-switch { display:inline-flex;gap:2px;align-items:center;white-space:nowrap; }
+#cp-owner .cp-theme-switch button,#cp-float .cp-theme-switch button { font:500 12px var(--sans); min-height:34px; border:1px solid #777; border-radius:5px; background:transparent; color:inherit; padding:4px 9px; cursor:pointer; }
+#cp-owner .cp-theme-switch button[aria-pressed=true],#cp-float .cp-theme-switch button[aria-pressed=true] {background:#fff;color:#111;}
+#cp-owner .cp-theme-switch button:focus-visible,#cp-float .cp-theme-switch button:focus-visible {outline:2px solid currentColor;outline-offset:2px;}
+html[data-backend-theme="house"] body[data-tool],html[data-backend-theme="house"] body[data-tool="overview"] {
+ --tool:var(--house-ink); --tool-ink:var(--house-paper); --paper:var(--house-paper); --ink:var(--house-ink); --accent:var(--house-ink);
+ background:var(--house-paper)!important;color:var(--house-ink)!important;border-color:var(--house-ink);
+ font-family:var(--house-serif);
+}
+html[data-backend-theme="house"] body[data-tool] :is(h1,h2,h3,.brand,.crumbs .here) {font-family:var(--house-display)!important;color:var(--house-ink)!important;}
+html[data-backend-theme="house"] body[data-tool] :is(.mono,.status,label,input,select,textarea,.btn,button) {font-family:var(--house-ui);}
+html[data-backend-theme="house"] body[data-tool] :is(.card,.tools,.tool,.row,.group,.workflow,.search,.panel,.tabs,.order-card,.batch-card) {background:var(--house-paper)!important;color:var(--house-ink)!important;border-color:color-mix(in srgb,var(--house-ink) 26%,transparent)!important;}
+html[data-backend-theme="house"] body[data-tool] :is(.what,.p,.t,.t a,.name,.badge,.status,a:not(.go)) {color:var(--house-ink)!important;}
+html[data-backend-theme="house"] body[data-tool] :is(input,textarea,select,button,.btn) {background:var(--house-paper)!important;color:var(--house-ink)!important;border-color:var(--house-ink)!important;}
+html[data-backend-theme="house"] body[data-tool] :is(.go,.btn.primary,.primary-action) {background:var(--house-ink)!important;color:var(--house-paper)!important;border-color:var(--house-ink)!important;}
+html[data-backend-theme="house"] :is(#cp-owner,#cp-float) {background:var(--house-paper);color:var(--house-ink);border-color:var(--house-ink);}
+html[data-backend-theme="house"] :is(#cp-owner,#cp-float) a {color:var(--house-ink)!important;}
+html[data-backend-theme="house"] :is(#cp-owner,#cp-float) :is(a.here,.cp-theme-switch button[aria-pressed=true]) {background:var(--house-ink)!important;color:var(--house-paper)!important;}
+/* Clean Il tavolo uses common backend fonts and neutral surface. Reader view remains the house style. */
+html[data-backend-theme="clean"] body[data-editor-table] {
+ --paper:#fcfcfc;--ink:#171717;--line:#d1d1d1;--display:var(--sans);--ui:var(--mono);--serif:var(--sans);--title-case:none;--title-track:0;
+ --mat:#fcfcfc;--onmat:#171717;--soft:#fcfcfc;--grid:#ededed;--red:#333;--sheet:#fff;
+ background:#fcfcfc;color:#171717;
+}
+html[data-backend-theme="clean"] body[data-editor-table] :is(.sec,.it,.pg) {transform:none;box-shadow:0 1px 6px #0002;border:1px solid #ddd;}
+html[data-backend-theme="clean"] body[data-editor-table] .mat {background-image:none;}
+html[data-backend-theme="house"] body[data-editor-table] {--paper:var(--house-paper);--ink:var(--house-ink);--display:var(--house-display);--ui:var(--house-ui);--serif:var(--house-serif);}

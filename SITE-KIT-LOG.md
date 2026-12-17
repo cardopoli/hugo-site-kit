@@ -25,3 +25,8 @@ Synced the Posts manager and improved responsive Overview and Posts styling. Pos
 ## 15 December 2026 - Standing UX and UI requirements
 
 Enrico requires established UX/UI good practice for every website and tool change. Added hard rule in START-HERE and reusable conventions covering user intention, consistency, low friction, accessible controls, explicit feedback, recovery and actual journey verification. Documentation only; no unverified project-builder code promoted or other sites changed.
+
+
+## 16 December 2026 - Optional Clean / House back-end style
+
+Desire Lines requested consistent neutral Clean and site-specific House styling. Added opt-in backend theme controller and stylesheet, plus optional site-specific navigation links; default sites and Worker-managed navigation remain unchanged. Documented the tokens and adoption procedure in docs/backend.md. JS syntax checked in the connected workspace; browser binaries unavailable for local visual verification. This registers an optional kit feature, not a rollout to other sites. Revert this commit to undo the kit change.
