@@ -41,3 +41,7 @@ Browser test runner follow-up: the initial GitHub run stopped at browser install
 The first supported browser run successfully opened the 390px menu, checked its bounds, targets, dismissal and House switching, then stopped because axe requires an explicit Playwright browser context. Changed the test fixture to use one. Browser acceptance remains the rollout gate.
 
 Scoped axe found insufficient contrast on two mobile group labels in the House palette because of their opacity. Labels now use the full inherited ink colour. The test captures all remaining interaction checks before asserting contrast; use the runner's existing Chrome if available to avoid redundant browser downloads.
+
+## 23 December 2026 - wording and navigation rules (from cardopoli.com's Clients page)
+
+docs/conventions.md: Words gains the plain British English rule (no American corporate jargon; Enrico's own words stay his). UX and UI gains three rules proven on cardopoli.com's Clients page (b207d50): link words that say where you land (Client view / ... form / ... in Dropbox / View answers), a breadcrumb on every page (no dead ends), and the record-page order At a glance › sections › one Share section with a sticky jump bar. Apply when the other sites' back ends next change.

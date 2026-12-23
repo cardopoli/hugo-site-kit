@@ -15,6 +15,7 @@ Anything that happens more than once gets one rule, written here, before it's bu
 
 ## Words
 - Use the names in docs/glossary.md (also the Terms page in each back end).
+- Plain British English, as Enrico would say it to someone in person: European manners and social norms, no American corporate or SaaS jargon (portal, deliverables, onboarding, touch base, submitted/not completed). Say "Their page", "Finished files", "Answered 23 Dec 2026", "Not answered yet". Words in Enrico's voice (client messages, bios) stay his: assistants don't write them. (23 Dec 2026)
 
 ## Privacy and forms (8 Dec 2026)
 - Every site has a **Privacy** page (`content/privacy.md`, template in the kit) linked from the footer or About, and a line under every form's send button: "How your details are used: Privacy".
@@ -40,6 +41,9 @@ Anything that happens more than once gets one rule, written here, before it's bu
 - Shared conventions and reusable lessons belong in this kit with Enrico's approval. Local changes do not require unrelated website commits. Static tools have their own test and deployment procedure; do not impose Hugo builds or Dropbox connections.
 
 ## UX and UI - standing requirements (15 Dec 2026)
+- Every link says where you land, always in the same words (23 Dec 2026, from cardopoli.com's Clients page): **Client view ↗** = their page as they see it; **... form ↗** = what they fill in; **... in Dropbox ↗** = the folder; **View answers** = read only, on the page. One destination, one name.
+- Every page has a way back: a location breadcrumb (each level a link, the current page last and not a link). No dead ends, including pages opened in a new tab.
+- A record page opens with **At a glance** (where things stand, each line jumping to its section), then the sections, then one **Share** section holding every link the other person gets. A sticky jump bar names the sections.
 - Design for the user's intent, not the implementation. Buttons name the specific action and outcome; technical workflow names are secondary explanations. Distinguish requests from completed changes and publication.
 - Reuse established visual tokens, typography, spacing, controls and interaction patterns. Avoid introducing a new design system for an isolated feature.
 - Minimise typing and repeated decisions: searchable real records, sensible safe defaults, preserved selections and clear contextual choices. Use progressive disclosure for advanced controls.
