@@ -45,3 +45,7 @@ Scoped axe found insufficient contrast on two mobile group labels in the House p
 ## 23 December 2026 - wording and navigation rules (from cardopoli.com's Clients page)
 
 docs/conventions.md: Words gains the plain British English rule (no American corporate jargon; Enrico's own words stay his). UX and UI gains three rules proven on cardopoli.com's Clients page (b207d50): link words that say where you land (Client view / ... form / ... in Dropbox / View answers), a breadcrumb on every page (no dead ends), and the record-page order At a glance › sections › one Share section with a sticky jump bar. Apply when the other sites' back ends next change.
+
+## 23 December 2026 - record pages built around steps (cardopoli.com Clients, bc86613 / 9e91486)
+
+docs/conventions.md: the record-page rule now says steps row plus one Next button, each link once beside its step, the same steps and words on the other person's page; access managed on the page with dated history, never by editing files. Replaces the At a glance / Share layout written earlier the same evening.
