@@ -49,3 +49,7 @@ docs/conventions.md: Words gains the plain British English rule (no American cor
 ## 23 December 2026 - record pages built around steps (cardopoli.com Clients, bc86613 / 9e91486)
 
 docs/conventions.md: the record-page rule now says steps row plus one Next button, each link once beside its step, the same steps and words on the other person's page; access managed on the page with dated history, never by editing files. Replaces the At a glance / Share layout written earlier the same evening.
+
+## 24 December 2026 - one rules file: AGENTS.md
+
+Enrico approved: AGENTS.md is the only rules file for assistants; CLAUDE.md is now the one line `@AGENTS.md`, which makes Claude Code read AGENTS.md (it reads CLAUDE.md, not AGENTS.md, when both exist; the import works on every version). Edit AGENTS.md only. Undo: revert this commit.
