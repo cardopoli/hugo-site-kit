@@ -53,3 +53,7 @@ docs/conventions.md: the record-page rule now says steps row plus one Next butto
 ## 24 December 2026 - one rules file: AGENTS.md
 
 Enrico approved: AGENTS.md is the only rules file for assistants; CLAUDE.md is now the one line `@AGENTS.md`, which makes Claude Code read AGENTS.md (it reads CLAUDE.md, not AGENTS.md, when both exist; the import works on every version). Edit AGENTS.md only. Undo: revert this commit.
+
+## 27 December 2026 - Music parked ideas
+
+Recorded Enrico's four deferred features in docs/options.md: crossfade and gapless playback, audio-reactive visuals, offline downloads and the sleep timer. No code or site deployment change. Previous options and log archived in cardopoli/archive f45dcc026b525788a56a7da505d15dabc694a634 with matching source blob hashes.

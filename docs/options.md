@@ -56,6 +56,11 @@ Sveltia list sections (5 Dec 2026):
 | Credits shown on posts (6 Dec 2026, cardopoli.com) | Credits are internal for now (Sveltia > Credits (internal), with a source per line); Enrico decides case by case. | He wants a credit public on a post |
 | All projects list across clients on the Clients page (23 Dec 2026, cardopoli.com) | Built and removed the same evening: Enrico prefers Client view, the client's own list of all their projects, which is also the link to send them. | He wants an overview of every job on the go |
 
+| Music: crossfade / gapless | Streamed Dropbox files do not reliably support precise transitions. | Streaming behaviour is proven with real files. |
+| Music: audio-reactive visuals | Dropbox streaming may prevent browser audio analysis; unverified. The density wave needs no audio analysis. | Audio analysis is verified with Dropbox. |
+| Music: offline downloads | Storage limits and sync behaviour are unresolved. | Enrico asks and storage and sync decisions are made. |
+| Music: sleep timer | Not requested; simple to add later. | Enrico asks. |
+
 ## Procedure (every session, every site)
 
 1. Build on the site first, test it there.
