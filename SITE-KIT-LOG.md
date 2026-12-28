@@ -59,3 +59,7 @@ Enrico approved: AGENTS.md is the only rules file for assistants; CLAUDE.md is n
 Recorded Enrico's four deferred features in docs/options.md: crossfade and gapless playback, audio-reactive visuals, offline downloads and the sleep timer. No code or site deployment change. Previous options and log archived in cardopoli/archive f45dcc026b525788a56a7da505d15dabc694a634 with matching source blob hashes.
 
 Table formatting follow-up: restored the continuous Parked ideas table. Previous table archived at cardopoli/archive b21ccd9fc0856bfb76b1841d12852e75c1ca118f.
+
+## 28 December 2026 - Windmill parked idea
+
+Recorded automatic white underprint on dark paper as a parked idea in docs/options.md, as agreed in the Windmill ink-film handover. No shared code or site behaviour changed; implementation requires Enrico's later approval.

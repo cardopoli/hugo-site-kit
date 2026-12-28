@@ -61,6 +61,7 @@ Sveltia list sections (5 Dec 2026):
 | Music: offline downloads | Storage limits and sync behaviour are unresolved. | Enrico asks and storage and sync decisions are made. |
 | Music: sleep timer | Not requested; simple to add later. | Enrico asks. |
 | Windmill: new looks (mimeograph, newsprint, fax), after lookscanned's presets (28 Dec 2026) | Taste call for Enrico; not decided. | He picks one. |
+| Windmill: automatic white underprint on dark paper (28 Dec 2026) | Separate white ink automatically before other colours would add a new separation and decision. Manual white ink in Screen print is enough for now. | Enrico approves the automatic white separation behaviour. |
 | 1-bit: dithering in linear light, as didder does (28 Dec 2026) | Technically more correct, but the original Macs and PCs dithered in gamma space, so it would make 1-bit less faithful to the machines it imitates. | Someone wants accurate tone over period look. |
 | 1-bit: palette import, blue noise (Image-to-Pixel, 28 Dec 2026) | Outside the period-machine idea. | 1-bit grows beyond period palettes. |
 | Shredder: automatic background removal (namesake photocopy, 28 Dec 2026) | Large model download for an occasional gain. | Enrico uses photos in Shredder often. |
