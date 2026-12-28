@@ -65,6 +65,7 @@ Sveltia list sections (5 Dec 2026):
 | Shredder: automatic background removal (namesake photocopy, 28 Dec 2026) | Large model download for an occasional gain. | Enrico uses photos in Shredder often. |
 | Recipe reader: site-by-site rules like recipe-scrapers (28 Dec 2026) | The remaining 14% of test pages need one rule per site; too much upkeep for a browser tool. JSON-LD plus microdata now read 86%. | A site he uses often fails. |
 | Recipe reader: recipe-scrapers' saved pages as permanent tests (28 Dec 2026) | They are other sites' content and the tools repo is published; tests/recipe-scrapers-check.mjs measures against a fresh clone instead. | Never in the public repo. |
+| Il tavolo: spine width on the cover, from page count x paper thickness (Printwarden, 28 Dec 2026) | Only needed for glued flat spines; Desire Lines books are stapled, maybe sewn. | Enrico binds with a glued spine. |
 
 ## Procedure (every session, every site)
 

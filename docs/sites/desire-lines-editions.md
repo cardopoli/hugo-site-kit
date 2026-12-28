@@ -10,7 +10,7 @@ Workers Builds, deploys on push to `main`. Worker name `desire-lines-editions`. 
 | Clean PDF addresses | `/pdf/<entry>.pdf`, looked up in `/_pdf-map.json` (built by `layouts/index.pdfmap.json`, hidden from visitors) |
 | Worker | `src/worker.js`: `/dropbox?u=` (dropbox.com links only; share as "anyone with the link" or it returns 502), `/files/` (R2 bucket `desire-lines-files`), `/pdf/` |
 | Design | Sveltia › Settings › Design (`data/design.yml`), fonts in `data/fonts.yml` + `static/fonts`; per-publication overrides possible. `/_design.css` exposes the design values to tools |
-| Il tavolo | `/tools/tavolo/`: cut PDFs into Sections, rebuild orders, print booklets; used by readers for "Make your copy" (beta), so it has no back-end bar. Reads `/_kit.json` (`layouts/index.kitjson.json`, `data/kit.yml`) |
+| Il tavolo | `/tools/tavolo/`: cut PDFs into Sections, rebuild orders, print booklets (stapled or sewn in signatures, with creep correction by inside paper and numbered test sheets for every format; maths in `static/tools/tavolo/booklet.js`, 28 Dec 2026); used by readers for "Make your copy" (beta), so it has no back-end bar. Reads `/_kit.json` (`layouts/index.kitjson.json`, `data/kit.yml`) |
 | Admin notes | `docs/admin/` (not published): ethos, money, legal UK/Italy, agreements, status. The repo copy is the master |
 
 - Uploads: no WebP conversion in Sveltia (Safari uploads were lost); PDFs go to the normal media folder (`static/images`).
