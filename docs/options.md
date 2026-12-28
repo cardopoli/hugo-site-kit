@@ -59,6 +59,12 @@ Sveltia list sections (5 Dec 2026):
 | Music: audio-reactive visuals | Dropbox streaming may prevent browser audio analysis; unverified. The density wave needs no audio analysis. | Audio analysis is verified with Dropbox. |
 | Music: offline downloads | Storage limits and sync behaviour are unresolved. | Enrico asks and storage and sync decisions are made. |
 | Music: sleep timer | Not requested; simple to add later. | Enrico asks. |
+| Windmill: new looks (mimeograph, newsprint, fax), after lookscanned's presets (28 Dec 2026) | Taste call for Enrico; not decided. | He picks one. |
+| 1-bit: dithering in linear light, as didder does (28 Dec 2026) | Technically more correct, but the original Macs and PCs dithered in gamma space, so it would make 1-bit less faithful to the machines it imitates. | Someone wants accurate tone over period look. |
+| 1-bit: palette import, blue noise (Image-to-Pixel, 28 Dec 2026) | Outside the period-machine idea. | 1-bit grows beyond period palettes. |
+| Shredder: automatic background removal (namesake photocopy, 28 Dec 2026) | Large model download for an occasional gain. | Enrico uses photos in Shredder often. |
+| Recipe reader: site-by-site rules like recipe-scrapers (28 Dec 2026) | The remaining 14% of test pages need one rule per site; too much upkeep for a browser tool. JSON-LD plus microdata now read 86%. | A site he uses often fails. |
+| Recipe reader: recipe-scrapers' saved pages as permanent tests (28 Dec 2026) | They are other sites' content and the tools repo is published; tests/recipe-scrapers-check.mjs measures against a fresh clone instead. | Never in the public repo. |
 
 ## Procedure (every session, every site)
 
