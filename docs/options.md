@@ -33,6 +33,7 @@ On top of it, each site is a model - a set of features. Start a new site from th
 | Alert email | An email to the owner whenever a form lands: who, what, where it's saved | Built on cardopoli.com (needs `BREVO_API_KEY`) | `cardopoli/cardopoli.com`: `alert()` in `src/inbox.js`, `ALERT_TO`/`ALERT_FROM` in `wrangler.jsonc` | docs/client-projects.md |
 | Follow-up emails | An email to the person after a form is sent (Brevo) | Planned | - | docs/forms-and-funnels.md |
 | Forms into Dropbox | Sent forms filed into `<CLIENTS_ROOT>/<code>/_inbox/` | Live on cardopoli.com (`/04_CLIENTS`, tested 3 Dec 2026) | `cardopoli/cardopoli.com`: `src/inbox.js`, `/inbox` and `CLIENTS_ROOT` in `wrangler.jsonc`, `static/brief/brief.js` | docs/client-projects.md |
+| Site checks (28 Dec 2026) | Automatic checks on every push and every Monday: code tests, every page in a browser at desktop and phone size (404s, script errors, broken links, serious accessibility findings, screenshots), and the live site against main | Live on cardopoli/tools | `cardopoli/tools`: `.github/workflows/site-checks.yml`, `tests/site-audit.cjs`, `tests/live_check.py` | docs/site-checks.md |
 
 Sveltia list sections (5 Dec 2026):
 
