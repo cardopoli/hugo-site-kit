@@ -17,10 +17,10 @@ Things that already exist and are reused. A new site doesn't remake them; it onl
 
 | Site | Repo | Host | Built like |
 | --- | --- | --- | --- |
-| thiswastomorrow.co.uk | `cardopoli/this-was-tomorrow` | Cloudflare | The original: Studio, Dropbox galleries, map |
+| thiswastomorrow.co.uk | `cardopoli/this-was-tomorrow` | GitHub Pages, GitHub Actions build | The original: Studio, Dropbox galleries, map |
 | Desire Lines Editions | `cardopoli/desire-lines-editions` | Cloudflare | The kit's base: catalogue, PDF reader, R2 storage |
 | enricopolicardo.com | `cardopoli/enricopolicardo.com` (private, Hugo in `site/`) | Cloudflare Workers, GitHub Actions build; domain moved to Cloudflare (user confirmed 1 Dec 2026) | Verified Dropbox originals, cached Hugo media, projects/tags, old Tumblr redirects |
-| cardopoli.com | `cardopoli/cardopoli.com` | Cloudflare Workers Builds from GitHub (worker `cardopoli`); domain still on Tumblr until the switch | Photo grid, page colours, forms, funnels; client projects planned |
+| cardopoli.com | `cardopoli/cardopoli.com` | Cloudflare Workers Builds from GitHub (worker `cardopoli`); live on its own domain since 4 Dec 2026 | Photo grid, page colours, forms, funnels; client projects planned |
 
 How each one works: docs/sites/. When a site is set up or moves, update this table and its page there.
 Everything reusable is listed in docs/options.md, with its procedure.

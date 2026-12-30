@@ -67,3 +67,7 @@ Recorded automatic white underprint on dark paper as a parked idea in docs/optio
 ## 30 December 2026 - Plain guide to how the sites work
 
 Enrico asked for a guide to every function on every site, by tool and language, always kept up to date. New `docs/how-it-works.md` is the master copy; START-HERE gains one line under "How to finish" (a change to a function updates the guide in the same piece of work) and a row in the table, README a link. Written from the code of eleven repositories and a read-only look at the Cloudflare account; nothing behind a sign-in was tested. Documentation only: no site, code or deployment change. Undo: revert this commit.
+
+## 30 December 2026 - Hosting and versions corrected in the older pages
+
+Approved by Enrico. This Was Tomorrow is hosted on GitHub Pages, not Cloudflare (its workflow publishes there, it has no wrangler file, and its domain is not on the Cloudflare account); cardopoli.com is no longer described as waiting to leave Tumblr. Statements of the current version now say Sveltia 5.7.0 and Hugo 0.171.2, checked against each site's `main`. Dated entries that describe what was true under 0.249.0 are left as history. Text only: backend, options, ai-notes, tips, shared, START-HERE and two site pages. Not changed, for a separate yes: the example workflow `docs/hugo.yml` (Hugo 0.160.1), a comment in `static/admin/index.html`, and `kit-release.json`. Undo: revert this commit.

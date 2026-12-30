@@ -8,8 +8,8 @@
   uploads from Safari were silently lost.
 - **Keep one upload folder.** Giving a single field its own `media_folder` made PDF uploads fail with
   "Failed to fetch" in Chrome. Everything goes to `static/images`, and that's fine.
-- **Sveltia is pinned to version 0.182.0** in `static/admin/index.html`. A newer version broke in Safari once.
-  Before moving up, copy `static/admin` to `static/admin-test`, change the version there, and try it in every
+- **Sveltia is pinned to version 5.7.0** in `static/admin/index.html`. A newer version broke in Safari once.
+  Before moving up, read [upgrading.md](upgrading.md), copy `static/admin` to `static/admin-test`, change the version there, and try it in every
   browser you use.
 - **A collection whose "New" is greyed out** is missing `create: true` in `config.yml`, even for an admin.
 - **Name files in lowercase with hyphens** (`my-book-cover.jpg`). Spaces and capitals cause broken links on some hosts.

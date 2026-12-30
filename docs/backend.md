@@ -14,7 +14,7 @@ see. Sveltia keeps its own look; it only gets the small pill.
 | Tools | `/tools/studio.html` | Violet `#c99fe6` | Embeds, QR codes, ISBN barcodes, colours, type, snippets. |
 | Design | `/admin/design/` | Rust `#c85028` | Optional (enricopolicardo.com): type, spacing, grid, colours with a live preview. |
 | Clients | `/studio/links` | Orange `#ff6b1a` | Optional add-on (cardopoli.com only): clients, projects, forms, deliverables. See client-projects.md. |
-| Website admin | `/admin/` | Rose `#d9adc8` (the pill's rim) | Sveltia 0.249.0. |
+| Website admin | `/admin/` | Rose `#d9adc8` (the pill's rim) | Sveltia 5.7.0. |
 
 Every back-end page has the black bar at the top: ‹ Back, Forward ›, then the site's tools in this order (Clients,
 Posts, Design, Overview, Tools), then Website admin and Website on the right. The open tool is filled with its colour,
@@ -37,7 +37,7 @@ on its own, or the sites drift apart):
 | `static/admin/manage/index.html` | Posts |
 | `static/tools/studio.html` | Tools (its own settings stay in `studio.json`, Sveltia › Settings › Tools) |
 | `layouts/_default/manage.html` + `content/manage.md` | Overview |
-| `static/admin/index.html` | Sveltia 0.249.0 + the pill (two lines: `backend.css` and `backend.js`) |
+| `static/admin/index.html` | Sveltia 5.7.0 + the pill (two lines: `backend.css` and `backend.js`) |
 
 What differs per site, and only this:
 

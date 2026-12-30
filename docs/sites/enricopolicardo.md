@@ -18,7 +18,7 @@ never shows off. Tumblr was the content source, not the blueprint.
 | Landing pages | `type: landing` (e.g. `site/content/thiswastomorrow.md`): pictures, text, link out, funder credit |
 | Funder credit | `site/data/funder.yml`: which projects show the National Lottery / Arts Council England logo and line |
 | Photos | 397 verified originals now in Dropbox, restored into existing post bundles from the permanent manifest and CI cache; new local uploads and PHOTOS_URL fallback still supported |
-| Editor | `/admin/`, Sveltia 0.249.0 (pinned), `site/static/admin/config.yml`, nested folders (`nested: depth 3`). Needs a current browser: works in Firefox; Chrome 138 says "not supported" |
+| Editor | `/admin/`, Sveltia 5.7.0 (pinned), `site/static/admin/config.yml`, nested folders (`nested: depth 3`). Needs Chrome 140+, Firefox or Safari 18.2+ |
 | Build | `.github/workflows/site.yml`: restore verified originals, resolve fallback media, reuse resource cache, Hugo build, incremental Cloudflare deployment; Pages fallback controlled by CLOUDFLARE_ONLY |
 | Old addresses | `site/layouts/404.html` (script) reading `site/data/legacy_posts.json` (old Tumblr id > slug), + `aliases` in posts |
 | Media check | `site/tools/fetch_photos.py <library> <site> [--check-only] [--include-drafts]`: finds each post's media, fills gaps from Dropbox, writes the Post manager's `missing.json` |

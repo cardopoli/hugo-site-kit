@@ -63,7 +63,7 @@ Read this, docs/shared.md and the site's page in docs/sites/ before changing any
 | Photo missing | build log "Check local media first" line; Post manager › Check; file name spelling; spaces need `![](<...>)` |
 | Build takes 10+ minutes | check original cache, media revision key, remote fetches and Hugo resource cache; do not assume all processed images were newly resized |
 | Post not on its project page | `projects:` empty; the folder doesn't set it |
-| Editor says "browser not supported" | Sveltia 0.249 needs a current browser; update it or use Firefox |
+| Editor says "browser not supported" | Sveltia 5 needs Chrome 140+, Firefox or Safari 18.2+; update the browser or use Firefox |
 | Folder shows nothing | `dropbox_proxy` in `hugo.toml`; the folder must be shared and in Enrico's Dropbox |
 | Editor won't sign in | `ALLOWED_DOMAINS` on the sign-in worker (docs/shared.md) |
 | Editor "New" greyed out | `create: true` on that collection |

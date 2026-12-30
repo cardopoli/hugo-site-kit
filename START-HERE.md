@@ -47,7 +47,7 @@ For any AI or person working on cardopoli.com, enricopolicardo.com, thiswastomor
 | --- | --- | --- | --- |
 | cardopoli.com | cardopoli/cardopoli.com | Cloudflare Workers Builds on push to main | Portfolio + client management |
 | enricopolicardo.com | cardopoli/enricopolicardo.com (site in `site/`) | GitHub Actions -> Cloudflare | Artist website + content management |
-| thiswastomorrow.co.uk | cardopoli/this-was-tomorrow | GitHub Actions | Project site |
+| thiswastomorrow.co.uk | cardopoli/this-was-tomorrow | GitHub Actions -> GitHub Pages | Project site |
 | desirelineseditions.co.uk | cardopoli/desire-lines-editions | Cloudflare Workers Builds on push to main | Publishing imprint: catalogue, PDF reader, Il tavolo |
 | Tools & files | cardopoli/tools | GitHub Pages | Standalone browser tools; own log and handovers |
 | hugo-site-kit | cardopoli/hugo-site-kit | - | The shared base and this knowledge |
