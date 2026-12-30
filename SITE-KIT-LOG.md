@@ -63,3 +63,7 @@ Table formatting follow-up: restored the continuous Parked ideas table. Previous
 ## 28 December 2026 - Windmill parked idea
 
 Recorded automatic white underprint on dark paper as a parked idea in docs/options.md, as agreed in the Windmill ink-film handover. No shared code or site behaviour changed; implementation requires Enrico's later approval.
+
+## 30 December 2026 - Plain guide to how the sites work
+
+Enrico asked for a guide to every function on every site, by tool and language, always kept up to date. New `docs/how-it-works.md` is the master copy; START-HERE gains one line under "How to finish" (a change to a function updates the guide in the same piece of work) and a row in the table, README a link. Written from the code of eleven repositories and a read-only look at the Cloudflare account; nothing behind a sign-in was tested. Documentation only: no site, code or deployment change. Undo: revert this commit.

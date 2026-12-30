@@ -116,6 +116,7 @@ Then open http://localhost:1313. Changes show as you save.
 ## Every site, every time
 
 - [docs/handover.md](docs/handover.md): the checklist for a first deploy, a domain move or a handover.
+- [docs/how-it-works.md](docs/how-it-works.md): the plain guide - languages, tools, and what does what on every site.
 - [docs/shared.md](docs/shared.md): what's already built and shared (sign-in, Dropbox proxy, Studio, tools,
   archive), the list of sites, and the rules that hold everywhere.
 - [docs/sites/](docs/sites/): how each existing site works - [enricopolicardo.com](docs/sites/enricopolicardo.md),

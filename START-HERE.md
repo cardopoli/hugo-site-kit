@@ -24,11 +24,13 @@ For any AI or person working on cardopoli.com, enricopolicardo.com, thiswastomor
 ## How to finish
 - Commit with a clear message, push to `main`, confirm the build.
 - Include a dated entry in the affected repository's `SITE-KIT-LOG.md` in every approved change commit: decisions, scope, tests, lessons and outstanding checks. Update local tool/site documentation and handover as needed.
+- If the change adds, removes or moves a function, tool, service or host on any site, update `docs/how-it-works.md` here in the same piece of work.
 - If you learned something a new site would benefit from, propose adding it to the kit (see "Kit or local" in `docs/conventions.md`) - with his yes.
 
 ## Where things are
 | What | Where |
 | --- | --- |
+| Enrico's plain guide: languages, tools, what does what on every site | `docs/how-it-works.md` (master copy, always kept current) |
 | Shared rules and folder conventions | `docs/conventions.md` |
 | Words for page parts and code | `docs/glossary.md` (also the Terms page in each back end) |
 | Lessons for AIs | `docs/ai-notes.md` |
