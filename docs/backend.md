@@ -10,7 +10,7 @@ see. Sveltia keeps its own look; it only gets the small pill.
 | Tool | Address | Colour | What it does |
 | --- | --- | --- | --- |
 | Overview | `/manage/` | Dark by default, light on Cardopoli | Every tool, every page and file, with Edit / Text / Layout links. Build status and recent changes. |
-| Posts | `/admin/manage/` | Lavender `#b1b4dc` | Many posts at once: titles typed in the list, hide and show, tags, filters or projects, order. One save = one commit. |
+| Posts | `/admin/manage/` | Lavender `#b1b4dc` | Many posts at once: titles typed in the list, hide and show, tags, filters or projects, order. One save = one commit. **New post** next to the title (one button per section; hidden with `books: true`, where the site has its own add button). |
 | Tools | `/tools/studio.html` | Violet `#c99fe6` | Embeds, QR codes, ISBN barcodes, colours, type, snippets. |
 | Design | `/admin/design/` | Rust `#c85028` | Optional (enricopolicardo.com): type, spacing, grid, colours with a live preview. |
 | Clients | `/studio/links` | Orange `#ff6b1a` | Optional add-on (cardopoli.com only): clients, projects, forms, deliverables. See client-projects.md. |
@@ -113,3 +113,10 @@ The desktop bar and the Sveltia floating navigation retain their existing links.
 Shared assets: `static/js/backend-menu.js` and `static/css/backend-menu.css`. The existing `backend.js` loads the component; `backend-theme.js` places its optional selector inside the panel when present. The component preserves existing DOM nodes, links, target/new-tab behaviour, active-link state and event listeners. If the stylesheet cannot load, it leaves the existing navigation usable. For Worker-managed sites, load the component only alongside the existing authorised bar; it does not create or authorise a bar or change any permissions.
 
 Test the component with `node tests/backend-menu.browser.cjs` after installing Playwright and the axe Playwright integration and Chromium (see `.github/workflows/backend-menu.yml`). This checks 320px, 390px, landscape and desktop, visible geometry, 44px target sizes, keyboard/outside dismissal, existing links, persistent House mode, Worker-supplied markup, stylesheet failure and scoped accessibility. The kit does not publish websites; copy the approved assets into each site's own repository after tests, preserving its custom configuration and authentication. Verify the deployed site and real iPhone Safari controls when available.
+
+## One menu (`/admin/`, `static/admin/shell.js`)
+- The list of tools is `window.cpTools` in `static/admin/index.html`, per site. Each site lists only the tools it has.
+- `later: true`: the tool is reached from Overview; it opens inside the admin and then joins the menu, like a tab.
+- A link that would replace unsaved work asks first ("Keep my changes" / "Open it and lose them").
+- The public pages' owner pill is only Note and Admin, and never appears inside another page (Design's preview).
+- Test: `tests/admin-shell.browser.cjs` at 1360, 1000, 800 and 390 pixels (`WIDTHS=800` runs one width).

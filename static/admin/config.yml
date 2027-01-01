@@ -41,7 +41,7 @@ collections:
       - { name: subtitle, label: Subtitle, widget: string, required: false }
       - { name: author, label: Author(s), widget: string, required: false }
       - { name: number, label: Number, widget: number, value_type: int, required: false, hint: "1, 2, 3... shown as No. 1" }
-      - { name: date, label: Date, widget: datetime, time_format: false, date_format: "D MMM YYYY", hint: "Sets the order: newest first." }
+      - { name: date, label: Date, widget: datetime, time_format: false, date_format: "D MMM YYYY", default: "{{now}}", hint: "Sets the order: newest first. Today unless you change it." }
       - { name: year, label: Year shown, widget: string, required: false }
       - { name: excerpt, label: Short description, widget: string, required: false, hint: "One line under the cover on the home page and the Work page. Leave empty for none." }
       - { name: genre, label: Type, widget: string, required: false, hint: "e.g. Artist's book, Photobook, Essay" }

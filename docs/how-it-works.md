@@ -205,8 +205,8 @@ Every back-end tool does one of two things: it writes to GitHub, which changes t
 | Tool | Where | What it does | Writes to |
 | --- | --- | --- | --- |
 | Overview | `/manage/` | Every page and tool, build status, recent changes | Nothing, it only reads |
-| Sveltia | `/admin/` | One post or page at a time, all its fields | GitHub |
-| Posts (Books on Desire Lines) | `/admin/manage/` | Many posts at once: titles, tags, hide, order | GitHub |
+| Sveltia | `/admin/` | One post or page at a time, all its fields. One menu for every back-end tool: tools opened from Overview join it, like tabs; **+ New** at the top right | GitHub |
+| Posts (Books on Desire Lines) | `/admin/manage/` | Many posts at once: titles, tags, hide, order. **New post** button opens an empty post in the editor | GitHub |
 | Tools (Utilities) | `/tools/studio.html` | Makes embeds, QR codes, ISBN barcodes, lighter PDFs | Nothing: you copy or download the result |
 | Design | `/admin/design/` | Type, spacing and colours. On enricopolicardo.com and This Was Tomorrow | GitHub |
 | Terms | `/manage/terms/` | What the words mean | Nothing |

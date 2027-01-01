@@ -1,5 +1,17 @@
 # Site Kit update log
 
+## 1 January 2027 - One menu: New post, tools as tabs, no flash
+
+With Enrico's yes (handover from the Desire Lines chat, 1 Jan 14:20, on 1e4ec02).
+- Posts: a **New post** button next to the title, straight to the editor's empty form (`/admin/#/collections/<collection>/new`), one per section; hidden with `books: true`. Phones had no way to make a post; now they do.
+- The editor's + now says **New**. The Work date defaults to today, so a new post saves with just a title.
+- Tools reached from Overview (`later: true`) open inside the admin and join the menu, like tabs; chosen over a "More" button, which would add a layer.
+- The old bar no longer flashes when a tool opens; words in the menu on tablets and under the icons on phones; a question in words before unsaved work is replaced.
+- 800 px: the menu was cut ("Fi" for "Files") because the right-hand group took half the bar; it now takes only the room it needs.
+- Owner pill on public pages: Note and Admin only, and none inside another page (it showed in Design's preview).
+- Tests: admin-shell at 1360, 1000, 800 and 390 px, including a pretend post saved in the test repository (nothing left the browser) and a check that no menu word is cut with every tool open; backend-menu passed. Not yet tried signed in on a real site.
+- Seen, not fixed: after saving, Sveltia returns to its own list, not to Posts. Overview is dark while the other tools are light. On a phone the Posts table scrolls sideways.
+
 ## 1 January 2027 - Standing principle: one kit, many parts
 
 With Enrico's yes. START-HERE rule 11 and a new section in docs/conventions.md: every site is the shared base plus only the parts it needs; any site can lead; take the pattern, not the specifics; a better part replaces the weaker one after real use. Written as a standing rule with its reasons, not as history. Examples named: Desire Lines' Books editor as the model to test for content making; cardopoli.com's Tumblr-style kinds of post as the idea to keep. No code changed.

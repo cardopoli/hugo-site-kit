@@ -141,10 +141,16 @@ async function screenshot(page, width, label) {
   await page.waitForTimeout(500);
   await page.screenshot({path:'test-results/admin-'+label.toLowerCase()+'-'+width+'.png'});
 }
+const LATER=[['/tools/studio.html','Tools'],['/manage/terms/','Terms']];
 async function run(browser,width) {
   const {context,errors,unexpected}=await fixture(browser,width);
   try {
     const page=await context.newPage();
+    // Watch every frame at every paint: is the old bar ever on screen?
+    await page.addInitScript(()=>{
+      if(window.top!==window)return;
+      const seen=window.cpSeenBar=[];const look=()=>{for(const f of document.querySelectorAll('iframe.cp-frame:not([hidden])')){try{const b=f.contentDocument.querySelector('#cp-owner,#cp-float');if(b&&b.getBoundingClientRect().height&&getComputedStyle(f).visibility==='visible'&&!seen.includes(f.title))seen.push(f.title)}catch{}}requestAnimationFrame(()=>setTimeout(look,0))};look();
+    });
     await page.goto(origin+'/admin/');
     await login(page);
     await frame(page,'Posts').locator('input.ti').waitFor();
@@ -171,15 +177,38 @@ async function run(browser,width) {
     assert.equal(await title.inputValue(),'Unsent example title');
     assert.equal(await page.locator('iframe[title="Posts"]').count(),1);
     assert.equal(new URL(page.url()).hash,'#/pages/posts');
-    // Open the other menu entry, and verify both omitted tools are available as new tabs.
-    await selectTool(page,'Overview',width);
-    for(const href of ['/tools/studio.html','/manage/terms/']){
-      const [popup]=await Promise.all([page.waitForEvent('popup'),frame(page,'Overview').locator('a.tool[href="'+href+'"]').click()]);
-      await popup.waitForLoadState('domcontentloaded');
-      assert.equal(new URL(popup.url()).pathname,href);
-      await popup.locator('#cp-owner').waitFor({state:'visible'});
-      await popup.close();
+    // Tools without a place in the menu open in here from Overview, and then join it.
+    for(const [href,label] of LATER){
+      await selectTool(page,'Overview',width);
+      if(width>=768)assert.equal(await page.getByRole('radio',{name:label,exact:true}).isVisible(),false,label+' waits outside the menu');
+      await frame(page,'Overview').locator('a.tool[href="'+href+'"]').click();
+      await page.locator('iframe[title="'+label+'"]:not([hidden])').waitFor({state:'visible'});
+      assert.equal(new URL(page.url()).hash.startsWith('#/pages/'),true);
+      if(width>=768)await page.getByRole('radio',{name:label,exact:true}).waitFor({state:'visible'});
+      await screenshot(page,width,label);
     }
+    // With every tool open, each menu word is shown whole (800px once showed "Fi" for "Files").
+    if(width>=768){
+      const cut=await page.evaluate(()=>[...document.querySelectorAll('.sui.select-button-group button[role=radio]')].filter(b=>b.offsetParent).filter(b=>{const r=b.getBoundingClientRect(),g=b.closest('.buttons')?.getBoundingClientRect();return b.scrollWidth>b.clientWidth+1||r.right>innerWidth+1||(g&&(r.right>g.right+1||r.left<g.left-1))}).map(b=>b.getAttribute('aria-label')));
+      await page.screenshot({path:'test-results/admin-all-open-'+width+'.png'});
+      if(process.env.PROBE)console.log(await page.evaluate(()=>{const t=document.querySelector('[role=toolbar]:has(button[role=radio][aria-label="Contents"])');const kids=t.querySelector('.inner')?[...t.querySelector('.inner').children]:[...t.children];const r=kids[kids.length-1],cs=getComputedStyle(r);return [cs.width,cs.minWidth,cs.flexBasis,cs.justifyContent,...[...r.children].map(c=>c.tagName+'.'+c.className+' '+Math.round(c.getBoundingClientRect().width)+' '+(c.getAttribute('aria-label')||''))].join('\n')}));
+      assert.deepEqual(cut,[],'menu words not cut with all tools open');
+    }
+    // A link that would replace unsaved work asks first, in words.
+    await selectTool(page,'Overview',width);
+    const jump=()=>frame(page,'Overview').locator('body').evaluate(b=>{const a=document.createElement('a');a.href='/admin/manage/?jump=1';a.textContent='jump';b.append(a);a.click();a.remove()});
+    await title.press('Enter').catch(()=>{});
+    await frame(page,'Posts').locator('body').evaluate(()=>addEventListener('beforeunload',e=>{if(!window.cpTestSaved)e.preventDefault()}));
+    await jump();
+    await page.locator('.cp-ask').waitFor();
+    await page.screenshot({path:'test-results/admin-ask-'+width+'.png'});
+    await page.getByRole('button',{name:'Keep my changes'}).click();
+    assert.equal(await title.inputValue(),'Unsent example title');
+    await selectTool(page,'Overview',width);await jump();
+    await page.getByRole('button',{name:'Open it and lose them'}).click();
+    await page.waitForFunction(()=>document.querySelector('iframe[title="Posts"]').contentWindow.location.search==='?jump=1');
+    // The old bar was never painted, not even for a moment.
+    assert.deepEqual(await page.evaluate(()=>window.cpSeenBar||[]),[],'old bar never shown');
     // Direct CMS deep link remains a native screen, including a reload of that specific address.
     await page.goto(origin+'/admin/#/collections/work');
     await page.reload();
@@ -187,6 +216,21 @@ async function run(browser,width) {
     assert.equal(new URL(page.url()).hash,'#/collections/work');
     assert.equal(await page.locator('iframe.cp-frame:not([hidden])').count(),0);
     await page.getByText('Work',{exact:true}).first().waitFor({state:'visible'});
+
+    // The + says New.
+    if(width>=768)assert.equal(await page.locator('button[aria-label="Create Entry or Assets"]').evaluate(b=>getComputedStyle(b,'::after').content),'"New"');   // phones have no + in Sveltia: there New post in Posts is the way
+    // New post: the button in Posts opens the editor's empty form, and a pretend post saves (test repository: nothing leaves the browser).
+    await page.goto(origin+'/admin/');
+    await frame(page,'Posts').getByRole('link',{name:'New post',exact:true}).click();
+    await page.waitForFunction(()=>location.hash==='#/collections/work/new');
+    const newTitle=page.getByRole('textbox',{name:'Title'}).first();
+    await newTitle.waitFor({state:'visible'});
+    await newTitle.fill('Pretend post from the test');
+    await page.screenshot({path:'test-results/admin-new-post-'+width+'.png'});
+    await page.getByRole('button',{name:'Save',exact:true}).first().click();
+    await page.getByText('Entry saved.').waitFor({state:'visible'});
+    await page.getByText('Pretend post from the test').first().waitFor({state:'visible'});
+    await page.screenshot({path:'test-results/admin-after-save-'+width+'.png'});
 
     // Classic keeps Sveltia and its old pill, and direct Posts keeps its own bar.
     const classic=await context.newPage();
@@ -201,13 +245,13 @@ async function run(browser,width) {
     await direct.locator('input.ti').waitFor();
     assert.deepEqual(errors,[],'no uncaught script errors');
     assert.deepEqual(unexpected,[],'all requests confined to known fixture routes');
-    console.log(width+'px: Posts default, both menu items, frame bounds, old bar hidden, retained text, routed link, Tools and Terms popups, CMS deep link, classic and direct Posts passed.');
+    console.log(width+'px: Posts default, both menu items, frame bounds, old bar hidden, retained text, routed link, Tools and Terms opened inside and joined the menu, question before losing work, old bar never painted, CMS deep link, New post button and + New, pretend post saved, classic and direct Posts passed.');
   } finally {await context.close();}
 }
 (async()=>{
   assert.ok(fonts,'Set SVELTIA_FONT_DIR to the pinned font fixture directory');
   await fs.mkdir('test-results',{recursive:true});
   const browser=await chromium.launch({headless:true,...(process.env.BROWSER_EXECUTABLE?{executablePath:process.env.BROWSER_EXECUTABLE}:{})});
-  try {for(const width of [1360,1000,800,390])await run(browser,width);}
+  try {for(const width of (process.env.WIDTHS||"1360,1000,800,390").split(",").map(Number))await run(browser,width);}
   finally {await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});
