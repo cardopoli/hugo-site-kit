@@ -81,6 +81,8 @@ async function fixture(browser, width) {
       if (p !== '/favicon-backend.svg') unexpected.push(p);
       return route.fulfill({ status:404, body:'Not in fixture' });
     }
+    // The same stand-in sign-in, written into the page itself: an init script can miss a frame that opens very early.
+    if (path.extname(f)==='.html' && /^\/(admin\/manage|manage)\//.test(p) && !p.startsWith('/manage/tasker/')) body=Buffer.from(String(body).replace('<head>','<head><script>{const g=Storage.prototype.getItem;Storage.prototype.getItem=function(k){return k==="sveltia-cms.user"?JSON.stringify({token:"fixture-only"}):g.call(this,k)}}</script>'));
     return send(body,mime[path.extname(f)] || 'application/octet-stream');
   });
   context.on('page', p => p.on('pageerror', e => errors.push(e.message)));

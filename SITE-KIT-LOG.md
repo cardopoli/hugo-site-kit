@@ -1,5 +1,9 @@
 # Site Kit update log
 
+## 1 January 2027 - Admin test: stand-in sign-in in the page; Posts waits for the sign-in
+
+enricopolicardo.com's browser check failed once on the new menu: Posts in the test sometimes said "Sign in to the editor first", because the test's stand-in sign-in came from a script that can miss a frame opening very early. The stand-in is now written into the served test page. Posts waits up to 5 seconds for Sveltia's sign-in (also helps just after signing in). Lesson: in a browser test, put stand-ins in the served page, not only in an init script, when frames open at once.
+
 ## 1 January 2027 - One menu: New post, tools as tabs, no flash
 
 With Enrico's yes (handover from the Desire Lines chat, 1 Jan 14:20, on 1e4ec02).

@@ -595,7 +595,10 @@ if (S.homeSwitch) $('homeBtns').hidden = false; else $('fHidden').querySelector(
 if (!REPO) note('This site has no settings.js for Posts yet (see hugo-site-kit docs/backend.md).', true);
 (async () => {
   if (!REPO) return;
-  try { token = (JSON.parse(localStorage.getItem('sveltia-cms.user') || '{}') || {}).token || ''; } catch {}
+  // Sveltia writes its sign-in a moment after you sign in, and this page may open at the same time: wait up to 5 seconds for it.
+  const readToken = () => { try { return (JSON.parse(localStorage.getItem('sveltia-cms.user') || '{}') || {}).token || ''; } catch { return ''; } };
+  token = readToken();
+  for (let i = 0; !token && i < 20; i++) { await new Promise(r => setTimeout(r, 250)); token = readToken(); }
   if (!token) { $('who').textContent = ''; note('Sign in to the editor first (it shares its sign-in with this page), then come back here.', true); $('msg').insertAdjacentHTML('beforeend', '<p><a class="b" href="../">Open the editor to sign in</a></p>'); return; }
   try {
     const me = await gh('/user'); $('who').textContent = 'Signed in as ' + me.login;
