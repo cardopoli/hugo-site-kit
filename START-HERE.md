@@ -14,6 +14,7 @@ For any AI or person working on cardopoli.com, enricopolicardo.com, thiswastomor
 9. **Language:** British English. No em or en dashes - use a spaced hyphen. Avoid: delve, eager, keen, tapestry, vibrant, landscape, realm, embark, excels, vital, comprehensive, intricate, pivotal, moreover, arguably, notably.
 
 10. **UX and UI are mandatory for every change.** Follow the intent-led, consistent, accessible and tested interaction rules in `docs/conventions.md`, including loading, errors and mobile use.
+11. **One kit, many parts.** Every site is the shared base plus only the parts it needs from `docs/options.md`. Any site can be where a better part is born; once it has proved itself, it goes into the kit and replaces the weaker version, and other sites take it when they need it. Why and how: "One kit, many parts" in `docs/conventions.md`.
 
 ## How to start a session (incremental)
 1. Read this file, then the site's page: `docs/sites/<site>.md`.

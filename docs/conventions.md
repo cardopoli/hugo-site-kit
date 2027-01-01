@@ -27,6 +27,14 @@ Anything that happens more than once gets one rule, written here, before it's bu
 - Every change Enrico approves is one commit to `main` with a plain message ("What: why"). The Git history is the automatic, incremental log; Cloudflare deploys from it.
 - `SITE-KIT-LOG.md` (in each repo) holds the why: decisions, lessons, things the next person must know. Newest entries at the bottom, dated.
 
+## One kit, many parts (standing principle)
+- **What:** the kit is a shelf of finished parts. Every site is the shared base (editor, Posts, Overview, the managing tools, fonts and palette) plus only the parts its job needs (clients, books, PDF reader and so on). enricopolicardo.com has no clients or books; cardopoli.com has clients; Desire Lines has books. A site never carries a part it doesn't use.
+- **Why:** one fix helps every site; each site stays as simple as its job; whoever works on any site (Enrico, Claude, ChatGPT) finds the same structure and the same words.
+- **Any site can lead.** A part is usually born on the site that needs it first. When one site does something better than the kit's version, that becomes the candidate for every site where it fits.
+- **Take the pattern, not the specifics.** What moves into the kit is the way of working (for example "one page per item, one Save"), not one site's fields, names or look.
+- **Replace, don't pile up.** A better part replaces the weaker one, so there is one way to do each thing. It moves after real use on its own site (about a week) and with Enrico's yes; the old way stays available until the new one works on each site.
+- **Current examples (these will change):** Desire Lines' Books editor (one page per book, one clear Save) is the model to test for making content on every site. cardopoli.com's editor has the right idea, Tumblr-style kinds of post (photo, text, video and so on), without a good way to use it yet. Together they point to: choose a kind of post, fill in one page, press Save.
+
 ## Kit or local (8 Dec 2026)
 - **Kit:** anything a new site would benefit from - shared code and fixes, process and rules, lessons about the tools (Hugo, Cloudflare, Sveltia, accessibility, AI working habits).
 - **Local:** a site's own content and look, client facts, one-off layouts.

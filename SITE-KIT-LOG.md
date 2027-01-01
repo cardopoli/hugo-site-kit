@@ -1,5 +1,9 @@
 # Site Kit update log
 
+## 1 January 2027 - Standing principle: one kit, many parts
+
+With Enrico's yes. START-HERE rule 11 and a new section in docs/conventions.md: every site is the shared base plus only the parts it needs; any site can lead; take the pattern, not the specifics; a better part replaces the weaker one after real use. Written as a standing rule with its reasons, not as history. Examples named: Desire Lines' Books editor as the model to test for content making; cardopoli.com's Tumblr-style kinds of post as the idea to keep. No code changed.
+
 ## 11 December 2026 - Desire Lines Editions joins the kit
 
 With Enrico's yes. desirelineseditions.co.uk now follows the same rules and has the same back end as the other sites:
