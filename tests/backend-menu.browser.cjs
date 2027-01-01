@@ -60,7 +60,7 @@ async function checkMobile(page,id){
  const browser=await chromium.launch({headless:true,...(process.env.BROWSER_EXECUTABLE?{executablePath:process.env.BROWSER_EXECUTABLE}:{})});
  try{
   const page=await fixture(browser,{width:390,height:844});
-  await page.goto(origin+'/admin/');
+  await page.goto(origin+'/admin/classic/');
   const {nav,toggle,panel}=await checkMobile(page,'cp-float');
   await toggle.click();
   await panel.getByRole('link',{name:'Author agreements'}).waitFor({state:'visible'});
@@ -93,7 +93,7 @@ async function checkMobile(page,id){
   assert.equal(await worker.locator('nav#cp-owner').count(),1);
   await worker.close();
   const fail=await fixture(browser,{width:390,height:844},{failCss:true});
-  await fail.goto(origin+'/admin/');
+  await fail.goto(origin+'/admin/classic/');
   await fail.locator('#cp-float a').first().waitFor({state:'visible'});
   await fail.waitForLoadState('networkidle');
   assert.equal(await fail.locator('#cp-float').getAttribute('data-cp-menu'),null);

@@ -195,6 +195,11 @@
     </a>
       {{- end }}
     {{- end }}{{ end }}
+    <a class="tool" href="/manage/terms/">
+      <span class="name">Terms</span>
+      <span class="what">Plain names for the parts of the website.</span>
+      <span class="go mono">Open</span>
+    </a>
     <a class="tool" href="{{ cond (eq $forge "github") (printf "https://github.dev/%s" $repo) $web }}" target="_blank" rel="noopener">
       <span class="name">Code</span>
       <span class="what">Templates, CSS and JavaScript in the browser. Saving to {{ $branch }} publishes.</span>

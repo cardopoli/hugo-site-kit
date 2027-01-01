@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en-gb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin</title>
+  <link rel="cms-config-url" type="text/yaml" href="/admin/config.yml">
+</head>
+<body>
+  <noscript>Turn on JavaScript to use the editor.</noscript>
+  <!-- 5.7.0 is the current version. Earlier, 0.182.0 lost GIF uploads here
+       (3 Dec 2026). 0.230 failed in Safari on 21 Oct 2026: edit in Firefox, and test a new version at a second
+       address (e.g. /admin-test/) before moving up. -->
+  <script src="https://unpkg.com/@sveltia/cms@5.7.0/dist/sveltia-cms.js"></script>
+  <!-- The pill, bottom left: links to the other back-end tools (Posts, Overview, Tools...), from /backend.json.
+       Same names as the black bar on the other back-end pages. Sveltia itself keeps its own look. -->
+  <link rel="stylesheet" href="/css/backend.css">
+  <script src="/js/backend.js" defer></script>
+</body>
+</html>

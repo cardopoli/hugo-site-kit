@@ -5,7 +5,11 @@ on:
     paths:
       - 'static/js/backend*.js'
       - 'static/css/backend*.css'
+      - 'static/admin/**'
+      - 'layouts/_default/manage.html'
+      - 'static/tools/studio.html'
       - 'tests/backend-menu.browser.cjs'
+      - 'tests/admin-shell.browser.cjs'
       - '.github/workflows/backend-menu.yml'
   workflow_dispatch:
 permissions:
@@ -18,7 +22,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-save --package-lock=false playwright@1.62.1 @axe-core/playwright@4.10.2
+      - run: npm install --no-save --package-lock=false playwright@1.62.1 @axe-core/playwright@4.10.2 @sveltia/cms@5.7.0
       - name: Use installed Chrome or install Chromium
         run: |
           if command -v google-chrome >/dev/null 2>&1; then
@@ -27,6 +31,20 @@ jobs:
             npx playwright install --with-deps --only-shell chromium
           fi
       - run: node tests/backend-menu.browser.cjs
+      - name: Build template without external photos
+        run: npm run build
+        env:
+          PHOTOS_URL: ''
+      - name: Prepare pinned public browser fixtures
+        run: |
+          mkdir -p "$RUNNER_TEMP/sveltia-fixtures"
+          curl -fsSL 'https://cdn.jsdelivr.net/fontsource/fonts/source-sans-3:vf@5.3.2/latin-wght-normal.woff2' -o "$RUNNER_TEMP/sveltia-fixtures/source-normal.woff2"
+          curl -fsSL 'https://cdn.jsdelivr.net/fontsource/fonts/source-sans-3:vf@5.3.2/latin-wght-italic.woff2' -o "$RUNNER_TEMP/sveltia-fixtures/source-italic.woff2"
+          curl -fsSL 'https://cdn.jsdelivr.net/fontsource/fonts/material-symbols-outlined:vf@5.3.12/latin-wght-normal.woff2' -o "$RUNNER_TEMP/sveltia-fixtures/material.woff2"
+          curl -fsSL 'https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.js' -o "$RUNNER_TEMP/sveltia-fixtures/qrcode.js"
+          echo "SVELTIA_FONT_DIR=$RUNNER_TEMP/sveltia-fixtures" >> "$GITHUB_ENV"
+      - name: Test the one-menu admin
+        run: node tests/admin-shell.browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
